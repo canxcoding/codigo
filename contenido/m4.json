@@ -1,0 +1,15 @@
+{
+ "id": "m4",
+ "n": 4,
+ "titulo": "La web por dentro",
+ "resumen": "Qué hace el navegador, qué hace el servidor y cómo viajan los datos.",
+ "cuando": "22 febrero – 7 marzo",
+ "proyecto": "archivo",
+ "recursos": [
+  {"tipo": "video", "titulo": "CS50x, clase 8: HTML, CSS y JavaScript", "url": "https://www.youtube.com/watch?v=3Ph5G_sfrFM", "nota": "Harvard, doblado al español", "min": 142},
+  {"tipo": "lectura", "titulo": "Cómo funciona la web", "url": "https://developer.mozilla.org/es/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works", "nota": "MDN, en español"},
+  {"tipo": "lectura", "titulo": "Aprende desarrollo web", "url": "https://developer.mozilla.org/es/docs/Learn_web_development", "nota": "MDN, en español, para consultar"}
+ ],
+ "previstas": ["Navegador, servidor y base de datos", "HTML y CSS: qué hay y cómo se ve", "JavaScript al lado de Python", "JSON: cómo viajan los datos", "Las herramientas del navegador", "canx.archive, archivo por archivo"],
+ "sesiones": []
+}

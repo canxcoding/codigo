@@ -1,0 +1,15 @@
+{
+ "id": "m5",
+ "n": 5,
+ "titulo": "Ordenar",
+ "resumen": "Clases, módulos y no escribir lo mismo dos veces.",
+ "cuando": "15 – 28 marzo",
+ "proyecto": "clips",
+ "recursos": [
+  {"tipo": "video", "titulo": "CS50P, clase 8: clases y objetos", "url": "https://www.youtube.com/watch?v=e4fwY9ZsxPw", "nota": "Harvard, en inglés. Con la primera mitad vale", "min": 168},
+  {"tipo": "lectura", "titulo": "Organizar archivos con Python", "url": "https://automatetheboringstuff.com/3e/chapter11.html", "nota": "Capítulo de un libro gratis, en inglés"},
+  {"tipo": "practica", "titulo": "Gilded Rose", "url": "https://github.com/emilybache/GildedRose-Refactoring-Kata", "nota": "Código feo que funciona: arréglalo sin romperlo"}
+ ],
+ "previstas": ["Diccionarios: datos con nombre", "Clases y objetos", "Partir un programa en archivos", "Copiar y pegar sale caro", "Archivos y carpetas desde Python", "El buscador de clips repetidos"],
+ "sesiones": []
+}

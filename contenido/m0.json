@@ -1,0 +1,244 @@
+{
+ "id": "m0",
+ "n": 0,
+ "titulo": "El taller listo",
+ "resumen": "Preparar el ordenador, poner esta app en tu móvil y saber por qué una IA se inventa cosas.",
+ "cuando": "Antes del 11 de enero",
+ "proyecto": "movil",
+ "recursos": [
+  {
+   "tipo": "video",
+   "titulo": "CS50x: Inteligencia Artificial",
+   "url": "https://www.youtube.com/watch?v=MTSE0ZOpyDc",
+   "nota": "Harvard, doblado al español",
+   "min": 48
+  },
+  {
+   "tipo": "practica",
+   "titulo": "Introducción a GitHub",
+   "url": "https://github.com/skills/introduction-to-github",
+   "nota": "Práctica guiada, en inglés"
+  },
+  {
+   "tipo": "lectura",
+   "titulo": "Python en VS Code",
+   "url": "https://code.visualstudio.com/docs/python/python-tutorial",
+   "nota": "La guía oficial, en inglés"
+  }
+ ],
+ "sesiones": [
+  {
+   "id": "m0s1",
+   "titulo": "Por qué una IA se inventa cosas",
+   "donde": "movil",
+   "min": 8,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Adivina la palabra siguiente",
+     "texto": "Un modelo de lenguaje escribe trozo a trozo, eligiendo cada vez lo que mejor encaja con lo anterior. Encajar bien y ser verdad suelen ir juntos. **Suelen.**"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Le pides a una IA un código y te dice «lo he probado y funciona». ¿Qué sabes seguro?",
+     "codigo": [],
+     "opciones": [
+      "Que funciona",
+      "Que lo ha ejecutado al menos una vez",
+      "Nada, salvo que ha escrito esa frase"
+     ],
+     "correcta": 2,
+     "valida": "no",
+     "porque": "La frase es texto, igual que el código. Algunas IA sí pueden ejecutar programas: entonces pide ver la salida, no la promesa."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Lo que la ayuda a acertar",
+     "texto": "Dale el error completo, el archivo de verdad y un ejemplo de lo que esperas. Y pídele algo que puedas comprobar tú. Cuanto menos tenga que imaginar, menos inventa."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Tu programa falla. ¿Con cuál de estos mensajes tendrá que inventar menos?",
+     "codigo": [],
+     "opciones": [
+      "No funciona, arréglalo",
+      "Al escribir 0 sale ZeroDivisionError en la línea 2. Esperaba un aviso",
+      "Haz que sea más profesional"
+     ],
+     "correcta": 1,
+     "valida": "no",
+     "porque": "Lleva qué hiciste, qué salió y qué esperabas. Es también la mejor forma de preguntar a una persona."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Pedir preguntas, no respuestas",
+     "texto": "Para aprender, el botón **Claude** de cada ejercicio le manda tu código y le pide que te pregunte en vez de resolverlo. Lo pruebas tú primero; si te atascas, lo usas."
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "¿Por qué una IA puede sonar segurísima y estar equivocada?",
+     "modelo": "Porque elige lo que mejor encaja, no lo que ha comprobado. El tono seguro también es texto que encaja. Por eso hay que mirar si funciona, no cómo lo dice."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m0-ia",
+     "frente": "¿Cómo escribe un modelo de lenguaje?",
+     "dorso": "Trozo a trozo, eligiendo lo que mejor encaja con lo anterior. No comprueba si es verdad."
+    },
+    {
+     "id": "m0-pedir",
+     "frente": "Tres cosas que tiene que llevar una buena pregunta sobre un fallo",
+     "dorso": "Qué hiciste, qué salió y qué esperabas."
+    }
+   ]
+  },
+  {
+   "id": "m0s2",
+   "titulo": "Git y tu cuenta de GitHub",
+   "donde": "pc",
+   "min": 32,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "final, final2, final_BUENO",
+     "texto": "Seguro que tienes una carpeta así, con copias de un mismo vídeo. No sabes qué cambia de una a otra ni a cuál volver si rompes algo. Los programadores tenían el mismo problema con carpetas enteras. **Git** es el programa que lo arregla: la carpeta queda limpia y él recuerda cada versión."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Guardar partida",
+     "texto": "Cuando algo funciona, guardas una versión con una nota. Eso es un **commit**, como guardar partida en un juego: si luego la lías, vuelves ahí. Todo pasa en tu ordenador. **GitHub** es otra cosa: una web donde subes una copia, para no perderla y para enseñarla. Subirla se llama **push**."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Instala Git",
+     "texto": "Baja el instalador para Windows y acepta lo que viene marcado. Luego cierra la terminal, ábrela de nuevo y comprueba que está.",
+     "enlace": {
+      "titulo": "Git para Windows",
+      "url": "https://git-scm.com/install/windows"
+     },
+     "comando": [
+      "git --version"
+     ],
+     "compruebo": "Sale un número de versión."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Crea tu cuenta",
+     "texto": "El nombre de usuario saldrá en la dirección de tus webs, así que elige uno que te guste enseñar. Activa la verificación en dos pasos cuando te lo ofrezca.",
+     "enlace": {
+      "titulo": "Crear cuenta en GitHub",
+      "url": "https://github.com/signup"
+     },
+     "compruebo": "Entras en github.com con tu cuenta."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Firma tus partidas sin enseñar tu correo",
+     "texto": "Cada partida lleva un nombre y un correo, y en un proyecto público los ve cualquiera. En **Settings → Emails** marca que tu correo sea privado y copia el que acaba en `noreply.github.com`. Usa ese.",
+     "enlace": {
+      "titulo": "Ajustes de correo",
+      "url": "https://github.com/settings/emails"
+     },
+     "comando": [
+      "git config --global user.name \"TU-NOMBRE\"",
+      "git config --global user.email \"TU-CORREO-NOREPLY\"",
+      "git config --global --list"
+     ],
+     "compruebo": "En la lista salen tu nombre y el correo privado."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Se te rompe el ordenador. Habías hecho `commit` de todo, pero no `push`. ¿Qué pasa con tu código?",
+     "codigo": [],
+     "opciones": [
+      "Está a salvo en GitHub",
+      "Se pierde",
+      "GitHub guarda la última versión sola"
+     ],
+     "correcta": 1,
+     "valida": "no",
+     "porque": "`commit` guarda en tu ordenador. Solo `push` lo manda a GitHub."
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "¿Qué diferencia hay entre Git y GitHub?",
+     "modelo": "Git es el programa que guarda versiones en mi ordenador y funciona sin internet. GitHub es una web donde subo una copia de esas versiones."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m0-git",
+     "frente": "¿Git o GitHub? El que funciona sin internet",
+     "dorso": "Git. GitHub es la web donde subes la copia."
+    },
+    {
+     "id": "m0-push",
+     "frente": "¿Qué hace `git push`?",
+     "dorso": "Manda a GitHub las partidas que ya habías guardado con `commit`."
+    }
+   ]
+  },
+  {
+   "id": "m0s3",
+   "titulo": "Esta app, en tu móvil",
+   "donde": "pc",
+   "min": 25,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Publicar es subir una carpeta",
+     "texto": "Esta app son archivos sueltos: HTML, CSS y JavaScript. Si GitHub los sirve en una dirección con `https`, el móvil la puede instalar como cualquier otra. En la cuenta gratis el código queda público. Tu progreso no se sube: vive en cada dispositivo."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Crea el sitio",
+     "texto": "Repositorio nuevo, de nombre `codigo`, público y vacío: sin README ni nada marcado.",
+     "enlace": {
+      "titulo": "Repositorio nuevo",
+      "url": "https://github.com/new"
+     },
+     "compruebo": "GitHub te enseña una página con instrucciones para subir tu código."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Sube la app",
+     "texto": "Uno a uno, en la terminal. Cambia `TU-USUARIO` por el tuyo. En el último se abrirá el navegador para que entres en tu cuenta.",
+     "comando": [
+      "cd \"$env:USERPROFILE\\Documents\\canx-codigo\\app\"",
+      "git init -b main",
+      "git add .",
+      "git commit -m \"Primera versión\"",
+      "git remote add origin https://github.com/TU-USUARIO/codigo.git",
+      "git push -u origin main"
+     ],
+     "compruebo": "Recargas GitHub y ves los archivos."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Enciende la web",
+     "texto": "En tu repositorio: **Settings → Pages**. En «Branch» elige `main` y la carpeta `/ (root)`, y guarda. Tarda un par de minutos en salir la dirección.",
+     "compruebo": "Abres `TU-USUARIO.github.io/codigo` y ves la app."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Instálala",
+     "texto": "Abre esa dirección en el Chrome del móvil. En el menú de los tres puntos, **Instalar aplicación** o **Añadir a pantalla de inicio**. Pon el modo avión y ábrela: las lecciones del móvil tienen que funcionar igual.",
+     "compruebo": "Está en tu pantalla de inicio y abre sin conexión."
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "Explica el camino que hace un cambio tuyo desde que lo escribes hasta que lo ves en el móvil.",
+     "modelo": "Cambio el archivo en mi ordenador, lo añado con `git add`, guardo la partida con `git commit` y la mando con `git push`. GitHub publica la carpeta y el móvil descarga la versión nueva al abrir la app con conexión."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m0-orden",
+     "frente": "Los tres comandos para que un cambio llegue a GitHub, en orden",
+     "dorso": "`git add`, `git commit`, `git push`."
+    }
+   ]
+  }
+ ]
+}

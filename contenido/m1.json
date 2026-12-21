@@ -1,0 +1,1173 @@
+{
+ "id": "m1",
+ "n": 1,
+ "titulo": "Leer código",
+ "resumen": "Variables, tipos y condiciones. Adivinar qué hace un programa antes de darle a ejecutar.",
+ "cuando": "11 – 24 enero",
+ "proyecto": "cortes",
+ "recursos": [
+  {
+   "tipo": "video",
+   "titulo": "CS50P, clase 0: funciones y variables",
+   "url": "https://www.youtube.com/watch?v=JP7ITIXGpHk",
+   "nota": "Harvard, en inglés",
+   "min": 106
+  },
+  {
+   "tipo": "video",
+   "titulo": "CS50P, clase 1: condiciones",
+   "url": "https://www.youtube.com/watch?v=_b6NgY_pMdw",
+   "nota": "Harvard, en inglés",
+   "min": 56
+  },
+  {
+   "tipo": "video",
+   "titulo": "Python desde cero, MoureDev",
+   "url": "https://www.youtube.com/watch?v=Kp4Mvapo5kc",
+   "nota": "En español. Solo la primera parte"
+  },
+  {
+   "tipo": "practica",
+   "titulo": "Python Tutor",
+   "url": "https://pythontutor.com/python-compiler.html",
+   "nota": "Pega tu código y míralo paso a paso"
+  },
+  {
+   "tipo": "practica",
+   "titulo": "Learn Git Branching",
+   "url": "https://learngitbranching.js.org/?locale=es_ES",
+   "nota": "Git como un juego, en español"
+  }
+ ],
+ "sesiones": [
+  {
+   "id": "m1s1",
+   "titulo": "Un nombre para cada cosa",
+   "donde": "movil",
+   "min": 12,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Una variable es una etiqueta",
+     "texto": "Le pones nombre a un valor para usarlo después. El `=` no pregunta si son iguales: da una orden. **Guarda esto aquí.**",
+     "codigo": [
+      "bpm = 90",
+      "print(bpm)"
+     ],
+     "salida": "90"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué sale por pantalla?",
+     "codigo": [
+      "clips = 4",
+      "clips = 7",
+      "print(clips)"
+     ],
+     "opciones": [
+      "4",
+      "7",
+      "11",
+      "clips"
+     ],
+     "correcta": 1,
+     "porque": "La etiqueta se despega del 4 y se pega al 7. El 4 ya no lo recuerda nadie."
+    },
+    {
+     "tipo": "traza",
+     "titulo": "Míralo por dentro",
+     "texto": "Avanza línea a línea y fíjate en `b` cuando cambia `a`.",
+     "codigo": [
+      "a = 10",
+      "b = a",
+      "a = 25",
+      "print(b)"
+     ],
+     "pasos": [
+      {
+       "linea": 0,
+       "vars": {},
+       "salida": ""
+      },
+      {
+       "linea": 1,
+       "vars": {
+        "a": "10"
+       },
+       "salida": ""
+      },
+      {
+       "linea": 2,
+       "vars": {
+        "a": "10",
+        "b": "10"
+       },
+       "salida": ""
+      },
+      {
+       "linea": 3,
+       "vars": {
+        "a": "25",
+        "b": "10"
+       },
+       "salida": ""
+      },
+      {
+       "linea": null,
+       "vars": {
+        "a": "25",
+        "b": "10"
+       },
+       "salida": "10\n"
+      }
+     ]
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Se venden dos camisetas. ¿Qué sale?",
+     "codigo": [
+      "stock = 50",
+      "antes = stock",
+      "stock = stock - 2",
+      "print(antes)"
+     ],
+     "opciones": [
+      "48",
+      "52",
+      "50",
+      "Un error"
+     ],
+     "correcta": 2,
+     "porque": "`antes` guardó el 50 en ese momento. Lo que le pase luego a `stock` no le afecta."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "El nombre es para ti",
+     "texto": "Al ordenador le da igual que se llame `x`. A ti, dentro de un mes, no. Se escribe en minúsculas, con `_` en vez de espacios, y sin empezar por un número.",
+     "codigo": [
+      "duracion_clip = 12",
+      "print(duracion_clip)"
+     ],
+     "salida": "12"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Uno de estos nombres no se puede usar. ¿Cuál?",
+     "codigo": [],
+     "opciones": [
+      "clip_2",
+      "_clip",
+      "2_clip",
+      "clipDos"
+     ],
+     "correcta": 2,
+     "valida": "no",
+     "porque": "Un nombre no puede empezar por un número. Los demás funcionan, aunque en Python se prefiere `clip_dos` a `clipDos`."
+    },
+    {
+     "tipo": "ordena",
+     "pregunta": "Pasa 3 minutos a segundos y enséñalo. Sobra una línea.",
+     "lineas": [
+      "minutos = 3",
+      "segundos = minutos * 60",
+      "print(segundos)"
+     ],
+     "sobran": [
+      "minutos * 60 = segundos"
+     ],
+     "salida": "180",
+     "porque": "A la izquierda del `=` va siempre el nombre donde guardas. A la derecha, la cuenta.",
+     "alternativas": []
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "Tiene que decir cuánto dura el vídeo entero.",
+     "dice": "Hecho. Suma todas las partes del vídeo.",
+     "codigo": [
+      "intro = 5",
+      "cuerpo = 42",
+      "cierre = 8",
+      "total = intro + cuerpo",
+      "print(total)"
+     ],
+     "linea": 3,
+     "arreglo": "total = intro + cuerpo + cierre",
+     "salida": "55",
+     "porque": "`cierre` está creado, pero nadie lo usa. Una variable que no se usa casi siempre es una pista.",
+     "sale": "47"
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "Después de `b = a`, cambias `a`. ¿Por qué `b` sigue igual? Cuéntaselo a alguien que no programa.",
+     "modelo": "Porque `b = a` copia lo que valía `a` en ese momento. No deja los dos nombres atados. Si luego `a` pasa a valer otra cosa, `b` se queda con lo que tenía."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m1-igual",
+     "frente": "¿Qué hace `=` en Python?",
+     "dorso": "Guarda el valor de la derecha en el nombre de la izquierda. No compara."
+    },
+    {
+     "id": "m1-reasigna",
+     "frente": "`x = 4` y después `x = 7`. ¿Qué queda del 4?",
+     "dorso": "Nada. El nombre `x` ahora apunta al 7."
+    },
+    {
+     "id": "m1-nombres",
+     "frente": "¿Por qué `2_clip` no vale como nombre?",
+     "dorso": "Un nombre no puede empezar por un número."
+    }
+   ]
+  },
+  {
+   "id": "m1s2",
+   "titulo": "Números que no son números",
+   "donde": "movil",
+   "min": 14,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "90 y \"90\" no son lo mismo",
+     "texto": "Con comillas es un texto: dos caracteres dibujados. Sin comillas es un número y se puede calcular con él. Python los llama `str` e `int`. Si lleva decimales, `float`.",
+     "codigo": [
+      "print(type(90))",
+      "print(type(\"90\"))",
+      "print(type(0.5))"
+     ],
+     "salida": "<class 'int'>\n<class 'str'>\n<class 'float'>"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué sale?",
+     "codigo": [
+      "print(\"90\" * 4)"
+     ],
+     "opciones": [
+      "360",
+      "90909090",
+      "Un error",
+      "90 90 90 90"
+     ],
+     "correcta": 1,
+     "porque": "Multiplicar un texto lo repite. No hay error ni aviso: sale algo absurdo y el programa sigue tan tranquilo."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Y aquí?",
+     "codigo": [
+      "a = \"4\"",
+      "b = \"4\"",
+      "print(a + b)"
+     ],
+     "opciones": [
+      "8",
+      "44",
+      "4 4",
+      "Un error"
+     ],
+     "correcta": 1,
+     "porque": "Sumar dos textos los pega, uno detrás del otro."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Convertir",
+     "texto": "`int()` convierte a número entero, `float()` a decimal y `str()` a texto. Te hará falta mucho: lo que alguien escribe con el teclado llega **siempre** como texto.",
+     "codigo": [
+      "escrito = \"90\"",
+      "bpm = int(escrito)",
+      "print(bpm + 10)"
+     ],
+     "salida": "100"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué pasa al ejecutarlo?",
+     "codigo": [
+      "numero = 3",
+      "print(\"Clip \" + numero)"
+     ],
+     "opciones": [
+      "Clip 3",
+      "Clip3",
+      "Un error",
+      "Clip numero"
+     ],
+     "correcta": 2,
+     "valida": "error:TypeError",
+     "porque": "Python no sabe si quieres pegar o sumar, y se para con un `TypeError`. Mejor eso que inventarse el resultado."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Textos con huecos",
+     "texto": "Pon una `f` delante de las comillas y mete lo que quieras entre llaves. Python rellena el hueco y convierte solo.",
+     "codigo": [
+      "clip = 3",
+      "total = 12",
+      "print(f\"Clip {clip} de {total}\")"
+     ],
+     "salida": "Clip 3 de 12"
+    },
+    {
+     "tipo": "ordena",
+     "pregunta": "Alguien ha escrito 128. Enseña el doble. Sobra una línea.",
+     "lineas": [
+      "escrito = \"128\"",
+      "bpm = int(escrito)",
+      "print(f\"El doble es {bpm * 2}\")"
+     ],
+     "sobran": [
+      "bpm = escrito * 2"
+     ],
+     "salida": "El doble es 256",
+     "porque": "Primero conviertes y después calculas. Al revés, `escrito * 2` daría 128128.",
+     "alternativas": []
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "Pasa minutos a segundos. La primera línea es lo que ha escrito la persona: esa no se toca.",
+     "dice": "Probado con varios valores. Funciona.",
+     "codigo": [
+      "minutos = \"3\"",
+      "segundos = minutos * 60",
+      "print(f\"Son {segundos} segundos\")"
+     ],
+     "linea": 1,
+     "arreglo": "segundos = int(minutos) * 60",
+     "salida": "Son 180 segundos",
+     "porque": "`minutos` es un texto. La cuenta lo repite 60 veces y sale un número larguísimo de treses.",
+     "sale": "Son 333333333333333333333333333333333333333333333333333333333333 segundos"
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "¿Por qué `\"90\" * 4` no da 360, y por qué es peor que si diera un error?",
+     "modelo": "Porque con comillas es un texto, y multiplicar un texto lo repite. Es peor que un error porque el programa no se para: sigue con un dato falso y te enteras tarde, o no te enteras."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m1-str-int",
+     "frente": "¿Qué da `\"4\" + \"4\"`?",
+     "dorso": "`\"44\"`. Sumar textos los pega."
+    },
+    {
+     "id": "m1-input-texto",
+     "frente": "¿De qué tipo es lo que alguien escribe con el teclado?",
+     "dorso": "Texto (`str`), siempre. Hay que convertirlo con `int()` o `float()`."
+    },
+    {
+     "id": "m1-fstring",
+     "frente": "¿Cómo metes una variable dentro de un texto?",
+     "dorso": "Con una `f` delante y llaves: `f\"Clip {n}\"`."
+    }
+   ]
+  },
+  {
+   "id": "m1s3",
+   "titulo": "Tu primera calculadora",
+   "donde": "pc",
+   "min": 35,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Cuánto dura un golpe",
+     "texto": "A 120 BPM hay 120 golpes en 60 segundos, así que cada golpe dura `60 / 120`. Con esa cuenta sabes en qué segundo cortar un vídeo para que caiga con la música.",
+     "codigo": [
+      "bpm = 120",
+      "print(60 / bpm)"
+     ],
+     "salida": "0.5"
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "Tu base va a 90 BPM. Guarda en `golpe` lo que dura un golpe, en segundos.",
+     "codigo": [
+      "bpm = 90",
+      "golpe = 0"
+     ],
+     "solucion": [
+      "bpm = 90",
+      "golpe = 60 / bpm"
+     ],
+     "pruebas": [
+      {
+       "texto": "bpm sigue valiendo 90",
+       "llama": "bpm",
+       "espera": 90
+      },
+      {
+       "texto": "golpe dura 0,667 segundos",
+       "llama": "round(golpe, 3)",
+       "espera": 0.667
+      }
+     ],
+     "pistas": [
+      "¿Cuántos segundos tiene un minuto? ¿Entre cuántos golpes los repartes?",
+      "La cuenta es la del ejemplo de antes, pero con la variable `bpm`."
+     ]
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "Un compás son 4 golpes. Guárdalo en `compas`, redondeado a 2 decimales, y enseña la frase `Un compás dura 2.67 s`.",
+     "codigo": [
+      "bpm = 90",
+      "golpe = 60 / bpm",
+      "compas = 0",
+      "print(\"\")"
+     ],
+     "solucion": [
+      "bpm = 90",
+      "golpe = 60 / bpm",
+      "compas = round(golpe * 4, 2)",
+      "print(f\"Un compás dura {compas} s\")"
+     ],
+     "pruebas": [
+      {
+       "texto": "compas vale 2,67",
+       "llama": "compas",
+       "espera": 2.67
+      },
+      {
+       "texto": "enseña la frase exacta",
+       "salida": "Un compás dura 2.67 s"
+      }
+     ],
+     "pistas": [
+      "`round(numero, 2)` deja dos decimales. ¿Qué número le das?",
+      "Para la frase: una `f` delante de las comillas y `compas` entre llaves."
+     ]
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Dividir y lo que sobra",
+     "texto": "`//` divide y se queda con la parte entera. `%` te da el resto. Juntos sirven para pasar segundos a minutos: cuántos minutos caben y cuántos segundos sobran.",
+     "codigo": [
+      "print(135 // 60)",
+      "print(135 % 60)"
+     ],
+     "salida": "2\n15"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "17 clips en filas de 4. ¿Qué sale?",
+     "codigo": [
+      "print(17 // 4, 17 % 4)"
+     ],
+     "opciones": [
+      "4.25 0",
+      "4 1",
+      "1 4",
+      "5 3"
+     ],
+     "correcta": 1,
+     "porque": "Caben 4 filas enteras y sobra 1 clip."
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "Un vídeo dura 135 segundos. Enséñalo como en el reproductor: `2:15`.",
+     "codigo": [
+      "total = 135",
+      "print(total)"
+     ],
+     "solucion": [
+      "total = 135",
+      "minutos = total // 60",
+      "segundos = total % 60",
+      "print(f\"{minutos}:{segundos}\")"
+     ],
+     "pruebas": [
+      {
+       "texto": "enseña 2:15",
+       "salida": "2:15"
+      },
+      {
+       "texto": "total sigue valiendo 135",
+       "llama": "total",
+       "espera": 135
+      }
+     ],
+     "pistas": [
+      "Hazlo en dos partes: primero los minutos y luego los segundos que sobran.",
+      "Los dos puntos van dentro del texto con `f`, entre las dos llaves."
+     ]
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "Con 125 segundos sale `2:5`, y ningún reproductor lo pone así. Arréglalo para que salga `2:05`. Dentro de las llaves, `:02d` significa «dos cifras, rellena con ceros».",
+     "codigo": [
+      "total = 125",
+      "print(f\"{total // 60}:{total % 60}\")"
+     ],
+     "solucion": [
+      "total = 125",
+      "print(f\"{total // 60}:{total % 60:02d}\")"
+     ],
+     "pruebas": [
+      {
+       "texto": "enseña 2:05",
+       "salida": "2:05"
+      }
+     ],
+     "pistas": [
+      "¿Cuál de los dos números necesita siempre dos cifras?",
+      "Se pone justo antes de cerrar la llave: `{numero:02d}`."
+     ]
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "Ahora los BPM los escribe la persona. `input()` se lo pregunta y devuelve lo que teclee. Haz que la cuenta funcione.",
+     "codigo": [
+      "bpm = input(\"BPM: \")",
+      "compas = 60 / bpm * 4",
+      "print(f\"{compas} s\")"
+     ],
+     "solucion": [
+      "bpm = int(input(\"BPM: \"))",
+      "compas = 60 / bpm * 4",
+      "print(f\"{compas} s\")"
+     ],
+     "pruebas": [
+      {
+       "texto": "si escribe 120, sale 2.0 s",
+       "entradas": [
+        "120"
+       ],
+       "salida": "2.0 s"
+      },
+      {
+       "texto": "si escribe 60, sale 4.0 s",
+       "entradas": [
+        "60"
+       ],
+       "salida": "4.0 s"
+      },
+      {
+       "texto": "bpm es un número",
+       "entradas": [
+        "120"
+       ],
+       "llama": "bpm",
+       "espera": 120
+      }
+     ],
+     "pistas": [
+      "Dale a comprobar y lee el error. ¿De qué tipo es lo que devuelve `input()`?",
+      "Envuelve el `input()` entero dentro de `int( )`."
+     ]
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "¿Qué hacen `//` y `%`, y para qué los has usado hoy?",
+     "modelo": "`//` dice cuántas veces cabe un número en otro, sin decimales. `%` dice cuánto sobra. Con 135 segundos: caben 2 minutos y sobran 15 segundos."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m1-division",
+     "frente": "¿Qué da `17 % 4`?",
+     "dorso": "1. Es lo que sobra: 4 × 4 = 16, y falta 1 hasta 17."
+    },
+    {
+     "id": "m1-input-int",
+     "frente": "¿Cómo lees un número del teclado?",
+     "dorso": "`int(input(\"BPM: \"))`"
+    },
+    {
+     "id": "m1-ceros",
+     "frente": "¿Cómo enseñas un 5 como `05`?",
+     "dorso": "`f\"{n:02d}\"`"
+    }
+   ]
+  },
+  {
+   "id": "m1s4",
+   "titulo": "Decidir",
+   "donde": "movil",
+   "min": 15,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Si pasa esto, haz aquello",
+     "texto": "`if` hace una pregunta. Lo que va metido hacia la derecha solo ocurre si la respuesta es sí. Ese espacio no es decoración: es lo que le dice a Python qué va dentro.",
+     "codigo": [
+      "segundos = 40",
+      "if segundos > 90:",
+      "    print(\"Muy largo\")",
+      "else:",
+      "    print(\"Vale para un reel\")"
+     ],
+     "salida": "Vale para un reel"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Fíjate en el espacio de la izquierda. ¿Qué sale?",
+     "codigo": [
+      "segundos = 30",
+      "if segundos > 60:",
+      "    print(\"largo\")",
+      "print(\"fin\")"
+     ],
+     "opciones": [
+      "largo\nfin",
+      "largo",
+      "fin",
+      "Nada"
+     ],
+     "correcta": 2,
+     "porque": "El último `print` no está dentro del `if`, así que se ejecuta siempre. El primero se salta."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Comparar",
+     "texto": "Para preguntar si dos cosas son iguales se usa `==`, con dos. Además están `!=` (distinto), `>`, `<`, `>=` y `<=`. La respuesta es siempre `True` o `False`.",
+     "codigo": [
+      "goles = 7",
+      "print(goles == 7)",
+      "print(goles != 7)"
+     ],
+     "salida": "True\nFalse"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Justo en el límite. ¿Qué sale?",
+     "codigo": [
+      "edad = 18",
+      "if edad > 18:",
+      "    print(\"entra\")",
+      "else:",
+      "    print(\"fuera\")"
+     ],
+     "opciones": [
+      "entra",
+      "fuera",
+      "18",
+      "Un error"
+     ],
+     "correcta": 1,
+     "porque": "18 no es mayor que 18. Muchos fallos viven justo en el borde: prueba siempre el número exacto."
+    },
+    {
+     "tipo": "traza",
+     "titulo": "Más de dos caminos",
+     "texto": "`elif` es «si no, prueba con esto». En cuanto uno dice que sí, los demás ni se miran. Sigue el recorrido.",
+     "codigo": [
+      "duracion = 75",
+      "if duracion <= 15:",
+      "    formato = \"story\"",
+      "elif duracion <= 90:",
+      "    formato = \"reel\"",
+      "else:",
+      "    formato = \"YouTube\"",
+      "print(formato)"
+     ],
+     "pasos": [
+      {
+       "linea": 0,
+       "vars": {},
+       "salida": ""
+      },
+      {
+       "linea": 1,
+       "vars": {
+        "duracion": "75"
+       },
+       "salida": ""
+      },
+      {
+       "linea": 3,
+       "vars": {
+        "duracion": "75"
+       },
+       "salida": ""
+      },
+      {
+       "linea": 4,
+       "vars": {
+        "duracion": "75"
+       },
+       "salida": ""
+      },
+      {
+       "linea": 7,
+       "vars": {
+        "duracion": "75",
+        "formato": "'reel'"
+       },
+       "salida": ""
+      },
+      {
+       "linea": null,
+       "vars": {
+        "duracion": "75",
+        "formato": "'reel'"
+       },
+       "salida": "reel\n"
+      }
+     ]
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Un 9 en el examen. ¿Qué sale?",
+     "codigo": [
+      "nota = 9",
+      "if nota >= 5:",
+      "    print(\"aprobado\")",
+      "elif nota >= 9:",
+      "    print(\"sobresaliente\")"
+     ],
+     "opciones": [
+      "sobresaliente",
+      "aprobado",
+      "aprobado\nsobresaliente",
+      "Nada"
+     ],
+     "correcta": 1,
+     "porque": "La primera pregunta ya dice que sí y ahí se acaba. Lo más exigente tiene que ir primero."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Dos preguntas a la vez",
+     "texto": "`and` pide que se cumplan las dos. `or` se conforma con una. `not` le da la vuelta.",
+     "codigo": [
+      "stock = 3",
+      "pide = 2",
+      "print(stock >= pide and pide <= 2)",
+      "print(stock == 0 or pide > 2)"
+     ],
+     "salida": "True\nFalse"
+    },
+    {
+     "tipo": "ordena",
+     "pregunta": "Si mete el 60 % o más, es un buen partido. Monta el programa.",
+     "lineas": [
+      "goles = 7",
+      "tiros = 10",
+      "if goles / tiros >= 0.6:",
+      "    print(\"buen partido\")",
+      "else:",
+      "    print(\"a mejorar\")"
+     ],
+     "sobran": [],
+     "salida": "buen partido",
+     "porque": "Primero los datos y después la pregunta. Cada `print` va dentro de su camino.",
+     "alternativas": [
+      [
+       "tiros = 10",
+       "goles = 7",
+       "if goles / tiros >= 0.6:",
+       "    print(\"buen partido\")",
+       "else:",
+       "    print(\"a mejorar\")"
+      ]
+     ]
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "Máximo 2 camisetas por persona. Alguien pide 2.",
+     "dice": "Listo. He limitado la compra a 2 por persona.",
+     "codigo": [
+      "pide = 2",
+      "if pide >= 2:",
+      "    print(\"Demasiadas\")",
+      "else:",
+      "    print(\"Vendido\")"
+     ],
+     "linea": 1,
+     "arreglo": "if pide > 2:",
+     "salida": "Vendido",
+     "porque": "Con `>=`, el 2 también se rechaza. El límite se prueba justo en el borde: 1, 2 y 3.",
+     "sale": "Demasiadas"
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "¿En qué se diferencian `=` y `==`?",
+     "modelo": "`=` da una orden: guarda este valor en este nombre. `==` hace una pregunta: ¿son iguales? Y responde `True` o `False`."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m1-igualigual",
+     "frente": "¿Diferencia entre `=` y `==`?",
+     "dorso": "`=` guarda. `==` pregunta si son iguales."
+    },
+    {
+     "id": "m1-elif",
+     "frente": "En una cadena `if / elif / else`, ¿cuántos caminos se ejecutan?",
+     "dorso": "Uno: el primero que diga que sí. Por eso lo más exigente va arriba."
+    },
+    {
+     "id": "m1-borde",
+     "frente": "El límite es 2. ¿Qué tres números pruebas?",
+     "dorso": "1, 2 y 3: antes, justo en el borde y después."
+    }
+   ]
+  },
+  {
+   "id": "m1s5",
+   "titulo": "Leer antes de ejecutar",
+   "donde": "pc",
+   "min": 40,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Tres pasadas",
+     "texto": "Ante un código que no has escrito tú: **qué entra**, **qué sale** y **qué cambia por el camino**. En ese orden, y antes de darle a ejecutar. Si aciertas lo que va a salir, lo has entendido."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Haz las tres pasadas. ¿Qué sale?",
+     "codigo": [
+      "quedan = 5",
+      "pide = 3",
+      "limite = 2",
+      "if pide > limite:",
+      "    pide = limite",
+      "quedan = quedan - pide",
+      "print(quedan)"
+     ],
+     "opciones": [
+      "2",
+      "3",
+      "5",
+      "0"
+     ],
+     "correcta": 1,
+     "porque": "Pide 3, pero el programa lo rebaja a 2 sin decir nada. 5 − 2 = 3. ¿Te parece bien que no avise?"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Otra. ¿Qué sale?",
+     "codigo": [
+      "a = 1",
+      "b = 2",
+      "a = b",
+      "b = a",
+      "print(a, b)"
+     ],
+     "opciones": [
+      "2 1",
+      "1 2",
+      "2 2",
+      "1 1"
+     ],
+     "correcta": 2,
+     "porque": "Al hacer `a = b` se pierde el 1. Para intercambiarlos haría falta guardar uno aparte, o escribir `a, b = b, a`."
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "Decide el formato según los segundos. Hasta 15: `story`. Hasta 90: `reel`. Más: `YouTube`.",
+     "codigo": [
+      "segundos = int(input(\"Segundos: \"))",
+      "print(\"story\")"
+     ],
+     "solucion": [
+      "segundos = int(input(\"Segundos: \"))",
+      "if segundos <= 15:",
+      "    print(\"story\")",
+      "elif segundos <= 90:",
+      "    print(\"reel\")",
+      "else:",
+      "    print(\"YouTube\")"
+     ],
+     "pruebas": [
+      {
+       "texto": "10 segundos: story",
+       "entradas": [
+        "10"
+       ],
+       "salida": "story"
+      },
+      {
+       "texto": "15 segundos, justo en el borde: story",
+       "entradas": [
+        "15"
+       ],
+       "salida": "story"
+      },
+      {
+       "texto": "16 segundos: reel",
+       "entradas": [
+        "16"
+       ],
+       "salida": "reel"
+      },
+      {
+       "texto": "90 segundos: reel",
+       "entradas": [
+        "90"
+       ],
+       "salida": "reel"
+      },
+      {
+       "texto": "200 segundos: YouTube",
+       "entradas": [
+        "200"
+       ],
+       "salida": "YouTube"
+      }
+     ],
+     "pistas": [
+      "Son tres caminos: `if`, `elif` y `else`.",
+      "Si 15 y 90 entran en su grupo, ¿usas `<` o `<=`?"
+     ]
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "La IA dice que funciona. Quedan camisetas, alguien pide, y el programa enseña cuántas quedan. Máximo 2 por persona. Si no se puede vender, no cambia nada. Encuentra el fallo y arréglalo.",
+     "codigo": [
+      "quedan = int(input(\"Quedan: \"))",
+      "pide = int(input(\"Pide: \"))",
+      "if pide <= 2:",
+      "    quedan = quedan - pide",
+      "print(quedan)"
+     ],
+     "solucion": [
+      "quedan = int(input(\"Quedan: \"))",
+      "pide = int(input(\"Pide: \"))",
+      "if pide <= 2 and pide <= quedan:",
+      "    quedan = quedan - pide",
+      "print(quedan)"
+     ],
+     "pruebas": [
+      {
+       "texto": "quedan 50 y pide 1: quedan 49",
+       "entradas": [
+        "50",
+        "1"
+       ],
+       "salida": "49"
+      },
+      {
+       "texto": "quedan 50 y pide 3: quedan 50",
+       "entradas": [
+        "50",
+        "3"
+       ],
+       "salida": "50"
+      },
+      {
+       "texto": "quedan 1 y pide 2: queda 1",
+       "entradas": [
+        "1",
+        "2"
+       ],
+       "salida": "1"
+      },
+      {
+       "texto": "no quedan y pide 1: quedan 0",
+       "entradas": [
+        "0",
+        "1"
+       ],
+       "salida": "0"
+      },
+      {
+       "texto": "quedan 2 y pide 2: quedan 0",
+       "entradas": [
+        "2",
+        "2"
+       ],
+       "salida": "0"
+      }
+     ],
+     "pistas": [
+      "¿Con qué números crees que lo ha probado la IA? ¿Con cuáles no?",
+      "Hay dos razones para no vender. El `if` solo mira una."
+     ]
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Una carpeta para lo tuyo",
+     "texto": "Aquí vivirán tus programas durante todo el curso. Créala, dile a Git que la vigile y ábrela en VS Code.",
+     "comando": [
+      "mkdir \"$env:USERPROFILE\\Documents\\programas\"",
+      "cd \"$env:USERPROFILE\\Documents\\programas\"",
+      "git init -b main",
+      "code ."
+     ],
+     "compruebo": "VS Code se abre con la carpeta `programas`, vacía."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Guarda partida",
+     "texto": "En esa carpeta, crea `formato.py` con el programa de los formatos y ejecútalo. Cuando funcione, guárdalo en Git desde la terminal de VS Code. Cada `commit` es una partida guardada, con su nota.",
+     "comando": [
+      "python formato.py",
+      "git add formato.py",
+      "git commit -m \"Decide el formato según los segundos\"",
+      "git log --oneline"
+     ],
+     "compruebo": "En la lista sale tu frase."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Rómpelo y vuelve atrás",
+     "texto": "Borra tres líneas de `formato.py` y guarda. Con el primer comando ves qué ha cambiado; con el segundo, lo recuperas. Ojo: lo que no esté en un `commit` se pierde.",
+     "comando": [
+      "git diff",
+      "git restore formato.py"
+     ],
+     "compruebo": "El archivo vuelve a estar entero."
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "Una IA te pasa un programa y dice que lo ha probado. ¿Qué haces antes de creértelo?",
+     "modelo": "Miro qué entra, qué sale y qué cambia. Pienso los casos raros: el cero, el límite exacto, uno más y uno menos. Los pruebo yo y comparo con lo que esperaba."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m1-tres",
+     "frente": "Las tres pasadas para leer un código ajeno",
+     "dorso": "Qué entra, qué sale y qué cambia por el camino."
+    },
+    {
+     "id": "m1-commit",
+     "frente": "¿Qué hace `git commit -m \"...\"`?",
+     "dorso": "Guarda una partida de lo que habías añadido con `git add`, con esa nota."
+    },
+    {
+     "id": "m1-restore",
+     "frente": "Has roto un archivo y no lo has guardado en Git. ¿Cómo vuelves?",
+     "dorso": "`git restore archivo.py`. Recupera la última versión guardada y pierdes lo que hubiera sin guardar."
+    }
+   ]
+  },
+  {
+   "id": "m1s6",
+   "titulo": "Dónde cortar",
+   "donde": "pc",
+   "min": 45,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Lo que vas a construir",
+     "texto": "Un programa que te pregunta los BPM y te dice en qué segundos cortar para que el corte caiga con el compás. Lo usarás en DaVinci. A 120 BPM, el primer corte cae en el segundo 2, el siguiente en el 4, y así."
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "Pregunta los BPM y enseña los 4 primeros cortes, uno por línea y con 2 decimales. Todavía no sabes repetir, así que son cuatro `print`.",
+     "codigo": [
+      "bpm = int(input(\"BPM: \"))",
+      "compas = 60 / bpm * 4",
+      "print(round(compas, 2))"
+     ],
+     "solucion": [
+      "bpm = int(input(\"BPM: \"))",
+      "compas = 60 / bpm * 4",
+      "print(round(compas, 2))",
+      "print(round(compas * 2, 2))",
+      "print(round(compas * 3, 2))",
+      "print(round(compas * 4, 2))"
+     ],
+     "pruebas": [
+      {
+       "texto": "a 120 BPM: 2, 4, 6 y 8",
+       "entradas": [
+        "120"
+       ],
+       "salida": "2.0\n4.0\n6.0\n8.0"
+      },
+      {
+       "texto": "a 90 BPM: 2.67, 5.33, 8 y 10.67",
+       "entradas": [
+        "90"
+       ],
+       "salida": "2.67\n5.33\n8.0\n10.67"
+      }
+     ],
+     "pistas": [
+      "El segundo corte está a dos compases del principio. ¿Y el tercero?",
+      "Redondea al final. Si multiplicas un número ya redondeado, el error crece."
+     ]
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "Si alguien escribe 0, el programa revienta. Haz que diga `BPM no válido` cuando sea 0 o menos, y que con el resto enseñe el primer corte.",
+     "codigo": [
+      "bpm = int(input(\"BPM: \"))",
+      "compas = 60 / bpm * 4",
+      "print(round(compas, 2))"
+     ],
+     "solucion": [
+      "bpm = int(input(\"BPM: \"))",
+      "if bpm <= 0:",
+      "    print(\"BPM no válido\")",
+      "else:",
+      "    compas = 60 / bpm * 4",
+      "    print(round(compas, 2))"
+     ],
+     "pruebas": [
+      {
+       "texto": "con 0 avisa",
+       "entradas": [
+        "0"
+       ],
+       "salida": "BPM no válido"
+      },
+      {
+       "texto": "con -10 avisa",
+       "entradas": [
+        "-10"
+       ],
+       "salida": "BPM no válido"
+      },
+      {
+       "texto": "con 120 enseña 2.0",
+       "entradas": [
+        "120"
+       ],
+       "salida": "2.0"
+      }
+     ],
+     "pistas": [
+      "Dale a comprobar y lee el nombre del error: `ZeroDivisionError`. ¿En qué línea pasa?",
+      "La cuenta tiene que quedar dentro del `else`, para que ni se intente con un 0."
+     ]
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Pruébalo con una canción de verdad",
+     "texto": "Junta los dos programas en `cortes.py`, dentro de VS Code. Pon los BPM de una base tuya, lleva los cuatro segundos a DaVinci y mira si el corte cae con el golpe. Si no cae, piensa en qué segundo empieza la música.",
+     "comando": [
+      "python cortes.py"
+     ],
+     "compruebo": "Has puesto al menos un corte con tu número y cae bien."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Súbelo",
+     "texto": "Crea en GitHub un repositorio vacío llamado `programas`; puede ser privado. La primera vez hay que decirle a tu carpeta dónde está, cambiando `TU-USUARIO` por el tuyo. A partir de ahora bastará con `git push`.",
+     "comando": [
+      "git add cortes.py",
+      "git commit -m \"Calcula dónde cortar según los BPM\"",
+      "git remote add origin https://github.com/TU-USUARIO/programas.git",
+      "git push -u origin main"
+     ],
+     "compruebo": "Lo ves en tu página de GitHub, también desde el móvil.",
+     "enlace": {
+      "titulo": "Repositorio nuevo",
+      "url": "https://github.com/new"
+     }
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "¿Qué le falta a tu programa para que lo uses en todos tus vídeos?",
+     "modelo": "No hay una respuesta buena. Algunas ideas: que pregunte cuántos cortes quieres, que sume el segundo en el que empieza la música, que acepte BPM con decimales. Apunta la tuya en el proyecto."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m1-redondeo",
+     "frente": "¿Redondeas antes o después de calcular?",
+     "dorso": "Después. Si calculas con números ya redondeados, el error crece."
+    },
+    {
+     "id": "m1-cero",
+     "frente": "¿Qué pasa si divides entre 0 en Python?",
+     "dorso": "Se para con `ZeroDivisionError`. Hay que comprobarlo antes con un `if`."
+    }
+   ]
+  }
+ ]
+}

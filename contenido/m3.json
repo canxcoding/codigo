@@ -1,0 +1,1193 @@
+{
+ "id": "m3",
+ "n": 3,
+ "titulo": "Funciones y pruebas",
+ "resumen": "Partir un problema en trozos y demostrar que cada trozo funciona.",
+ "cuando": "8 – 21 febrero",
+ "proyecto": "balonmano",
+ "recursos": [
+  {
+   "tipo": "video",
+   "titulo": "CS50P, clase 5: pruebas",
+   "url": "https://www.youtube.com/watch?v=tIrcxwLqzjQ",
+   "nota": "Harvard, en inglés",
+   "min": 51
+  },
+  {
+   "tipo": "video",
+   "titulo": "Testing con Python, MoureDev",
+   "url": "https://www.youtube.com/watch?v=344uwF1z2Gg",
+   "nota": "En español",
+   "min": 78
+  },
+  {
+   "tipo": "lectura",
+   "titulo": "Primeros pasos con pytest",
+   "url": "https://docs.pytest.org/en/stable/getting-started.html",
+   "nota": "La documentación oficial, en inglés"
+  },
+  {
+   "tipo": "practica",
+   "titulo": "Retos de MoureDev",
+   "url": "https://github.com/mouredev/roadmap-retos-programacion",
+   "nota": "En español, con soluciones de más gente"
+  }
+ ],
+ "sesiones": [
+  {
+   "id": "m3s1",
+   "titulo": "Una receta con nombre",
+   "donde": "movil",
+   "min": 14,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Una función es una receta con nombre",
+     "texto": "`def` crea una función: un nombre, lo que recibe entre paréntesis (los parámetros) y, con sangría, lo que hace. `return` es lo que te devuelve. Se usa escribiendo su nombre con paréntesis.",
+     "codigo": [
+      "def doble(n):",
+      "    return n * 2",
+      "print(doble(5))"
+     ],
+     "salida": "10"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué sale por pantalla?",
+     "codigo": [
+      "def aviso():",
+      "    print(\"corte\")",
+      "print(\"inicio\")"
+     ],
+     "opciones": [
+      "corte\ninicio",
+      "inicio",
+      "inicio\ncorte",
+      "Nada"
+     ],
+     "correcta": 1,
+     "porque": "`def` solo guarda la receta. No se ejecuta hasta que escribes `aviso()`."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Cada llamada ejecuta la receta entera",
+     "texto": "Escribe el nombre con paréntesis y Python hace todo lo de dentro. Dos llamadas, dos veces. Si la función recibe algo, se lo das entre los paréntesis.",
+     "codigo": [
+      "def aviso():",
+      "    print(\"corte\")",
+      "aviso()",
+      "aviso()"
+     ],
+     "salida": "corte\ncorte"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué sale?",
+     "codigo": [
+      "def segundos(minutos):",
+      "    return minutos * 60",
+      "print(segundos(3))"
+     ],
+     "opciones": [
+      "60",
+      "180",
+      "3",
+      "Un error"
+     ],
+     "correcta": 1,
+     "porque": "El 3 que le pasas entra como `minutos`. Y 3 × 60 son 180."
+    },
+    {
+     "tipo": "ordena",
+     "pregunta": "Monta una función que dé los minutos enteros de una duración y enséñalo. Sobra una línea.",
+     "lineas": [
+      "def minutos(seg):",
+      "    return seg // 60",
+      "print(minutos(150))"
+     ],
+     "sobran": [
+      "    return seg / 60"
+     ],
+     "salida": "2",
+     "porque": "El `return` va con sangría, dentro de la función. La llamada va fuera y al final.",
+     "alternativas": []
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "Un clip empieza en el segundo 12 y acaba en el 30. Tiene que decir cuánto dura.",
+     "dice": "Hecho. La función resta el final menos el inicio.",
+     "codigo": [
+      "def duracion(inicio, fin):",
+      "    return fin - inicio",
+      "print(duracion(30, 12))"
+     ],
+     "linea": 2,
+     "arreglo": "print(duracion(12, 30))",
+     "salida": "18",
+     "porque": "Los valores entran por orden: el primero es `inicio`. Con `(30, 12)` la resta sale al revés y da -18.",
+     "sale": "-18"
+    },
+    {
+     "tipo": "idea",
+     "titulo": "`return` corta la función",
+     "texto": "En cuanto Python llega a un `return`, sale de la función y devuelve ese valor. Lo que haya debajo ya no se ejecuta.",
+     "codigo": [
+      "def mitad(n):",
+      "    return n / 2",
+      "    print(\"no sale\")",
+      "print(mitad(8))"
+     ],
+     "salida": "4.0"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué sale?",
+     "codigo": [
+      "def mide(s):",
+      "    if s > 60:",
+      "        return \"largo\"",
+      "    return \"corto\"",
+      "print(mide(90))",
+      "print(mide(30))"
+     ],
+     "opciones": [
+      "corto\ncorto",
+      "largo\nlargo",
+      "largo\ncorto",
+      "largo"
+     ],
+     "correcta": 2,
+     "porque": "Con 90 entra en el `if` y sale con `return`. Con 30 no entra y llega al `return` de abajo."
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "¿Qué diferencia hay entre escribir una función y llamarla?",
+     "modelo": "Escribirla con `def` solo guarda la receta. Llamarla, con su nombre y paréntesis, es lo que hace que se ejecute. Puedes llamarla las veces que quieras."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m3-def",
+     "frente": "¿Qué hace `def`?",
+     "dorso": "Guarda una función con un nombre. No la ejecuta: hay que llamarla."
+    },
+    {
+     "id": "m3-orden-parametros",
+     "frente": "En `def duracion(inicio, fin)`, ¿en qué orden das los valores?",
+     "dorso": "En el mismo orden. El primero es `inicio` y el segundo `fin`."
+    },
+    {
+     "id": "m3-return-corta",
+     "frente": "¿Qué pasa con las líneas que hay debajo de un `return`?",
+     "dorso": "No se ejecutan: `return` sale de la función."
+    }
+   ]
+  },
+  {
+   "id": "m3s2",
+   "titulo": "Devolver no es enseñar",
+   "donde": "movil",
+   "min": 15,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "`print` enseña, `return` entrega",
+     "texto": "`print` escribe algo en pantalla y ahí se acaba. `return` entrega un valor para que el resto del programa lo use. Si vas a calcular con el resultado, necesitas `return`.",
+     "codigo": [
+      "def doble(n):",
+      "    return n * 2",
+      "x = doble(5) + 1",
+      "print(x)"
+     ],
+     "salida": "11"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Cómo acaba el programa?",
+     "codigo": [
+      "def doble(n):",
+      "    print(n * 2)",
+      "print(doble(5) + 1)"
+     ],
+     "opciones": [
+      "11",
+      "10\n11",
+      "Un error"
+     ],
+     "correcta": 2,
+     "valida": "error:TypeError",
+     "porque": "`doble(5)` escribe 10 pero no entrega nada. Sumarle 1 a ese «nada» da `TypeError`."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Sin `return` sale `None`",
+     "texto": "Si una función termina sin pasar por ningún `return`, devuelve `None`, que significa «nada». No es 0 ni un texto vacío.",
+     "codigo": [
+      "def corta():",
+      "    x = 1",
+      "print(corta())"
+     ],
+     "salida": "None"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué sale?",
+     "codigo": [
+      "def tipo(s):",
+      "    if s > 60:",
+      "        return \"largo\"",
+      "print(tipo(30))"
+     ],
+     "opciones": [
+      "largo",
+      "None",
+      "Un error"
+     ],
+     "correcta": 1,
+     "porque": "Con 30 no entra en el `if` y la función acaba sin `return`. Devuelve `None`."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Lo de dentro se queda dentro",
+     "texto": "Las variables que creas dentro de una función solo existen mientras se ejecuta. Fuera no se ven: usarlas da `NameError`. Lo que quieras sacar, sácalo con `return`.",
+     "codigo": [
+      "def suma(a, b):",
+      "    total = a + b",
+      "    return total",
+      "print(suma(2, 3))",
+      "print(total)"
+     ]
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué sale?",
+     "codigo": [
+      "bpm = 90",
+      "def sube():",
+      "    bpm = 120",
+      "sube()",
+      "print(bpm)"
+     ],
+     "opciones": [
+      "120",
+      "90",
+      "None",
+      "Un error"
+     ],
+     "correcta": 1,
+     "porque": "El `bpm = 120` de dentro es otra variable y desaparece al terminar. El de fuera sigue valiendo 90."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Valores por defecto",
+     "texto": "Un parámetro puede traer un valor por defecto: si no le das nada, usa ese. Si se lo das, manda el tuyo.",
+     "codigo": [
+      "def corte(seg, margen=2):",
+      "    return seg - margen",
+      "print(corte(30))",
+      "print(corte(30, 5))"
+     ],
+     "salida": "28\n25"
+    },
+    {
+     "tipo": "ordena",
+     "pregunta": "Una camiseta de 50 con 10 de descuento por defecto. Monta el programa. Sobra una línea.",
+     "lineas": [
+      "def precio(n, desc=10):",
+      "    return n - desc",
+      "print(precio(50))"
+     ],
+     "sobran": [
+      "print(precio)"
+     ],
+     "salida": "40",
+     "porque": "Sin segundo valor, `desc` vale 10 y la cuenta sale 50 − 10. Y `precio` sin paréntesis solo nombra la función.",
+     "alternativas": []
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "Tiene que devolver los BPM subidos en 10: con 90, tiene que dar 100.",
+     "dice": "Hecho. La función suma 10 a los BPM.",
+     "codigo": [
+      "def sube(bpm):",
+      "    bpm = bpm + 10",
+      "print(sube(90))"
+     ],
+     "linea": 1,
+     "arreglo": "    return bpm + 10",
+     "salida": "100",
+     "porque": "Calcula bien, pero no entrega nada: sale `None`. Falta el `return`.",
+     "sale": "None"
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "Una función hace la cuenta y la enseña con `print`. ¿Por qué no te sirve para seguir calculando con el resultado?",
+     "modelo": "`print` solo lo escribe en pantalla. La función no entrega nada y su resultado es `None`. Para usarlo en otra cuenta necesita un `return`."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m3-print-return",
+     "frente": "¿Diferencia entre `print` y `return`?",
+     "dorso": "`print` enseña en pantalla. `return` entrega el valor para seguir usándolo."
+    },
+    {
+     "id": "m3-none",
+     "frente": "¿Qué devuelve una función que no llega a ningún `return`?",
+     "dorso": "`None`, que significa «nada»."
+    },
+    {
+     "id": "m3-local",
+     "frente": "¿Se ve fuera una variable creada dentro de una función?",
+     "dorso": "No. Fuera da `NameError`. Lo que quieras sacar, con `return`."
+    }
+   ]
+  },
+  {
+   "id": "m3s3",
+   "titulo": "Escribir funciones",
+   "donde": "pc",
+   "min": 40,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Primero un caso a mano",
+     "texto": "Antes de escribir una función, haz un caso a mano: 3 goles de 4 tiros son un 75 %. Ese será tu comprobación. Después: nombre, qué recibe y qué devuelve.",
+     "codigo": [
+      "def porcentaje(goles, tiros):",
+      "    return goles / tiros * 100",
+      "print(porcentaje(3, 4))"
+     ],
+     "salida": "75.0"
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "Esta función revienta cuando un equipo no ha tirado: `porcentaje(0, 0)` da error. Arréglala para que en ese caso devuelva 0.0 y todo lo demás siga igual.",
+     "codigo": [
+      "def porcentaje(goles, tiros):",
+      "    return goles / tiros * 100"
+     ],
+     "solucion": [
+      "def porcentaje(goles, tiros):",
+      "    if tiros == 0:",
+      "        return 0.0",
+      "    return goles / tiros * 100"
+     ],
+     "pruebas": [
+      {
+       "texto": "3 goles de 4 tiros: 75.0",
+       "llama": "porcentaje(3, 4)",
+       "espera": 75.0
+      },
+      {
+       "texto": "0 goles de 5 tiros: 0.0",
+       "llama": "porcentaje(0, 5)",
+       "espera": 0.0
+      },
+      {
+       "texto": "sin tiros: 0.0",
+       "llama": "porcentaje(0, 0)",
+       "espera": 0.0
+      },
+      {
+       "texto": "5 de 5: 100.0",
+       "llama": "porcentaje(5, 5)",
+       "espera": 100.0
+      }
+     ],
+     "pistas": [
+      "Prueba `porcentaje(0, 0)` y lee el nombre del error. ¿Qué cuenta se hace con 0 tiros?",
+      "Mira antes de dividir: si `tiros` es 0, haz un `return` ya y no llegues a la cuenta."
+     ]
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Un equipo sin tiros y otro con 2 goles en 8. ¿Qué sale?",
+     "codigo": [
+      "def porcentaje(goles, tiros):",
+      "    if tiros == 0:",
+      "        return 0.0",
+      "    return goles / tiros * 100",
+      "print(porcentaje(0, 0))",
+      "print(porcentaje(2, 8))"
+     ],
+     "opciones": [
+      "Un error",
+      "0.0\n25.0",
+      "0\n25.0"
+     ],
+     "correcta": 1,
+     "porque": "Con 0 tiros entra en el `if` y devuelve 0.0 sin dividir. Con 8 tiros calcula 2 / 8 × 100 = 25.0."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Un trozo con nombre propio",
+     "texto": "Si un trozo se va a repetir, dale nombre. `dos_cifras` rellena con ceros, y otra función puede llamarla igual que llamas a `print`.",
+     "codigo": [
+      "def dos_cifras(n):",
+      "    return f\"{n:02d}\"",
+      "print(dos_cifras(5))",
+      "print(dos_cifras(12))"
+     ],
+     "salida": "05\n12"
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "Escribe `reloj(total)`: recibe segundos y devuelve el tiempo como un reproductor, `2:05`. Usa `dos_cifras` para los segundos. Ahora devuelve `2:5`.",
+     "codigo": [
+      "def dos_cifras(n):",
+      "    return f\"{n:02d}\"",
+      "def reloj(total):",
+      "    return f\"{total // 60}:{total % 60}\""
+     ],
+     "solucion": [
+      "def dos_cifras(n):",
+      "    return f\"{n:02d}\"",
+      "def reloj(total):",
+      "    return f\"{total // 60}:{dos_cifras(total % 60)}\""
+     ],
+     "pruebas": [
+      {
+       "texto": "125 segundos: 2:05",
+       "llama": "reloj(125)",
+       "espera": "2:05"
+      },
+      {
+       "texto": "9 segundos: 0:09",
+       "llama": "reloj(9)",
+       "espera": "0:09"
+      },
+      {
+       "texto": "0 segundos: 0:00",
+       "llama": "reloj(0)",
+       "espera": "0:00"
+      },
+      {
+       "texto": "600 segundos: 10:00",
+       "llama": "reloj(600)",
+       "espera": "10:00"
+      }
+     ],
+     "pistas": [
+      "Los minutos salen bien. ¿Qué número necesita siempre dos cifras?",
+      "Dentro de las llaves puedes llamar a una función: `{dos_cifras(...)}` con los segundos sobrantes."
+     ]
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué sale?",
+     "codigo": [
+      "def golpe(bpm):",
+      "    return 60 / bpm",
+      "def compas(bpm):",
+      "    return golpe(bpm) * 4",
+      "print(compas(120))"
+     ],
+     "opciones": [
+      "0.5",
+      "480",
+      "2.0"
+     ],
+     "correcta": 2,
+     "porque": "`compas` llama a `golpe`: 60 / 120 = 0.5, y ese 0.5 × 4 = 2.0."
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "Es buen partido si se mete el 60 % o más de los tiros. Con 1 gol en 4 tiros tiene que decir False.",
+     "dice": "Probado con 3 goles en 4 tiros: da True, como tiene que ser. Funciona.",
+     "codigo": [
+      "def porcentaje(goles, tiros):",
+      "    return goles / tiros * 100",
+      "def buen_partido(goles, tiros):",
+      "    return porcentaje(tiros, goles) >= 60",
+      "print(buen_partido(1, 4))"
+     ],
+     "linea": 3,
+     "arreglo": "    return porcentaje(goles, tiros) >= 60",
+     "salida": "False",
+     "porque": "Pasa los valores al revés. Con 3 de 4 acierta casi por casualidad; con 1 de 4 calcula 400 % y dice True.",
+     "sale": "True"
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "Escribe `resumen(goles, tiros)`: devuelve un texto como `3/4 (75.0 %)`, con el porcentaje redondeado a un decimal. Usa `porcentaje`, que ya está escrita.",
+     "codigo": [
+      "def porcentaje(goles, tiros):",
+      "    if tiros == 0:",
+      "        return 0.0",
+      "    return goles / tiros * 100",
+      "def resumen(goles, tiros):",
+      "    return \"\""
+     ],
+     "solucion": [
+      "def porcentaje(goles, tiros):",
+      "    if tiros == 0:",
+      "        return 0.0",
+      "    return goles / tiros * 100",
+      "def resumen(goles, tiros):",
+      "    pct = round(porcentaje(goles, tiros), 1)",
+      "    return f\"{goles}/{tiros} ({pct} %)\""
+     ],
+     "pruebas": [
+      {
+       "texto": "3 de 4: 3/4 (75.0 %)",
+       "llama": "resumen(3, 4)",
+       "espera": "3/4 (75.0 %)"
+      },
+      {
+       "texto": "1 de 3 redondea a 33.3",
+       "llama": "resumen(1, 3)",
+       "espera": "1/3 (33.3 %)"
+      },
+      {
+       "texto": "sin tiros: 0/0 (0.0 %)",
+       "llama": "resumen(0, 0)",
+       "espera": "0/0 (0.0 %)"
+      },
+      {
+       "texto": "7 de 7: 7/7 (100.0 %)",
+       "llama": "resumen(7, 7)",
+       "espera": "7/7 (100.0 %)"
+      }
+     ],
+     "pistas": [
+      "Primero calcula el porcentaje llamando a `porcentaje` y redondéalo con `round(valor, 1)`.",
+      "Después monta el texto con una `f` y llaves. El `%` y los paréntesis van como texto normal."
+     ]
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "¿Para qué sirve que `resumen` llame a `porcentaje` en vez de repetir la cuenta?",
+     "modelo": "Si la cuenta está en un solo sitio, la arreglas una vez y vale para todo. Con el caso de 0 tiros pasa igual: lo protege `porcentaje` y `resumen` lo hereda."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m3-antes-de-dividir",
+     "frente": "¿Qué haces antes de dividir entre algo que puede ser 0?",
+     "dorso": "Con un `if`, si es 0, devuelves un valor ya y no llegas a la cuenta."
+    },
+    {
+     "id": "m3-una-llama-otra",
+     "frente": "¿Puede una función llamar a otra?",
+     "dorso": "Sí, igual que desde fuera. Así cada trozo hace una sola cosa."
+    },
+    {
+     "id": "m3-round",
+     "frente": "¿Cómo dejas un número con un decimal?",
+     "dorso": "`round(valor, 1)`"
+    }
+   ]
+  },
+  {
+   "id": "m3s4",
+   "titulo": "Probar lo que escribes",
+   "donde": "movil",
+   "min": 15,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "`assert` afirma algo",
+     "texto": "`assert` pone algo a prueba. Si es verdad, no pasa nada y el programa sigue. Si es falso, se para con `AssertionError`. Una prueba es una afirmación sobre lo que tu función tiene que devolver.",
+     "codigo": [
+      "def doble(n):",
+      "    return n * 2",
+      "assert doble(4) == 8",
+      "print(\"pasa\")"
+     ],
+     "salida": "pasa"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Cómo acaba?",
+     "codigo": [
+      "def doble(n):",
+      "    return n * 3",
+      "assert doble(4) == 8",
+      "print(\"pasa\")"
+     ],
+     "opciones": [
+      "pasa",
+      "Un error",
+      "8"
+     ],
+     "correcta": 1,
+     "valida": "error:AssertionError",
+     "porque": "`doble(4)` da 12 y la prueba esperaba 8. `assert` se para y el `print` ni se ejecuta."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Cuatro tipos de caso",
+     "texto": "No pruebes solo lo fácil. Un caso **normal**, un **borde** (justo en el límite), uno **vacío** (0 o nada) y uno **raro**. Los fallos viven sobre todo en los tres últimos. La última prueba de abajo revienta: ahí está el fallo.",
+     "codigo": [
+      "def porcentaje(g, t):",
+      "    return g / t * 100",
+      "assert porcentaje(3, 4) == 75",
+      "assert porcentaje(0, 4) == 0",
+      "assert porcentaje(0, 0) == 0"
+     ]
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Tiene que dar `True` desde 60 segundos. ¿Qué prueba detecta el fallo?",
+     "codigo": [
+      "def es_largo(seg):",
+      "    return seg > 60"
+     ],
+     "opciones": [
+      "assert es_largo(30) == False",
+      "assert es_largo(90) == True",
+      "assert es_largo(60) == True",
+      "assert es_largo(100) == True"
+     ],
+     "correcta": 2,
+     "valida": "no",
+     "porque": "Con 30, 90 y 100 la función acierta. Solo el 60, el borde, la delata: `60 > 60` es `False`."
+    },
+    {
+     "tipo": "ordena",
+     "pregunta": "Monta la función con su prueba del caso 0. Sobra una línea.",
+     "lineas": [
+      "def doble(n):",
+      "    return n * 2",
+      "assert doble(0) == 0",
+      "print(\"ok\")"
+     ],
+     "sobran": [
+      "assert doble(0) == 1"
+     ],
+     "salida": "ok",
+     "porque": "Primero la función, después la prueba y al final el aviso. Si la prueba pasa, se llega al `print`.",
+     "alternativas": [
+      [
+       "def doble(n):",
+       "    return n * 2",
+       "print(\"ok\")",
+       "assert doble(0) == 0"
+      ],
+      [
+       "print(\"ok\")",
+       "def doble(n):",
+       "    return n * 2",
+       "assert doble(0) == 0"
+      ]
+     ]
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Pruebas que no prueban nada",
+     "texto": "Algunas pruebas siempre pasan, así que no demuestran nada: `assert True`, comparar algo consigo mismo, o poner como esperado el resultado malo que ya da la función.",
+     "codigo": [
+      "def doble(n):",
+      "    return n + 2",
+      "assert True",
+      "assert doble(4) == doble(4)",
+      "assert doble(4) == 6"
+     ]
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Cuál de estas pruebas no comprueba nada?",
+     "codigo": [
+      "def clips(lista):",
+      "    return len(lista)"
+     ],
+     "opciones": [
+      "assert clips([4, 8]) == 2",
+      "assert clips([]) == 0",
+      "assert clips([5]) == clips([5])",
+      "assert clips([7, 7, 7]) == 3"
+     ],
+     "correcta": 2,
+     "valida": "no",
+     "porque": "Compara `clips([5])` con `clips([5])`: es lo mismo a los dos lados y nunca puede fallar. Las otras ponen el resultado a mano."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "La función está mal: debería doblar. ¿Qué sale?",
+     "codigo": [
+      "def doble(n):",
+      "    return n + 2",
+      "assert doble(2) == 4",
+      "print(\"pasa\")"
+     ],
+     "opciones": [
+      "Un error",
+      "pasa",
+      "4"
+     ],
+     "correcta": 1,
+     "porque": "2 + 2 y 2 × 2 dan 4. Con un solo caso, la función rota pasa. Por eso se prueban varios, y el 2 engaña."
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "Un vídeo de 60 segundos ya cuenta como largo. Tiene que decir True.",
+     "dice": "Probado. La función y su prueba pasan sin problema.",
+     "codigo": [
+      "def es_largo(seg):",
+      "    return seg > 60",
+      "assert es_largo(60) == es_largo(60)",
+      "print(es_largo(60))"
+     ],
+     "linea": 1,
+     "arreglo": "    return seg >= 60",
+     "salida": "True",
+     "porque": "La prueba compara la función consigo misma, así que nunca iba a fallar. Una buena prueba escribe el resultado esperado a mano.",
+     "sale": "False"
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "Una prueba pasa siempre, pase lo que pase. ¿Por qué es peor que no tener prueba?",
+     "modelo": "Porque da una confianza falsa: te dice que todo va bien cuando no se ha comprobado nada. Una prueba útil pone a mano el resultado esperado y puede fallar."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m3-assert",
+     "frente": "¿Qué hace `assert`?",
+     "dorso": "Afirma algo. Si es verdad, sigue. Si es falso, para con `AssertionError`."
+    },
+    {
+     "id": "m3-casos",
+     "frente": "¿Qué cuatro tipos de caso pruebas?",
+     "dorso": "Normal, borde, vacío y raro."
+    },
+    {
+     "id": "m3-prueba-inutil",
+     "frente": "¿Qué pruebas no comprueban nada?",
+     "dorso": "`assert True`, comparar algo consigo mismo y copiar como esperado el resultado malo."
+    }
+   ]
+  },
+  {
+   "id": "m3s5",
+   "titulo": "Cuando una prueba falla",
+   "donde": "pc",
+   "min": 40,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Cómo se lee un fallo",
+     "texto": "pytest marca con `>` la línea de la prueba que falla y con `E` lo que ha pasado. A la izquierda del `==` está lo que devolvió tu función; a la derecha, lo que esperabas.",
+     "codigo": [
+      ">       assert doble(4) == 8",
+      "E       assert 6 == 8",
+      "E        +  where 6 = doble(4)"
+     ]
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué ha devuelto `minutos(150)` y qué se esperaba?",
+     "codigo": [
+      ">       assert minutos(150) == 2",
+      "E       assert 2.5 == 2",
+      "E        +  where 2.5 = minutos(150)"
+     ],
+     "opciones": [
+      "Devolvió 2 y se esperaba 2.5",
+      "Devolvió 150 y se esperaba 2",
+      "Devolvió 2.5 y se esperaba 2"
+     ],
+     "correcta": 2,
+     "valida": "no",
+     "porque": "En `assert 2.5 == 2` va primero lo que devolvió la función y después lo esperado. La función no recorta los decimales."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "El fallo, en el código o en la prueba",
+     "texto": "Si falla una prueba, o está mal el código o está mal la prueba. Pregúntate qué debería dar de verdad. Si la prueba dice lo correcto, arregla el código: cambiarla para que pase es trampa. Con `git diff` ves qué se ha tocado: `-` quitado, `+` añadido."
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "`minutos(150)` tiene que dar 2: dos minutos enteros. La prueba está bien escrita.",
+     "dice": "Revisado: el fallo está en la prueba. Hay que cambiarla a `== 2.5`.",
+     "codigo": [
+      "def minutos(seg):",
+      "    return seg / 60",
+      "assert minutos(150) == 2",
+      "print(\"pasa\")"
+     ],
+     "linea": 1,
+     "arreglo": "    return seg // 60",
+     "salida": "pasa",
+     "porque": "La prueba decía lo correcto: dos minutos enteros. El fallo estaba en la cuenta, que divide con decimales.",
+     "sale": "Error: AssertionError"
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "Un partido son dos partes de 30 minutos. `parte(minuto)` tiene que dar 1 hasta el minuto 30 incluido y 2 después. La prueba del minuto 30 falla: arregla la función, las pruebas no se tocan.",
+     "codigo": [
+      "def parte(minuto):",
+      "    if minuto < 30:",
+      "        return 1",
+      "    return 2"
+     ],
+     "solucion": [
+      "def parte(minuto):",
+      "    if minuto <= 30:",
+      "        return 1",
+      "    return 2"
+     ],
+     "pruebas": [
+      {
+       "texto": "minuto 10: primera parte",
+       "llama": "parte(10)",
+       "espera": 1
+      },
+      {
+       "texto": "minuto 30, el borde: primera parte",
+       "llama": "parte(30)",
+       "espera": 1
+      },
+      {
+       "texto": "minuto 31: segunda parte",
+       "llama": "parte(31)",
+       "espera": 2
+      },
+      {
+       "texto": "minuto 60: segunda parte",
+       "llama": "parte(60)",
+       "espera": 2
+      },
+      {
+       "texto": "minuto 0: primera parte",
+       "llama": "parte(0)",
+       "espera": 1
+      }
+     ],
+     "pistas": [
+      "Fíjate en qué prueba falla: la del borde. ¿Qué hace la función con el 30 exacto?",
+      "Con `<` el 30 se queda fuera. ¿Qué símbolo lo incluye?"
+     ]
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Una IA dice que ya pasa. Este es el `git diff`. ¿Qué ha hecho?",
+     "codigo": [
+      " def test_minutos():",
+      "-    assert minutos(150) == 2",
+      "+    assert minutos(150) == 2.5"
+     ],
+     "opciones": [
+      "Arreglar la función",
+      "Cambiar la prueba para que acepte el fallo",
+      "Añadir una prueba nueva",
+      "Nada: solo ha movido líneas"
+     ],
+     "correcta": 1,
+     "valida": "no",
+     "porque": "`-` es lo que se quita y `+` lo que se pone. Ha tocado la prueba y no la función: ahora pasa, pero el fallo sigue ahí."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Instala pytest y ejecútalo",
+     "texto": "En VS Code, abre la terminal en tu carpeta `programas`. Instala pytest. Crea `balonmano.py` con `def minutos(seg):` que devuelva `seg / 60`, y `test_balonmano.py` con `from balonmano import minutos` y una función `test_minutos()` con `assert minutos(150) == 2`. Ejecuta pytest.",
+     "comando": [
+      "python -m pip install pytest",
+      "python -m pytest"
+     ],
+     "compruebo": "Sale `1 failed` y reconoces la línea con `E` que dice `2.5 == 2`."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Pilla a la IA",
+     "texto": "Guarda el estado con un commit. Pídele a una IA que arregle el fallo. Antes de creerla, mira qué ha tocado con `git diff`. Si ha cambiado o borrado la prueba, vuelve atrás con `git restore` y arregla `balonmano.py` tú.",
+     "comando": [
+      "git add balonmano.py test_balonmano.py",
+      "git commit -m \"Prueba que falla a propósito\"",
+      "git diff",
+      "git restore test_balonmano.py"
+     ],
+     "compruebo": "En `git diff` distingues las líneas con `-` de las que llevan `+`, y la prueba sigue diciendo `== 2`."
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "Una prueba falla y una IA te dice que ya pasa. ¿Cómo compruebas que no ha hecho trampa?",
+     "modelo": "Miro con `git diff` qué ha tocado. Si ha cambiado o borrado líneas de la prueba, desconfío: lo normal es que cambie el código. Después ejecuto yo pytest."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m3-leer-fallo",
+     "frente": "En `E assert 6 == 8`, ¿qué es el 6 y qué es el 8?",
+     "dorso": "El 6 es lo que devolvió la función. El 8 es lo que esperabas."
+    },
+    {
+     "id": "m3-codigo-o-prueba",
+     "frente": "Una prueba que dice lo correcto falla. ¿Qué arreglas?",
+     "dorso": "El código. Cambiar la prueba para que pase es hacer trampa."
+    },
+    {
+     "id": "m3-diff-ia",
+     "frente": "¿Cómo compruebas que una IA no ha tocado la prueba?",
+     "dorso": "Con `git diff`: si cambian líneas del archivo de pruebas, desconfía."
+    }
+   ]
+  },
+  {
+   "id": "m3s6",
+   "titulo": "El programa de balonmano",
+   "donde": "pc",
+   "min": 50,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Un partido es una lista de tiros",
+     "texto": "Cada tiro es una lista de dos cosas: la posición y si fue gol. El partido es una lista de tiros. `partido[0][1]` elige el primer tiro y, dentro, su segundo dato.",
+     "codigo": [
+      "partido = [[\"extremo\", True], [\"pivote\", False]]",
+      "print(partido[0][0])",
+      "print(partido[1][1])"
+     ],
+     "salida": "extremo\nFalse"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué sale?",
+     "codigo": [
+      "partido = [",
+      "    [\"lateral\", True],",
+      "    [\"extremo\", False],",
+      "]",
+      "print(partido[1][0], partido[0][1])"
+     ],
+     "opciones": [
+      "lateral False",
+      "extremo True",
+      "extremo False",
+      "True extremo"
+     ],
+     "correcta": 1,
+     "porque": "`partido[1]` es `[\"extremo\", False]` y su dato 0 es `extremo`. `partido[0][1]` es `True`."
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "`contar_tiros(partido, posicion)` tiene que contar solo los tiros de esa posición, pero ahora cuenta todos. Arréglala.",
+     "codigo": [
+      "def contar_tiros(partido, posicion):",
+      "    n = 0",
+      "    for tiro in partido:",
+      "        n = n + 1",
+      "    return n"
+     ],
+     "solucion": [
+      "def contar_tiros(partido, posicion):",
+      "    n = 0",
+      "    for tiro in partido:",
+      "        if tiro[0] == posicion:",
+      "            n = n + 1",
+      "    return n"
+     ],
+     "pruebas": [
+      {
+       "texto": "el extremo ha tirado 2 veces",
+       "llama": "contar_tiros([['extremo', True], ['pivote', False], ['extremo', False]], 'extremo')",
+       "espera": 2
+      },
+      {
+       "texto": "el pivote ha tirado 1 vez",
+       "llama": "contar_tiros([['extremo', True], ['pivote', False], ['extremo', False]], 'pivote')",
+       "espera": 1
+      },
+      {
+       "texto": "el central no ha tirado: 0",
+       "llama": "contar_tiros([['extremo', True], ['pivote', False], ['extremo', False]], 'central')",
+       "espera": 0
+      },
+      {
+       "texto": "partido vacío: 0",
+       "llama": "contar_tiros([], 'extremo')",
+       "espera": 0
+      }
+     ],
+     "pistas": [
+      "Ahora suma 1 a `n` con cada tiro. ¿Con cuáles debería sumar?",
+      "La posición de un tiro está en `tiro[0]`. Compárala con `posicion` dentro de un `if`."
+     ]
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Contar con `count`",
+     "texto": "`lista.count(x)` dice cuántas veces aparece `x` en la lista. Con tiros de la forma `[posición, gol]` sirve para contar los goles de una posición sin recorrer nada.",
+     "codigo": [
+      "partido = [",
+      "    [\"extremo\", True],",
+      "    [\"extremo\", False],",
+      "    [\"pivote\", True],",
+      "]",
+      "print(partido.count([\"extremo\", True]))"
+     ],
+     "salida": "1"
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "Escribe `acierto(partido, posicion)`: el porcentaje de tiros de esa posición que fueron gol. Usa `count` para contar goles y fallos. Si esa posición no ha tirado, devuelve 0.0.",
+     "codigo": [
+      "def acierto(partido, posicion):",
+      "    return 0.0"
+     ],
+     "solucion": [
+      "def acierto(partido, posicion):",
+      "    goles = partido.count([posicion, True])",
+      "    fallos = partido.count([posicion, False])",
+      "    if goles + fallos == 0:",
+      "        return 0.0",
+      "    return goles / (goles + fallos) * 100"
+     ],
+     "pruebas": [
+      {
+       "texto": "el extremo mete 1 de 2: 50.0",
+       "llama": "acierto([['extremo', True], ['extremo', False], ['pivote', True]], 'extremo')",
+       "espera": 50.0
+      },
+      {
+       "texto": "el pivote mete 1 de 1: 100.0",
+       "llama": "acierto([['extremo', True], ['extremo', False], ['pivote', True]], 'pivote')",
+       "espera": 100.0
+      },
+      {
+       "texto": "el central no ha tirado: 0.0",
+       "llama": "acierto([['extremo', True], ['extremo', False], ['pivote', True]], 'central')",
+       "espera": 0.0
+      },
+      {
+       "texto": "partido vacío: 0.0",
+       "llama": "acierto([], 'extremo')",
+       "espera": 0.0
+      },
+      {
+       "texto": "un lateral que falla su único tiro: 0.0",
+       "llama": "acierto([['lateral', False]], 'lateral')",
+       "espera": 0.0
+      }
+     ],
+     "pistas": [
+      "Los tiros de una posición son sus goles más sus fallos. `partido.count([posicion, True])` cuenta los goles.",
+      "Comprueba que hay tiros antes de dividir, como hiciste con `porcentaje`."
+     ]
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "Escribe `mejor_posicion(partido)`: la posición con mejor acierto entre `extremo`, `lateral`, `central` y `pivote`. Si hay empate gana la primera de esa lista. Si el partido está vacío, devuelve `ninguna`.",
+     "codigo": [
+      "def acierto(partido, posicion):",
+      "    goles = partido.count([posicion, True])",
+      "    fallos = partido.count([posicion, False])",
+      "    if goles + fallos == 0:",
+      "        return 0.0",
+      "    return goles / (goles + fallos) * 100",
+      "",
+      "def mejor_posicion(partido):",
+      "    return \"\""
+     ],
+     "solucion": [
+      "def acierto(partido, posicion):",
+      "    goles = partido.count([posicion, True])",
+      "    fallos = partido.count([posicion, False])",
+      "    if goles + fallos == 0:",
+      "        return 0.0",
+      "    return goles / (goles + fallos) * 100",
+      "",
+      "def mejor_posicion(partido):",
+      "    if len(partido) == 0:",
+      "        return \"ninguna\"",
+      "    mejor = \"extremo\"",
+      "    for pos in [\"lateral\", \"central\", \"pivote\"]:",
+      "        if acierto(partido, pos) > acierto(partido, mejor):",
+      "            mejor = pos",
+      "    return mejor"
+     ],
+     "pruebas": [
+      {
+       "texto": "el pivote acierta más que el extremo",
+       "llama": "mejor_posicion([['extremo', True], ['extremo', False], ['pivote', True]])",
+       "espera": "pivote"
+      },
+      {
+       "texto": "partido vacío: ninguna",
+       "llama": "mejor_posicion([])",
+       "espera": "ninguna"
+      },
+      {
+       "texto": "empate: gana el lateral, que va antes",
+       "llama": "mejor_posicion([['lateral', True], ['central', True]])",
+       "espera": "lateral"
+      },
+      {
+       "texto": "un solo tiro del extremo",
+       "llama": "mejor_posicion([['extremo', True]])",
+       "espera": "extremo"
+      }
+     ],
+     "pistas": [
+      "Empieza suponiendo que la mejor es `extremo` y recorre las otras tres. Si una la supera, pasa a ser la mejor.",
+      "Para que gane la primera en un empate, compara con `>` y no con `>=`."
+     ]
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "El pivote ha tirado una vez y ha metido gol. Tiene que dar 100.0.",
+     "dice": "Hecho. Divide los goles entre los tiros de esa posición.",
+     "codigo": [
+      "partido = [[\"pivote\", True], [\"extremo\", False]]",
+      "def acierto(partido, posicion):",
+      "    goles = partido.count([posicion, True])",
+      "    fallos = partido.count([posicion, False])",
+      "    if goles + fallos == 0:",
+      "        return 0.0",
+      "    return goles / len(partido) * 100",
+      "print(acierto(partido, \"pivote\"))"
+     ],
+     "linea": 6,
+     "arreglo": "    return goles / (goles + fallos) * 100",
+     "salida": "100.0",
+     "porque": "Divide entre todos los tiros del partido (2) y no entre los del pivote (1). Sale 50.0 en vez de 100.0.",
+     "sale": "50.0"
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Junta tus funciones con un partido real",
+     "texto": "En VS Code crea `balonmano.py` con `contar_tiros`, `acierto` y `mejor_posicion`. Debajo escribe `partido` con los tiros de un partido de verdad, uno por línea, y haz que enseñe los tiros y el acierto de cada posición, y la mejor.",
+     "comando": [
+      "python balonmano.py"
+     ],
+     "compruebo": "Los números coinciden con los que cuentas tú a mano."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Sus pruebas y a GitHub",
+     "texto": "Crea `test_balonmano.py` con `from balonmano import acierto, mejor_posicion` y al menos cuatro pruebas: un caso normal, un partido vacío, una posición sin tiros y un empate. Cuando pasen, guarda y sube.",
+     "comando": [
+      "python -m pytest",
+      "git add balonmano.py test_balonmano.py",
+      "git commit -m \"Funciones de balonmano con sus pruebas\"",
+      "git push"
+     ],
+     "compruebo": "Pytest dice `passed` y los dos archivos aparecen en tu GitHub."
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "Alguien te enseña su programa de estadísticas y dice que funciona. ¿Qué pruebas le pedirías?",
+     "modelo": "Un partido normal con el resultado hecho a mano. Un partido vacío. Una posición que no ha tirado. Un empate. Y una posición con tiros pero sin ningún gol."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m3-lista-de-listas",
+     "frente": "`partido[2][0]`, ¿qué es?",
+     "dorso": "El primer dato del tercer tiro: su posición."
+    },
+    {
+     "id": "m3-count",
+     "frente": "¿Qué hace `lista.count(x)`?",
+     "dorso": "Cuenta cuántas veces aparece `x` en la lista."
+    },
+    {
+     "id": "m3-empate",
+     "frente": "¿Cómo haces que gane la primera en un empate?",
+     "dorso": "Comparando con `>` y no con `>=`."
+    }
+   ]
+  }
+ ]
+}

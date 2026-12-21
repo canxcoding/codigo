@@ -1,0 +1,16 @@
+{
+ "id": "m7",
+ "n": 7,
+ "titulo": "Revisar y proteger",
+ "resumen": "Mirar línea a línea lo que ha cambiado la IA y decir que no cuando toca.",
+ "cuando": "12 – 25 abril",
+ "proyecto": "revision",
+ "recursos": [
+  {"tipo": "video", "titulo": "CS50 Cybersecurity, clase 3", "url": "https://www.youtube.com/watch?v=5rsKrTh3fAo", "nota": "Harvard, en inglés", "min": 117},
+  {"tipo": "practica", "titulo": "Revisar pull requests", "url": "https://github.com/skills/review-pull-requests", "nota": "Práctica guiada en GitHub, en inglés"},
+  {"tipo": "practica", "titulo": "Inyección SQL", "url": "https://portswigger.net/web-security/sql-injection", "nota": "Atacas webs de prueba hechas para eso, en inglés"},
+  {"tipo": "lectura", "titulo": "Agentic Engineering Patterns", "url": "https://simonwillison.net/guides/agentic-engineering-patterns/", "nota": "Simon Willison, en inglés"}
+ ],
+ "previstas": ["Leer un diff", "Aceptar o rechazar un cambio", "Contraseñas fuera del código", "No fiarse de lo que escriben", "Programar con un agente", "Tres cambios, tres decisiones"],
+ "sesiones": []
+}

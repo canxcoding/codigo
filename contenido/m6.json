@@ -1,0 +1,15 @@
+{
+ "id": "m6",
+ "n": 6,
+ "titulo": "Una aplicación entera",
+ "resumen": "Datos, pantalla y lógica, cada cosa en su sitio. Django y SQL.",
+ "cuando": "29 marzo – 11 abril",
+ "proyecto": "espera",
+ "recursos": [
+  {"tipo": "video", "titulo": "CS50x, clase 7: SQL", "url": "https://www.youtube.com/watch?v=VnfMRaZUSrc", "nota": "Harvard, doblado al español", "min": 136},
+  {"tipo": "practica", "titulo": "Tutorial de Django Girls", "url": "https://tutorial.djangogirls.org/es/", "nota": "Tu primera aplicación, en español"},
+  {"tipo": "practica", "titulo": "SQLBolt", "url": "https://sqlbolt.com/", "nota": "SQL en ejercicios cortos, en inglés"}
+ ],
+ "previstas": ["Qué es un framework", "Modelo, vista y plantilla", "Preguntar a una base de datos", "Formularios y datos raros", "Una API propia", "La página de espera"],
+ "sesiones": []
+}
