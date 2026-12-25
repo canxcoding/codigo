@@ -10,6 +10,7 @@ const pedir = async (nombre) => {
 
 export let modulos = [];
 export let proyectos = [];
+export let ideas = []; // el catálogo del test de proyectos
 export let pausas = [];
 export let meta = 3;
 const sesiones = new Map(); // "m1s1" → la sesión, con su módulo dentro
@@ -17,8 +18,9 @@ const tarjetas = new Map(); // "m1-igual" → la tarjeta
 
 export async function cargar() {
   const curso = await pedir("curso");
-  const [lista, ...mods] = await Promise.all([pedir("proyectos"), ...curso.modulos.map(pedir)]);
+  const [lista, catalogo, ...mods] = await Promise.all([pedir("proyectos"), pedir("ideas"), ...curso.modulos.map(pedir)]);
   proyectos = lista;
+  ideas = catalogo;
   modulos = mods;
   pausas = curso.pausas;
   meta = curso.meta_semanal;
@@ -38,7 +40,9 @@ export const tarjeta = (id) => tarjetas.get(id);
 export const hechasDe = (m) => m.sesiones.filter((s) => hecha(s.id)).length;
 export const terminado = (m) => m.sesiones.length > 0 && hechasDe(m) === m.sesiones.length;
 
-// La primera sesión sin hacer, en orden.
+// Las que quedan, en orden.
+export const sinHacer = () => [...sesiones.values()].filter((s) => !hecha(s.id));
+// La primera sesión sin hacer.
 export const siguiente = () => [...sesiones.values()].find((s) => !hecha(s.id));
 // La primera que se puede hacer desde el móvil.
 export const siguienteMovil = () => [...sesiones.values()].find((s) => !hecha(s.id) && s.donde === "movil");

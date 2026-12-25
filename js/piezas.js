@@ -1,4 +1,4 @@
-// Piezas pequeñas que usan todas las pantallas: crear HTML, iconos, el anillo, avisos.
+// Piezas pequeñas que usan todas las pantallas: crear HTML, iconos, renglones, avisos.
 
 // ---------- Crear HTML ----------
 
@@ -41,35 +41,23 @@ const TRAZOS = {
   pista: '<path d="M9.300 17.500h5.400M10.300 20.500h3.400M8.800 14.600a5.900 5.900 0 1 1 6.400 0c-.5.400-.7.900-.7 1.500v1.400h-5v-1.400c0-.6-.2-1.100-.7-1.500z"/>',
   claude: '<path d="M20 11.500a7.500 7.500 0 0 1-7.500 7.500c-1.200 0-2.300-.2-3.300-.7L4.500 19.500l1.300-4A7.500 7.500 0 1 1 20 11.500z"/>',
   repetir: '<path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400"/><path d="M19.500 4v4.500H15"/>',
+  calendario: '<rect x="4" y="5.500" width="16" height="14.500" rx="2.600"/><path d="M4 10.300h16M8.500 3.500v4M15.500 3.500v4"/>',
   borrar: '<path d="M5 7h14M10 7V4.800h4V7M7 7l.8 12.500h8.400L17 7"/>',
 };
 
 export const icono = (nombre) =>
   `<svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TRAZOS[nombre]}</svg>`;
 
-// ---------- El anillo: un tramo por sesión, encendido si está hecha ----------
+// ---------- Un renglón: nombre, línea fina y dato ----------
 
-export function anillo(tramos, { radio = 74, grosor = 11, centro = "", recien = -1 } = {}) {
-  const lado = (radio + grosor) * 2, medio = lado / 2, vuelta = 2 * Math.PI * radio;
-  const n = Math.max(tramos.length, 1);
-  const hueco = n === 1 ? 0 : grosor + vuelta * 0.012; // sitio para las puntas redondas
-  const largo = vuelta / n - hueco;
-  // El trazo de un círculo empieza a las tres en punto; tres cuartos de vuelta más allá están las doce.
-  const arcos = (tramos.length ? tramos : ["apagado"]).map((estado, i) => `
-    <circle class="tramo ${estado}${i === recien ? " recien" : ""}" cx="${medio}" cy="${medio}" r="${radio}" stroke-width="${grosor}"
-      stroke-dasharray="${largo.toFixed(2)} ${(vuelta - largo).toFixed(2)}"
-      stroke-dashoffset="${(-(vuelta * 0.75 + (vuelta / n) * i + hueco / 2)).toFixed(2)}"/>`).join("");
-  return `<div class="anillo" style="--lado:${lado}px;--trazo:url(#luz-${lado})">
-    <svg viewBox="0 0 ${lado} ${lado}" aria-hidden="true">
-      <defs><linearGradient id="luz-${lado}" gradientUnits="userSpaceOnUse" x1="${lado * 0.8}" y1="0" x2="${lado * 0.2}" y2="${lado}"><stop offset="0" stop-color="#d3dcff"/><stop offset=".45" stop-color="#8fa4ff"/><stop offset="1" stop-color="#4c6bff"/></linearGradient></defs>
-      ${arcos}
-    </svg>
-    <div class="anillo-centro">${centro}</div>
-  </div>`;
-}
+export const renglon = (nombre, dato, ir, clase = "") =>
+  `<a class="renglon ${clase}" href="${ir}"><span>${limpiar(nombre)}</span><i></i><b>${limpiar(dato)}</b></a>`;
 
-export const tramosDe = (m, hecha, actual) =>
-  m.sesiones.map((s) => (hecha(s.id) ? "encendido" : s === actual ? "actual" : "apagado"));
+// El título de una lista, con su línea hasta el borde y, si hace falta, un dato al final.
+export const rotulo = (texto, dato = "") => `<h2 class="rotulo"><span>${limpiar(texto)}</span><i></i>${dato && `<small>${limpiar(dato)}</small>`}</h2>`;
+
+// Un título corto puede ir enorme; uno largo tiene que caber.
+export const talla = (texto) => (texto.length <= 12 ? "grande" : texto.length <= 24 ? "media" : "justa");
 
 // ---------- Tiempo escrito ----------
 

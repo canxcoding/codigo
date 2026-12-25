@@ -2,14 +2,1318 @@
  "id": "m5",
  "n": 5,
  "titulo": "Ordenar",
- "resumen": "Clases, módulos y no escribir lo mismo dos veces.",
+ "resumen": "Diccionarios, clases, archivos, y no escribir lo mismo dos veces.",
  "cuando": "15 – 28 marzo",
  "proyecto": "clips",
  "recursos": [
-  {"tipo": "video", "titulo": "CS50P, clase 8: clases y objetos", "url": "https://www.youtube.com/watch?v=e4fwY9ZsxPw", "nota": "Harvard, en inglés. Con la primera mitad vale", "min": 168},
-  {"tipo": "lectura", "titulo": "Organizar archivos con Python", "url": "https://automatetheboringstuff.com/3e/chapter11.html", "nota": "Capítulo de un libro gratis, en inglés"},
-  {"tipo": "practica", "titulo": "Gilded Rose", "url": "https://github.com/emilybache/GildedRose-Refactoring-Kata", "nota": "Código feo que funciona: arréglalo sin romperlo"}
+  {
+   "tipo": "video",
+   "titulo": "Qué es la programación orientada a objetos",
+   "url": "https://www.youtube.com/watch?v=DlphYPc_HKk",
+   "nota": "EDteam, en español",
+   "min": 20
+  },
+  {
+   "tipo": "video",
+   "titulo": "De código espagueti a código limpio",
+   "url": "https://www.youtube.com/watch?v=mH7e7fs9gaE",
+   "nota": "ArjanCodes, en inglés",
+   "min": 23
+  },
+  {
+   "tipo": "video",
+   "titulo": "Pathlib, a fondo",
+   "url": "https://www.youtube.com/watch?v=yxa-DJuuTBI",
+   "nota": "Corey Schafer, en inglés",
+   "min": 35
+  },
+  {
+   "tipo": "video",
+   "titulo": "CS50P, clase 8: clases y objetos",
+   "url": "https://www.youtube.com/watch?v=e4fwY9ZsxPw",
+   "nota": "Harvard, en inglés. Con la primera mitad vale",
+   "min": 168
+  },
+  {
+   "tipo": "lectura",
+   "titulo": "Organizar archivos con Python",
+   "url": "https://automatetheboringstuff.com/3e/chapter11.html",
+   "nota": "Capítulo de un libro gratis, en inglés"
+  },
+  {
+   "tipo": "practica",
+   "titulo": "Gilded Rose",
+   "url": "https://github.com/emilybache/GildedRose-Refactoring-Kata",
+   "nota": "Código feo que funciona: arréglalo sin romperlo"
+  }
  ],
- "previstas": ["Diccionarios: datos con nombre", "Clases y objetos", "Partir un programa en archivos", "Copiar y pegar sale caro", "Archivos y carpetas desde Python", "El buscador de clips repetidos"],
- "sesiones": []
+ "sesiones": [
+  {
+   "id": "m5s1",
+   "titulo": "Diccionarios: datos con nombre",
+   "donde": "movil",
+   "min": 14,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Por nombre, no por posición",
+     "texto": "En una lista pides el elemento 0. En un **diccionario** pides por su nombre, que se llama **clave**.",
+     "codigo": [
+      "clip = {\"nombre\": \"intro\", \"seg\": 12}",
+      "print(clip[\"seg\"])"
+     ],
+     "salida": "12",
+     "enlace": {
+      "titulo": "Diccionarios en Python",
+      "url": "https://www.youtube.com/watch?v=daefaLgNkw0",
+      "nota": "Corey Schafer, en inglés",
+      "min": 10
+     }
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué sale?",
+     "codigo": [
+      "clip = {\"seg\": 12}",
+      "clip[\"seg\"] = 15",
+      "clip[\"fps\"] = 25",
+      "print(len(clip))"
+     ],
+     "opciones": [
+      "1",
+      "2",
+      "3"
+     ],
+     "correcta": 1,
+     "porque": "`seg` ya estaba: se cambia. `fps` es nueva: se añade. Dos claves."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Y si la clave no está?",
+     "codigo": [
+      "clip = {\"nombre\": \"intro\"}",
+      "print(clip[\"seg\"])"
+     ],
+     "opciones": [
+      "None",
+      "0",
+      "Un error"
+     ],
+     "correcta": 2,
+     "valida": "error:KeyError",
+     "porque": "Da `KeyError` y te dice qué clave has pedido. Casi siempre está mal escrita."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Preguntar sin romper nada",
+     "texto": "`get` te da el valor si existe. Si no, lo que tú le digas.",
+     "codigo": [
+      "clip = {\"nombre\": \"intro\"}",
+      "print(clip.get(\"seg\", 0))"
+     ],
+     "salida": "0"
+    },
+    {
+     "tipo": "traza",
+     "titulo": "Contar cosas",
+     "texto": "Es lo que más se hace con un diccionario. Fíjate en `cuenta`: empieza vacío y crece solo.",
+     "codigo": [
+      "tiros = [\"extremo\", \"pivote\", \"extremo\"]",
+      "cuenta = {}",
+      "for t in tiros:",
+      "    cuenta[t] = cuenta.get(t, 0) + 1",
+      "print(cuenta)"
+     ],
+     "pasos": [
+      {
+       "linea": 0,
+       "vars": {},
+       "salida": ""
+      },
+      {
+       "linea": 1,
+       "vars": {
+        "tiros": "['extremo', 'pivote', 'extremo']"
+       },
+       "salida": ""
+      },
+      {
+       "linea": 2,
+       "vars": {
+        "tiros": "['extremo', 'pivote', 'extremo']",
+        "cuenta": "{}"
+       },
+       "salida": ""
+      },
+      {
+       "linea": 3,
+       "vars": {
+        "tiros": "['extremo', 'pivote', 'extremo']",
+        "cuenta": "{}",
+        "t": "'extremo'"
+       },
+       "salida": ""
+      },
+      {
+       "linea": 2,
+       "vars": {
+        "tiros": "['extremo', 'pivote', 'extremo']",
+        "cuenta": "{'extremo': 1}",
+        "t": "'extremo'"
+       },
+       "salida": ""
+      },
+      {
+       "linea": 3,
+       "vars": {
+        "tiros": "['extremo', 'pivote', 'extremo']",
+        "cuenta": "{'extremo': 1}",
+        "t": "'pivote'"
+       },
+       "salida": ""
+      },
+      {
+       "linea": 2,
+       "vars": {
+        "tiros": "['extremo', 'pivote', 'extremo']",
+        "cuenta": "{'extremo': 1, 'pivote': 1}",
+        "t": "'pivote'"
+       },
+       "salida": ""
+      },
+      {
+       "linea": 3,
+       "vars": {
+        "tiros": "['extremo', 'pivote', 'extremo']",
+        "cuenta": "{'extremo': 1, 'pivote': 1}",
+        "t": "'extremo'"
+       },
+       "salida": ""
+      },
+      {
+       "linea": 2,
+       "vars": {
+        "tiros": "['extremo', 'pivote', 'extremo']",
+        "cuenta": "{'extremo': 2, 'pivote': 1}",
+        "t": "'extremo'"
+       },
+       "salida": ""
+      },
+      {
+       "linea": 4,
+       "vars": {
+        "tiros": "['extremo', 'pivote', 'extremo']",
+        "cuenta": "{'extremo': 2, 'pivote': 1}",
+        "t": "'extremo'"
+       },
+       "salida": ""
+      },
+      {
+       "linea": null,
+       "vars": {
+        "tiros": "['extremo', 'pivote', 'extremo']",
+        "cuenta": "{'extremo': 2, 'pivote': 1}",
+        "t": "'extremo'"
+       },
+       "salida": "{'extremo': 2, 'pivote': 1}\n"
+      }
+     ]
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Recorrerlo",
+     "texto": "`items()` te da en cada vuelta la clave y su valor.",
+     "codigo": [
+      "bases = {\"noche\": 87, \"calle\": 140}",
+      "for nombre, bpm in bases.items():",
+      "    print(nombre, bpm)"
+     ],
+     "salida": "noche 87\ncalle 140"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Sin `items()`, ¿qué sale?",
+     "codigo": [
+      "horas = {\"lunes\": 2, \"martes\": 1}",
+      "for x in horas:",
+      "    print(x)"
+     ],
+     "opciones": [
+      "2\n1",
+      "lunes\nmartes",
+      "Un error"
+     ],
+     "correcta": 1,
+     "porque": "A secas recorre solo las claves."
+    },
+    {
+     "tipo": "ordena",
+     "pregunta": "Avisa de las tallas agotadas. Sobra una línea.",
+     "lineas": [
+      "stock = {\"M\": 3, \"L\": 0}",
+      "for talla, n in stock.items():",
+      "    if n == 0:",
+      "        print(\"agotada\", talla)"
+     ],
+     "sobran": [
+      "for talla, n in stock:"
+     ],
+     "salida": "agotada L",
+     "porque": "Para tener la talla y su número a la vez hace falta `items()`.",
+     "alternativas": []
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "Cuenta las ventas de cada talla. De la M se han vendido 2.",
+     "dice": "Cuenta las ventas por talla y enseña las de la M.",
+     "codigo": [
+      "ventas = [\"M\", \"L\", \"M\"]",
+      "cuenta = {}",
+      "for t in ventas:",
+      "    cuenta[t] = 1",
+      "print(cuenta[\"M\"])"
+     ],
+     "linea": 3,
+     "arreglo": "    cuenta[t] = cuenta.get(t, 0) + 1",
+     "salida": "2",
+     "porque": "Cada vez que ve una M vuelve a poner 1. Tiene que coger lo que ya había y sumarle uno.",
+     "sale": "1"
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "¿Cuándo usarías un diccionario en vez de una lista?",
+     "modelo": "Cuando cada dato tiene nombre, como el título y los segundos de un clip, o cuando quiero buscar por algo que no es una posición, como el stock de una talla."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m5-dic",
+     "frente": "¿Cómo se saca `seg` de `clip = {\"seg\": 12}`?",
+     "dorso": "`clip[\"seg\"]`. Si no existe, `KeyError`."
+    },
+    {
+     "id": "m5-get",
+     "frente": "¿Qué hace `cuenta.get(t, 0)`?",
+     "dorso": "Da lo que haya en `t` y, si no hay nada, 0."
+    },
+    {
+     "id": "m5-items",
+     "frente": "Recorrer un diccionario con clave y valor a la vez",
+     "dorso": "`for clave, valor in d.items():`"
+    }
+   ]
+  },
+  {
+   "id": "m5s2",
+   "titulo": "Clases y objetos",
+   "donde": "movil",
+   "min": 16,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Un molde y sus piezas",
+     "texto": "Una **clase** es un molde. Un **objeto** es una pieza hecha con él. Cada pieza guarda sus propios datos.",
+     "codigo": [
+      "class Clip:",
+      "    def __init__(self, nombre, seg):",
+      "        self.nombre = nombre",
+      "        self.seg = seg",
+      "intro = Clip(\"intro\", 12)",
+      "print(intro.seg)"
+     ],
+     "salida": "12",
+     "enlace": {
+      "titulo": "Qué es la programación orientada a objetos",
+      "url": "https://www.youtube.com/watch?v=DlphYPc_HKk",
+      "nota": "EDteam, en español",
+      "min": 20
+     }
+    },
+    {
+     "tipo": "idea",
+     "titulo": "`__init__` y `self`",
+     "texto": "`__init__` se ejecuta solo al fabricar la pieza y le pone sus datos. `self` es la propia pieza: `self.seg` quiere decir «mis segundos»."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué sale?",
+     "codigo": [
+      "class Clip:",
+      "    def __init__(self, seg):",
+      "        self.seg = seg",
+      "a = Clip(5)",
+      "b = Clip(9)",
+      "a.seg = 7",
+      "print(b.seg)"
+     ],
+     "opciones": [
+      "5",
+      "7",
+      "9"
+     ],
+     "correcta": 2,
+     "porque": "Mismo molde, dos piezas. Cambiar `a` no toca `b`."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Las piezas saben hacer cosas",
+     "texto": "Una función dentro de una clase se llama **método**. Se pide con un punto y puede usar los datos de su pieza.",
+     "codigo": [
+      "class Clip:",
+      "    def __init__(self, seg):",
+      "        self.seg = seg",
+      "    def es_largo(self):",
+      "        return self.seg > 60",
+      "print(Clip(90).es_largo())"
+     ],
+     "salida": "True"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué sale?",
+     "codigo": [
+      "class Prenda:",
+      "    def __init__(self, precio):",
+      "        self.precio = precio",
+      "    def rebaja(self, n):",
+      "        self.precio = self.precio - n",
+      "c = Prenda(40)",
+      "c.rebaja(10)",
+      "c.rebaja(5)",
+      "print(c.precio)"
+     ],
+     "opciones": [
+      "40",
+      "30",
+      "25"
+     ],
+     "correcta": 2,
+     "porque": "La pieza recuerda. La segunda rebaja parte de los 30 que dejó la primera."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Y esto?",
+     "codigo": [
+      "class Clip:",
+      "    def __init__(self, seg):",
+      "        self.seg = seg",
+      "c = Clip(5)",
+      "print(c.nombre)"
+     ],
+     "opciones": [
+      "None",
+      "Un error",
+      "Clip"
+     ],
+     "correcta": 1,
+     "valida": "error:AttributeError",
+     "porque": "`AttributeError`: este molde no pone ningún `nombre`. En JavaScript saldría `undefined`; Python prefiere avisar."
+    },
+    {
+     "tipo": "ordena",
+     "pregunta": "Un jugador con 5 goles. Sobra una línea.",
+     "lineas": [
+      "class Jugador:",
+      "    def __init__(self, goles):",
+      "        self.goles = goles",
+      "pivote = Jugador(5)",
+      "print(pivote.goles)"
+     ],
+     "sobran": [
+      "        goles = goles"
+     ],
+     "salida": "5",
+     "porque": "Sin `self.` el dato se pierde al acabar `__init__`. Con él, se queda en la pieza.",
+     "alternativas": []
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "La canción tiene que recordar sus BPM.",
+     "dice": "La clase guarda los BPM al crearse.",
+     "codigo": [
+      "class Cancion:",
+      "    def __init__(self, bpm):",
+      "        bpm = bpm",
+      "c = Cancion(90)",
+      "print(c.bpm)"
+     ],
+     "linea": 2,
+     "arreglo": "        self.bpm = bpm",
+     "salida": "90",
+     "porque": "Se guarda a sí mismo en una variable que desaparece al terminar. Falta `self.`",
+     "sale": "Error: AttributeError"
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Cuándo hace falta",
+     "texto": "Si solo hay datos, un diccionario. Si solo hay una cuenta, una función. La clase compensa cuando unos datos y unas funciones van siempre juntos."
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "Explica qué es una clase y qué es un objeto con algo de tu armario.",
+     "modelo": "La clase es el patrón de una sudadera: dice que tendrá talla y color. Cada sudadera cosida con él es un objeto, con su talla y su color. Pintar una no cambia las demás."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m5-clase",
+     "frente": "¿Clase u objeto? El molde",
+     "dorso": "Clase. El objeto es cada pieza."
+    },
+    {
+     "id": "m5-self",
+     "frente": "¿Qué es `self`?",
+     "dorso": "La propia pieza. `self.seg` son sus segundos, no los de otra."
+    },
+    {
+     "id": "m5-metodo",
+     "frente": "¿Cómo se llama una función que vive dentro de una clase?",
+     "dorso": "Método. Se pide con un punto: `clip.es_largo()`."
+    }
+   ]
+  },
+  {
+   "id": "m5s3",
+   "titulo": "Una clase tuya, en su archivo",
+   "donde": "pc",
+   "min": 45,
+   "pasos": [
+    {
+     "tipo": "escribe",
+     "enunciado": "Crea `Clip`, con `nombre` y `seg`, y un método `reloj()` que dé la duración como en DaVinci: 65 segundos son `\"1:05\"`.",
+     "codigo": [
+      "class Clip:",
+      "    def __init__(self, nombre, seg):",
+      "        pass"
+     ],
+     "solucion": [
+      "class Clip:",
+      "    def __init__(self, nombre, seg):",
+      "        self.nombre = nombre",
+      "        self.seg = seg",
+      "",
+      "    def reloj(self):",
+      "        return f\"{self.seg // 60}:{self.seg % 60:02d}\""
+     ],
+     "pruebas": [
+      {
+       "texto": "Recuerda su nombre",
+       "llama": "Clip(\"intro\", 65).nombre",
+       "espera": "intro"
+      },
+      {
+       "texto": "65 segundos: `1:05`",
+       "llama": "Clip(\"intro\", 65).reloj()",
+       "espera": "1:05"
+      },
+      {
+       "texto": "9 segundos: `0:09`",
+       "llama": "Clip(\"b\", 9).reloj()",
+       "espera": "0:09"
+      },
+      {
+       "texto": "120 segundos: `2:00`",
+       "llama": "Clip(\"c\", 120).reloj()",
+       "espera": "2:00"
+      }
+     ],
+     "pistas": [
+      "En `__init__`, dos líneas con `self.` para guardar los datos.",
+      "Los minutos son `self.seg // 60` y lo que sobra, `self.seg % 60`. Dentro de una f-string, `:02d` rellena con un cero."
+     ]
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "Un `Montaje` empieza vacío. `poner(seg)` le añade un clip y `total()` dice cuánto dura entero.",
+     "codigo": [
+      "class Montaje:",
+      "    def poner(self, seg):",
+      "        pass",
+      "",
+      "    def total(self):",
+      "        return 0"
+     ],
+     "solucion": [
+      "class Montaje:",
+      "    def __init__(self):",
+      "        self.clips = []",
+      "",
+      "    def poner(self, seg):",
+      "        self.clips.append(seg)",
+      "",
+      "    def total(self):",
+      "        return sum(self.clips)"
+     ],
+     "pruebas": [
+      {
+       "texto": "Vacío dura 0",
+       "llama": "Montaje().total()",
+       "espera": 0
+      },
+      {
+       "texto": "Con un clip de 5 y otro de 8, 13",
+       "llama": "(lambda m: (m.poner(5), m.poner(8), m.total())[2])(Montaje())",
+       "espera": 13
+      },
+      {
+       "texto": "Dos montajes no se mezclan",
+       "llama": "(lambda a, b: (a.poner(5), b.poner(1), b.total())[2])(Montaje(), Montaje())",
+       "espera": 1
+      }
+     ],
+     "pistas": [
+      "Falta un `__init__` que le dé a cada montaje su propia lista: `self.clips = []`.",
+      "`poner` hace `append` en esa lista. `total` la suma con `sum`."
+     ]
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Aquí la lista está fuera de `__init__`. ¿Qué sale?",
+     "codigo": [
+      "class Montaje:",
+      "    clips = []",
+      "    def poner(self, seg):",
+      "        self.clips.append(seg)",
+      "a = Montaje()",
+      "b = Montaje()",
+      "a.poner(5)",
+      "print(len(b.clips))"
+     ],
+     "opciones": [
+      "0",
+      "1",
+      "Un error"
+     ],
+     "correcta": 1,
+     "porque": "Fuera de `__init__` hay una sola lista para todas las piezas. Por eso cada una se crea la suya dentro."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Un archivo para cada cosa",
+     "texto": "Un archivo `.py` se llama **módulo**. Desde otro archivo de la misma carpeta lo usas con `import`. Así cada uno trata de una cosa y se puede probar aparte.",
+     "codigo": [
+      "from montaje import Montaje",
+      "",
+      "m = Montaje()",
+      "m.poner(12)"
+     ]
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "En `montaje.py` dejaste abajo un `print` de prueba. Lo importas desde otro archivo y sale en pantalla. ¿Por qué?",
+     "codigo": [],
+     "opciones": [
+      "Al importar un archivo se ejecuta entero",
+      "Python avisa de lo que importa",
+      "Se ha importado dos veces"
+     ],
+     "correcta": 0,
+     "valida": "no",
+     "porque": "`import` lee el archivo de arriba abajo. Lo que quieras solo al abrirlo a mano va dentro de `if __name__ == \"__main__\":`."
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "Un montaje vacío dura 0.",
+     "dice": "La clase suma la duración de los clips.",
+     "codigo": [
+      "class Montaje:",
+      "    def __init__(self):",
+      "        self.clips = []",
+      "    def total():",
+      "        return sum(self.clips)",
+      "print(Montaje().total())"
+     ],
+     "linea": 3,
+     "arreglo": "    def total(self):",
+     "salida": "0",
+     "porque": "Al pedir `m.total()`, Python le pasa la pieza sin que la escribas. El método tiene que recibirla: `self`.",
+     "sale": "Error: TypeError"
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Dos archivos",
+     "texto": "En `programas`, crea `montaje.py` con tus dos clases. Crea `usar.py`, que las importe, monte tres clips de un vídeo tuyo y enseñe cuánto dura. Para el total en minutos, reutiliza `reloj()`.",
+     "comando": [
+      "cd \"$env:USERPROFILE\\Documents\\programas\"",
+      "code .",
+      "python usar.py"
+     ],
+     "compruebo": "`usar.py` no tiene ninguna clase dentro y funciona."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Sus pruebas",
+     "texto": "Crea `test_montaje.py` con tres: un montaje vacío, uno con dos clips y dos montajes que no se mezclan. Cuando pasen, súbelo.",
+     "comando": [
+      "python -m pytest",
+      "git add montaje.py usar.py test_montaje.py",
+      "git commit -m \"Clases Clip y Montaje con pruebas\"",
+      "git push"
+     ],
+     "compruebo": "Pytest dice `3 passed` y está en GitHub."
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "¿Qué ganas al partir un programa en varios archivos?",
+     "modelo": "Encuentro antes lo que busco, puedo probar cada parte por separado y usarla en otro programa sin copiarla. Si algo falla, sé en qué archivo mirar."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m5-modulo",
+     "frente": "Usar la clase `Montaje` de `montaje.py` en otro archivo",
+     "dorso": "`from montaje import Montaje`"
+    },
+    {
+     "id": "m5-main",
+     "frente": "¿Para qué sirve `if __name__ == \"__main__\":`?",
+     "dorso": "Para lo que solo quieres ejecutar al abrir ese archivo, no al importarlo."
+    },
+    {
+     "id": "m5-lista-compartida",
+     "frente": "En una clase, ¿dónde se crea una lista que es de cada pieza?",
+     "dorso": "Dentro de `__init__`, con `self.`"
+    }
+   ]
+  },
+  {
+   "id": "m5s4",
+   "titulo": "Copiar y pegar sale caro",
+   "donde": "movil",
+   "min": 14,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "El mismo fallo, en tres sitios",
+     "texto": "Si copias un trozo tres veces y tiene un fallo, tienes tres fallos. Y el día que lo arregles se te olvidará uno. Lo que se repite se saca a una función o a una variable."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "El IVA está escrito una sola vez y ha cambiado. ¿Qué sale?",
+     "codigo": [
+      "IVA = 21",
+      "def total(precio):",
+      "    return precio + precio * IVA // 100",
+      "IVA = 10",
+      "print(total(100))"
+     ],
+     "opciones": [
+      "121",
+      "110",
+      "Un error"
+     ],
+     "correcta": 1,
+     "porque": "La función mira cuánto vale `IVA` cuando la usas. Un solo sitio que tocar, y todo el programa al día."
+    },
+    {
+     "tipo": "ordena",
+     "pregunta": "Dos precios rebajados con una sola función. Sobra una línea.",
+     "lineas": [
+      "def rebajado(precio, tanto):",
+      "    return precio - precio * tanto // 100",
+      "print(rebajado(50, 10))",
+      "print(rebajado(80, 25))"
+     ],
+     "sobran": [
+      "print(50 - 10)"
+     ],
+     "salida": "45\n60",
+     "porque": "La cuenta está escrita una vez. Lo que cambia entra por los parámetros.",
+     "alternativas": []
+    },
+    {
+     "tipo": "idea",
+     "titulo": "El nombre es la explicación",
+     "texto": "`d2` obliga a leer todo el programa. `dias_hasta_drop` se entiende solo. Si necesitas un comentario para decir qué es algo, prueba antes a llamarlo mejor."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Ordenar sin romper",
+     "texto": "**Refactorizar** es cambiar cómo está escrito sin cambiar lo que hace. El orden: pruebas que pasan, un cambio pequeño, pruebas otra vez. Si fallan, vuelves atrás.",
+     "enlace": {
+      "titulo": "De código espagueti a código limpio",
+      "url": "https://www.youtube.com/watch?v=mH7e7fs9gaE",
+      "nota": "ArjanCodes, en inglés",
+      "min": 23
+     }
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Una IA «limpia» tu programa de 300 líneas y no tienes pruebas. ¿Cómo sabes que hace lo mismo?",
+     "codigo": [],
+     "opciones": [
+      "Porque lo dice",
+      "Porque ahora es más corto",
+      "No lo sabes"
+     ],
+     "correcta": 2,
+     "valida": "no",
+     "porque": "Pide antes las pruebas del programa de siempre. Si pasan antes y después del cambio, entonces sí."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Parecido no es igual",
+     "texto": "Dos trozos iguales hoy pueden cambiar por motivos distintos mañana. Una regla que funciona: a la tercera copia, júntalos."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Dos funciones idénticas: una suma los precios de un pedido y otra los goles de un equipo. ¿Las juntas en una llamada `sumar_precios_o_goles`?",
+     "codigo": [],
+     "opciones": [
+      "Sí, están repetidas",
+      "No: se parecen por casualidad",
+      "Solo si son largas"
+     ],
+     "correcta": 1,
+     "valida": "no",
+     "porque": "Mañana los precios llevarán gastos de envío y los goles no. Juntas, cada cambio en una estropearía la otra."
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "Antes, un pedido de 50 justos tenía el envío gratis. Tiene que seguir igual.",
+     "dice": "He limpiado el código. Hace exactamente lo mismo.",
+     "codigo": [
+      "def envio(total):",
+      "    return 4 if total <= 50 else 0",
+      "print(envio(50))"
+     ],
+     "linea": 1,
+     "arreglo": "    return 4 if total < 50 else 0",
+     "salida": "0",
+     "porque": "Más corto, y con un cambio escondido en el borde. Una prueba con el 50 exacto lo habría cazado.",
+     "sale": "4"
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "¿Por qué hacen falta pruebas antes de ordenar un código que ya funciona?",
+     "modelo": "Porque ordenar no debe cambiar lo que hace, y a ojo no se ve. Si las pruebas pasan antes y después, sigo teniendo el mismo programa. Si no, sé que lo he roto en el último cambio."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m5-refactor",
+     "frente": "¿Qué es refactorizar?",
+     "dorso": "Cambiar cómo está escrito sin cambiar lo que hace."
+    },
+    {
+     "id": "m5-tres",
+     "frente": "¿Cuándo merece la pena juntar código repetido?",
+     "dorso": "A la tercera copia, y si cambia por el mismo motivo."
+    },
+    {
+     "id": "m5-limpieza",
+     "frente": "Una IA dice «lo he limpiado, hace lo mismo». ¿Qué pides?",
+     "dorso": "Las mismas pruebas, pasando antes y después."
+    }
+   ]
+  },
+  {
+   "id": "m5s5",
+   "titulo": "Archivos y carpetas desde Python",
+   "donde": "pc",
+   "min": 45,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Una ruta que sabe cosas",
+     "texto": "`Path` es la dirección de un archivo o una carpeta. Con `/` entras en una carpeta. Y sabe decirte su nombre y su extensión.",
+     "codigo": [
+      "from pathlib import Path",
+      "video = Path(\"videos\") / \"drop01.mp4\"",
+      "print(video.name)",
+      "print(video.suffix)"
+     ],
+     "salida": "drop01.mp4\n.mp4",
+     "enlace": {
+      "titulo": "Pathlib, a fondo",
+      "url": "https://www.youtube.com/watch?v=yxa-DJuuTBI",
+      "nota": "Corey Schafer, en inglés",
+      "min": 35
+     }
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "`es_video(ruta)` dice si un archivo acaba en `.mp4`, `.mov` o `.mkv`, también si está en mayúsculas.",
+     "codigo": [
+      "from pathlib import Path",
+      "",
+      "def es_video(ruta):",
+      "    return False"
+     ],
+     "solucion": [
+      "from pathlib import Path",
+      "",
+      "def es_video(ruta):",
+      "    return ruta.suffix.lower() in [\".mp4\", \".mov\", \".mkv\"]"
+     ],
+     "pruebas": [
+      {
+       "texto": "`intro.mp4` sí",
+       "llama": "es_video(Path(\"intro.mp4\"))",
+       "espera": true
+      },
+      {
+       "texto": "`DROP.MOV` también",
+       "llama": "es_video(Path(\"DROP.MOV\"))",
+       "espera": true
+      },
+      {
+       "texto": "`notas.txt` no",
+       "llama": "es_video(Path(\"notas.txt\"))",
+       "espera": false
+      },
+      {
+       "texto": "`mp4.txt` tampoco",
+       "llama": "es_video(Path(\"mp4.txt\"))",
+       "espera": false
+      }
+     ],
+     "pistas": [
+      "La extensión es `ruta.suffix`, con su punto. Pásala a minúsculas con `.lower()`.",
+      "Para comparar con tres a la vez: `algo in [\".mp4\", \".mov\", \".mkv\"]`."
+     ]
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "`DROP.MP4` es un vídeo.",
+     "dice": "El programa reconoce los vídeos por su extensión.",
+     "codigo": [
+      "from pathlib import Path",
+      "ruta = Path(\"DROP.MP4\")",
+      "if ruta.suffix == \".mp4\":",
+      "    print(\"es un vídeo\")"
+     ],
+     "linea": 2,
+     "arreglo": "if ruta.suffix.lower() == \".mp4\":",
+     "salida": "es un vídeo",
+     "porque": "Muchas cámaras guardan en mayúsculas. Para el ordenador, `.MP4` y `.mp4` son textos distintos.",
+     "sale": ""
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Mirar dentro",
+     "texto": "`iterdir()` da lo que hay en una carpeta. `rglob(\"*\")` entra también en las que hay dentro. `stat().st_size` dice lo que pesa un archivo, en bytes.",
+     "codigo": [
+      "for ruta in carpeta.rglob(\"*\"):",
+      "    print(ruta.name, ruta.stat().st_size)"
+     ]
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "`videos(carpeta)` devuelve los nombres de todos los vídeos, también los de las subcarpetas, en orden alfabético. La carpeta de prueba es de mentira: no toca tus archivos.",
+     "codigo": [
+      "from pathlib import Path",
+      "import tempfile",
+      "",
+      "ARCHIVOS = [(\"intro.mp4\", b\"123\"), (\"notas.txt\", b\"hola\"), (\"viejos/drop.MOV\", b\"12345\")]",
+      "",
+      "def carpeta_falsa():",
+      "    \"\"\"Una carpeta de mentira, para probar sin tocar tus vídeos.\"\"\"",
+      "    c = Path(tempfile.mkdtemp())",
+      "    (c / \"viejos\").mkdir()",
+      "    for nombre, dentro in ARCHIVOS:",
+      "        (c / nombre).write_bytes(dentro)",
+      "    return c",
+      "",
+      "def videos(carpeta):",
+      "    nombres = []",
+      "    return sorted(nombres)"
+     ],
+     "solucion": [
+      "from pathlib import Path",
+      "import tempfile",
+      "",
+      "ARCHIVOS = [(\"intro.mp4\", b\"123\"), (\"notas.txt\", b\"hola\"), (\"viejos/drop.MOV\", b\"12345\")]",
+      "",
+      "def carpeta_falsa():",
+      "    \"\"\"Una carpeta de mentira, para probar sin tocar tus vídeos.\"\"\"",
+      "    c = Path(tempfile.mkdtemp())",
+      "    (c / \"viejos\").mkdir()",
+      "    for nombre, dentro in ARCHIVOS:",
+      "        (c / nombre).write_bytes(dentro)",
+      "    return c",
+      "",
+      "def videos(carpeta):",
+      "    nombres = []",
+      "    for ruta in carpeta.rglob(\"*\"):",
+      "        if ruta.suffix.lower() in [\".mp4\", \".mov\", \".mkv\"]:",
+      "            nombres.append(ruta.name)",
+      "    return sorted(nombres)"
+     ],
+     "pruebas": [
+      {
+       "texto": "Encuentra los dos y deja fuera las notas",
+       "llama": "videos(carpeta_falsa())",
+       "espera": [
+        "drop.MOV",
+        "intro.mp4"
+       ]
+      },
+      {
+       "texto": "En una carpeta vacía no hay nada",
+       "llama": "videos(Path(tempfile.mkdtemp()))",
+       "espera": []
+      }
+     ],
+     "pistas": [
+      "Recorre `carpeta.rglob(\"*\")`. Con `iterdir()` no entrarías en `viejos`.",
+      "Dentro del bucle, la pregunta de antes: si es un vídeo, `nombres.append(ruta.name)`."
+     ]
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "`en_megas(bytes)` pasa los bytes a megas con un decimal: 1 500 000 bytes son `1.5`.",
+     "codigo": [
+      "def en_megas(bytes):",
+      "    return bytes"
+     ],
+     "solucion": [
+      "def en_megas(bytes):",
+      "    return round(bytes / 1_000_000, 1)"
+     ],
+     "pruebas": [
+      {
+       "texto": "1 500 000 bytes: 1.5",
+       "llama": "en_megas(1500000)",
+       "espera": 1.5
+      },
+      {
+       "texto": "Un vídeo de 2 GB: 2000",
+       "llama": "en_megas(2000000000)",
+       "espera": 2000
+      },
+      {
+       "texto": "Uno minúsculo: 0",
+       "llama": "en_megas(300)",
+       "espera": 0
+      }
+     ],
+     "pistas": [
+      "Un mega es un millón de bytes. Puedes escribirlo `1_000_000` para no contar ceros.",
+      "`round(numero, 1)` deja un decimal."
+     ]
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Leer sí, borrar a mano",
+     "texto": "Un programa que borra no pregunta y no pasa por la papelera. Haz siempre que primero **liste** lo que borraría. Lo miras tú, y borras tú."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Quieres probar tu programa. ¿Con qué carpeta empiezas?",
+     "codigo": [],
+     "opciones": [
+      "Con una de prueba, con copias",
+      "Con la de tus vídeos, que es la de verdad",
+      "Con todo el disco, para ir rápido"
+     ],
+     "correcta": 0,
+     "valida": "no",
+     "porque": "Si tiene un fallo, que lo tenga donde no puede romper nada."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Los que más pesan",
+     "texto": "Crea la carpeta `prueba-clips` con copias de cuatro o cinco vídeos cortos. En `programas`, haz `pesados.py`: que los liste de mayor a menor, con sus megas. Para ordenar, guarda en una lista pares `(megas, nombre)` y usa `sorted(lista, reverse=True)`.",
+     "comando": [
+      "python pesados.py"
+     ],
+     "compruebo": "Los números coinciden con los que da el Explorador de Windows, más o menos."
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "¿Por qué tu programa lista los archivos y no los borra?",
+     "modelo": "Porque puede equivocarse, y lo borrado desde Python no va a la papelera. Si solo lista, un fallo se ve en la pantalla. Decido yo qué sobra."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m5-path",
+     "frente": "¿Cómo se saca la extensión de `ruta = Path(\"drop.mp4\")`?",
+     "dorso": "`ruta.suffix`, que da `.mp4`, con el punto."
+    },
+    {
+     "id": "m5-rglob",
+     "frente": "Recorrer una carpeta y todas las que tiene dentro",
+     "dorso": "`carpeta.rglob(\"*\")`. `iterdir()` se queda en la primera."
+    },
+    {
+     "id": "m5-borrar",
+     "frente": "Antes de que un programa borre nada, ¿qué tiene que hacer?",
+     "dorso": "Listar lo que borraría, y con una carpeta de prueba."
+    }
+   ]
+  },
+  {
+   "id": "m5s6",
+   "titulo": "El buscador de clips repetidos",
+   "donde": "pc",
+   "min": 50,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "El nombre engaña",
+     "texto": "`drop.mp4` y `drop (1).mp4` pueden ser el mismo vídeo, y dos `intro.mp4` pueden ser distintos. Para saberlo hay que mirar dentro. Una **huella** es un texto corto que sale de todo el archivo: mismo contenido, misma huella."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué sale?",
+     "codigo": [
+      "import hashlib",
+      "a = hashlib.sha256(b\"noche\").hexdigest()",
+      "b = hashlib.sha256(b\"noche\").hexdigest()",
+      "c = hashlib.sha256(b\"noche.\").hexdigest()",
+      "print(a == b, a == c)"
+     ],
+     "opciones": [
+      "True True",
+      "True False",
+      "False False"
+     ],
+     "correcta": 1,
+     "porque": "Lo mismo da siempre la misma huella. Un solo punto de más, y sale otra que no se parece en nada."
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "`huella(ruta)` abre el archivo en modo `\"rb\"`, que es leer tal cual, y devuelve su huella. La cuenta la hace `hashlib.file_digest(f, \"sha256\").hexdigest()`, que lee a trozos y aguanta vídeos enormes.",
+     "codigo": [
+      "import hashlib",
+      "import tempfile",
+      "from pathlib import Path",
+      "",
+      "def archivo(dentro):",
+      "    ruta = Path(tempfile.mkdtemp()) / \"clip.mp4\"",
+      "    ruta.write_bytes(dentro)",
+      "    return ruta",
+      "",
+      "def huella(ruta):",
+      "    return ruta.name"
+     ],
+     "solucion": [
+      "import hashlib",
+      "import tempfile",
+      "from pathlib import Path",
+      "",
+      "def archivo(dentro):",
+      "    ruta = Path(tempfile.mkdtemp()) / \"clip.mp4\"",
+      "    ruta.write_bytes(dentro)",
+      "    return ruta",
+      "",
+      "def huella(ruta):",
+      "    with open(ruta, \"rb\") as f:",
+      "        return hashlib.file_digest(f, \"sha256\").hexdigest()"
+     ],
+     "pruebas": [
+      {
+       "texto": "Mismo contenido, misma huella",
+       "llama": "huella(archivo(b\"noche\")) == huella(archivo(b\"noche\"))",
+       "espera": true
+      },
+      {
+       "texto": "Distinto contenido, distinta huella",
+       "llama": "huella(archivo(b\"noche\")) == huella(archivo(b\"calle\"))",
+       "espera": false
+      },
+      {
+       "texto": "Mide 64 letras",
+       "llama": "len(huella(archivo(b\"noche\")))",
+       "espera": 64
+      }
+     ],
+     "pistas": [
+      "Se abre con `with open(ruta, \"rb\") as f:`. El `with` lo cierra solo al terminar.",
+      "Dentro del `with`, un `return` con la cuenta del enunciado."
+     ]
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "`agrupar(parejas)` recibe parejas `[huella, nombre]` y devuelve un diccionario: por cada huella, la lista de sus nombres.",
+     "codigo": [
+      "def agrupar(parejas):",
+      "    grupos = {}",
+      "    return grupos"
+     ],
+     "solucion": [
+      "def agrupar(parejas):",
+      "    grupos = {}",
+      "    for huella, nombre in parejas:",
+      "        grupos[huella] = grupos.get(huella, []) + [nombre]",
+      "    return grupos"
+     ],
+     "pruebas": [
+      {
+       "texto": "Junta los que tienen la misma",
+       "llama": "agrupar([[\"h1\", \"a\"], [\"h2\", \"b\"], [\"h1\", \"c\"]])[\"h1\"]",
+       "espera": [
+        "a",
+        "c"
+       ]
+      },
+      {
+       "texto": "El que va solo, solo",
+       "llama": "agrupar([[\"h1\", \"a\"], [\"h2\", \"b\"], [\"h1\", \"c\"]])[\"h2\"]",
+       "espera": [
+        "b"
+       ]
+      },
+      {
+       "texto": "Sin nada, vacío",
+       "llama": "len(agrupar([]))",
+       "espera": 0
+      }
+     ],
+     "pistas": [
+      "Es el contador de la primera lección, pero con listas en vez de números.",
+      "`grupos.get(huella, [])` da la lista que haya o una vacía. Súmale `[nombre]` y vuelve a guardarla."
+     ]
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "Solo tiene que quedarse con los grupos de más de uno: `[['a', 'c']]`.",
+     "dice": "Devuelve los grupos con repetidos.",
+     "codigo": [
+      "def repetidos(grupos):",
+      "    return [g for g in grupos if len(g) > 1]",
+      "print(repetidos({\"h1\": [\"a\", \"c\"], \"h2\": [\"b\"]}))"
+     ],
+     "linea": 1,
+     "arreglo": "    return [g for g in grupos.values() if len(g) > 1]",
+     "salida": "[['a', 'c']]",
+     "porque": "A secas recorre las claves, y `\"h1\"` tiene dos letras: por eso cuela. Las listas están en `values()`.",
+     "sale": "['h1', 'h2']"
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "Júntalo todo. `repetidos(carpeta)` devuelve una lista con los grupos de nombres que son el mismo vídeo. `huella` ya la tienes.",
+     "codigo": [
+      "import hashlib",
+      "import tempfile",
+      "from pathlib import Path",
+      "",
+      "ARCHIVOS = [(\"a.mp4\", b\"noche\"), (\"b.mp4\", b\"calle\"), (\"viejos/a (1).mp4\", b\"noche\")]",
+      "",
+      "def carpeta_falsa():",
+      "    \"\"\"Una carpeta de mentira, para probar sin tocar tus vídeos.\"\"\"",
+      "    c = Path(tempfile.mkdtemp())",
+      "    (c / \"viejos\").mkdir()",
+      "    for nombre, dentro in ARCHIVOS:",
+      "        (c / nombre).write_bytes(dentro)",
+      "    return c",
+      "",
+      "def huella(ruta):",
+      "    with open(ruta, \"rb\") as f:",
+      "        return hashlib.file_digest(f, \"sha256\").hexdigest()",
+      "",
+      "def repetidos(carpeta):",
+      "    grupos = {}",
+      "    return []"
+     ],
+     "solucion": [
+      "import hashlib",
+      "import tempfile",
+      "from pathlib import Path",
+      "",
+      "ARCHIVOS = [(\"a.mp4\", b\"noche\"), (\"b.mp4\", b\"calle\"), (\"viejos/a (1).mp4\", b\"noche\")]",
+      "",
+      "def carpeta_falsa():",
+      "    \"\"\"Una carpeta de mentira, para probar sin tocar tus vídeos.\"\"\"",
+      "    c = Path(tempfile.mkdtemp())",
+      "    (c / \"viejos\").mkdir()",
+      "    for nombre, dentro in ARCHIVOS:",
+      "        (c / nombre).write_bytes(dentro)",
+      "    return c",
+      "",
+      "def huella(ruta):",
+      "    with open(ruta, \"rb\") as f:",
+      "        return hashlib.file_digest(f, \"sha256\").hexdigest()",
+      "",
+      "def repetidos(carpeta):",
+      "    grupos = {}",
+      "    for ruta in sorted(carpeta.rglob(\"*\")):",
+      "        if ruta.is_file():",
+      "            clave = huella(ruta)",
+      "            grupos[clave] = grupos.get(clave, []) + [ruta.name]",
+      "    return [g for g in grupos.values() if len(g) > 1]"
+     ],
+     "pruebas": [
+      {
+       "texto": "Encuentra la copia",
+       "llama": "[sorted(g) for g in repetidos(carpeta_falsa())]",
+       "espera": [
+        [
+         "a (1).mp4",
+         "a.mp4"
+        ]
+       ]
+      },
+      {
+       "texto": "En una carpeta vacía no hay",
+       "llama": "repetidos(Path(tempfile.mkdtemp()))",
+       "espera": []
+      }
+     ],
+     "pistas": [
+      "Recorre `carpeta.rglob(\"*\")`. Las carpetas también salen: sáltalas con `if ruta.is_file():`.",
+      "Agrupa por `huella(ruta)` y, al final, quédate con los `grupos.values()` que tengan más de uno."
+     ]
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Tienes 200 GB de vídeos y tarda una hora. ¿Qué mirarías antes que la huella?",
+     "codigo": [],
+     "opciones": [
+      "El nombre",
+      "La fecha",
+      "El tamaño"
+     ],
+     "correcta": 2,
+     "valida": "no",
+     "porque": "Si no pesan lo mismo, no son iguales, y el tamaño se sabe al momento. La huella, solo para los que empaten."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Con tus archivos",
+     "texto": "En `programas`, haz `repetidos.py` con tus funciones. Que enseñe cada grupo y los megas que sobran. Primero con `prueba-clips` y una copia hecha a propósito. Después, si te fías, con una carpeta tuya.",
+     "comando": [
+      "python repetidos.py"
+     ],
+     "compruebo": "Encuentra la copia que has hecho, y no ha borrado nada."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Pruebas con carpeta de mentira",
+     "texto": "Pytest te presta una carpeta vacía si la prueba recibe `tmp_path`. Escribe `def test_encuentra_la_copia(tmp_path):`, mete dos archivos iguales con `(tmp_path / \"a.mp4\").write_bytes(b\"x\")` y comprueba el resultado.",
+     "comando": [
+      "python -m pytest",
+      "git add repetidos.py test_repetidos.py",
+      "git commit -m \"Busca clips repetidos por su contenido\"",
+      "git push"
+     ],
+     "compruebo": "Pasan al menos dos pruebas y está en GitHub."
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "¿Cómo sabe tu programa que dos vídeos con distinto nombre son el mismo?",
+     "modelo": "Saca la huella de cada uno leyendo todo su contenido. Si dos huellas coinciden, el contenido es el mismo, se llamen como se llamen. Los agrupa por huella y enseña los grupos de más de uno."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m5-huella",
+     "frente": "Dos archivos con la misma huella",
+     "dorso": "Tienen el mismo contenido, aunque se llamen distinto."
+    },
+    {
+     "id": "m5-tamano",
+     "frente": "Buscando repetidos, ¿qué se mira antes que la huella?",
+     "dorso": "El tamaño: es instantáneo, y si no coincide no son iguales."
+    },
+    {
+     "id": "m5-tmp",
+     "frente": "En pytest, ¿qué te da `tmp_path`?",
+     "dorso": "Una carpeta vacía y nueva para cada prueba."
+    }
+   ]
+  }
+ ]
 }

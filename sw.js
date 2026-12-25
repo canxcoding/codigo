@@ -1,18 +1,19 @@
 // Service worker: un ayudante que vive en el navegador y contesta cuando no hay conexión.
 // Con conexión pide siempre lo último; si no puede, saca la copia guardada.
 
-const COPIA = "canx-codigo-1";
+const COPIA = "canx-codigo-3";
 const PYTHON = "canx-codigo-python"; // Python y la letra del código: no cambian, se bajan una vez
 
 const ARCHIVOS = [
   "./", "index.html", "manifest.webmanifest",
   "css/base.css", "css/pantallas.css", "css/leccion.css",
-  "js/app.js", "js/curso.js", "js/editor.js", "js/instalar.js", "js/leccion.js", "js/motor.js",
-  "js/pantallas.js", "js/pasos.js", "js/piezas.js", "js/progreso.js", "js/python-worker.js",
-  "contenido/curso.json", "contenido/proyectos.json",
-  "contenido/m0.json", "contenido/m1.json", "contenido/m2.json", "contenido/m3.json",
-  "contenido/m4.json", "contenido/m5.json", "contenido/m6.json", "contenido/m7.json",
-  "fuentes/InterTight-latin.woff2", "iconos/icono-192.png", "iconos/icono-512.png",
+  "js/app.js", "js/curso.js", "js/editor.js", "js/enlazar.js", "js/instalar.js", "js/leccion.js",
+  "js/motor.js", "js/pantallas.js", "js/pasos.js", "js/pegatinas.js", "js/piezas.js", "js/progreso.js",
+  "js/python-worker.js", "js/sesiones.js", "js/sincro.js", "js/test.js", "js/vista.js",
+  "contenido/curso.json", "contenido/proyectos.json", "contenido/ideas.json", "contenido/m0.json", "contenido/m1.json",
+  "contenido/m2.json", "contenido/m3.json", "contenido/m4.json", "contenido/m5.json", "contenido/m6.json",
+  "contenido/m7.json", "contenido/m8.json",
+  "fuentes/InterTight-latin.woff2", "fuentes/Archivo-latin.woff2", "iconos/icono-192.png", "iconos/icono-512.png",
 ];
 
 self.addEventListener("install", (e) => {

@@ -1,0 +1,51 @@
+{
+ "id": "m8",
+ "n": 8,
+ "titulo": "Tu Jarvis",
+ "resumen": "Usar un modelo desde tu código y darle manos, voz y una sala donde trabajar.",
+ "cuando": "Después de la PAU",
+ "proyecto": "jarvis",
+ "recursos": [
+  {
+   "tipo": "lectura",
+   "titulo": "Haz tu propio Jarvis",
+   "url": "https://canxcoding.github.io/jarvis/guia/",
+   "nota": "Tu guía, en español"
+  },
+  {
+   "tipo": "lectura",
+   "titulo": "El código de tu Jarvis",
+   "url": "https://github.com/canxcoding/jarvis",
+   "nota": "Para leerlo archivo por archivo"
+  },
+  {
+   "tipo": "lectura",
+   "titulo": "Introducción a Node.js",
+   "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs",
+   "nota": "Página oficial, en inglés"
+  },
+  {
+   "tipo": "lectura",
+   "titulo": "Cómo se construye un agente",
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "nota": "Anthropic, en inglés"
+  },
+  {
+   "tipo": "practica",
+   "titulo": "Tutorial de Canvas",
+   "url": "https://developer.mozilla.org/es/docs/Web/API/Canvas_API/Tutorial",
+   "nota": "MDN, en español"
+  }
+ ],
+ "previstas": [
+  "Node: JavaScript que abre archivos y programas",
+  "Contestar a trozos: streaming",
+  "Hablar con un modelo: prompt, contexto y tokens",
+  "Un agente: herramientas, bucle y permisos",
+  "Oír y hablar: la voz",
+  "Canvas: dibujar y mover la oficina",
+  "En el móvil: sin conexión, red privada y avisos",
+  "Tu Jarvis, pieza a pieza"
+ ],
+ "sesiones": []
+}

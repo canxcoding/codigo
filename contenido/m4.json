@@ -6,10 +6,1787 @@
  "cuando": "22 febrero – 7 marzo",
  "proyecto": "archivo",
  "recursos": [
-  {"tipo": "video", "titulo": "CS50x, clase 8: HTML, CSS y JavaScript", "url": "https://www.youtube.com/watch?v=3Ph5G_sfrFM", "nota": "Harvard, doblado al español", "min": 142},
-  {"tipo": "lectura", "titulo": "Cómo funciona la web", "url": "https://developer.mozilla.org/es/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works", "nota": "MDN, en español"},
-  {"tipo": "lectura", "titulo": "Aprende desarrollo web", "url": "https://developer.mozilla.org/es/docs/Learn_web_development", "nota": "MDN, en español, para consultar"}
+  {
+   "tipo": "video",
+   "titulo": "CS50x, clase 8: HTML, CSS y JavaScript",
+   "url": "https://www.youtube.com/watch?v=3Ph5G_sfrFM",
+   "nota": "Harvard, doblado al español",
+   "min": 142
+  },
+  {
+   "tipo": "video",
+   "titulo": "Las herramientas de Chrome",
+   "url": "https://www.youtube.com/watch?v=6MchlSE3kSU",
+   "nota": "midudev, en español",
+   "min": 17
+  },
+  {
+   "tipo": "video",
+   "titulo": "Pedir datos con fetch",
+   "url": "https://www.youtube.com/watch?v=FJ-w0tf3d_w",
+   "nota": "midudev, en español",
+   "min": 8
+  },
+  {
+   "tipo": "video",
+   "titulo": "¿Qué es el event loop?",
+   "url": "https://www.youtube.com/watch?v=8aGhZQkoFbQ",
+   "nota": "La charla más famosa sobre async, en inglés",
+   "min": 27
+  },
+  {
+   "tipo": "lectura",
+   "titulo": "Cómo funciona la web",
+   "url": "https://developer.mozilla.org/es/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+   "nota": "MDN, en español"
+  },
+  {
+   "tipo": "lectura",
+   "titulo": "Aprende desarrollo web",
+   "url": "https://developer.mozilla.org/es/docs/Learn_web_development",
+   "nota": "MDN, en español, para consultar"
+  },
+  {
+   "tipo": "lectura",
+   "titulo": "JavaScript asíncrono",
+   "url": "https://developer.mozilla.org/es/docs/Learn_web_development/Extensions/Async_JS/Introducing",
+   "nota": "MDN, en español. Para la lección de async y await"
+  }
  ],
- "previstas": ["Navegador, servidor y base de datos", "HTML y CSS: qué hay y cómo se ve", "JavaScript al lado de Python", "JSON: cómo viajan los datos", "Las herramientas del navegador", "canx.archive, archivo por archivo"],
- "sesiones": []
+ "sesiones": [
+  {
+   "id": "m4s1",
+   "titulo": "Qué pasa al abrir una web",
+   "donde": "movil",
+   "min": 14,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Uno pide, otro entrega",
+     "texto": "Escribes una dirección. El **navegador** le pide la página al **servidor** y dibuja lo que recibe. Ese ir y venir se llama HTTP: una petición, una respuesta."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "La agenda",
+     "texto": "Los ordenadores se encuentran por un número, la IP. El **DNS** es la agenda que cambia `github.com` por su número antes de pedir nada.",
+     "enlace": {
+      "titulo": "DNS en 100 segundos",
+      "url": "https://www.youtube.com/watch?v=UVR9lhUGAyU",
+      "nota": "Fireship, en inglés",
+      "min": 2
+     }
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿En qué orden pasa?",
+     "codigo": [],
+     "opciones": [
+      "Pide la página, busca el número en la agenda, la dibuja",
+      "Busca el número en la agenda, pide la página, la dibuja",
+      "La dibuja, pide la página, busca el número"
+     ],
+     "correcta": 1,
+     "valida": "no",
+     "porque": "Sin el número no sabe a quién pedírsela, y sin la respuesta no tiene nada que dibujar."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Un archivo llama a otros",
+     "texto": "Primero llega el HTML. Dentro nombra estilos, fotos y JavaScript, y el navegador los va pidiendo uno a uno.",
+     "codigo": [
+      "<link rel=\"stylesheet\" href=\"css/estilos.css\">",
+      "<img src=\"img/firma.svg\">",
+      "<script src=\"js/main.js\"></script>"
+     ],
+     "lenguaje": "html"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "La página se llama `index.html` y dentro tiene esto. ¿Cuántas peticiones hace el navegador?",
+     "codigo": [
+      "<link rel=\"stylesheet\" href=\"css/estilos.css\">",
+      "<img src=\"img/firma.svg\">",
+      "<h1>canx.archive</h1>"
+     ],
+     "opciones": [
+      "1",
+      "2",
+      "3"
+     ],
+     "correcta": 2,
+     "valida": "no",
+     "lenguaje": "html",
+     "porque": "El propio HTML, los estilos y la firma. El `h1` ya venía dentro: no se pide."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "El número de la respuesta",
+     "texto": "`200`: aquí lo tienes. `404`: eso no está. `500`: el servidor se ha roto por dentro. Los que empiezan por 4 suelen ser de lo que pides; los de 5, del servidor."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Pides `css/estilo.css` y el archivo se llama `css/estilos.css`. ¿Qué contesta el servidor?",
+     "codigo": [],
+     "opciones": [
+      "200",
+      "500",
+      "404"
+     ],
+     "correcta": 2,
+     "valida": "no",
+     "porque": "El servidor funciona, pero ese nombre exacto no existe. Por una letra, la página sale sin estilos."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "La base de datos",
+     "texto": "Lo que tiene que durar y compartirse, como cuentas o pedidos, vive en una **base de datos**. El navegador no la toca: se lo pide al servidor, y él decide si puede."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Una tienda dice «quedan 3». ¿Quién lo sabe de verdad?",
+     "codigo": [],
+     "opciones": [
+      "La base de datos, y el servidor lo cuenta",
+      "El navegador, que lo calcula",
+      "El HTML, donde está escrito a mano"
+     ],
+     "correcta": 0,
+     "valida": "no",
+     "porque": "Si lo decidiera el navegador, cualquiera podría cambiarlo en su pantalla y comprar el cuarto."
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "La web sale sin estilos. El archivo está en `css/estilos.css`.",
+     "dice": "Hecho, ya he enlazado los estilos.",
+     "codigo": [
+      "<head>",
+      "  <title>canx.archive</title>",
+      "  <link rel=\"stylesheet\" href=\"estilos.css\">",
+      "</head>"
+     ],
+     "linea": 2,
+     "arreglo": "  <link rel=\"stylesheet\" href=\"css/estilos.css\">",
+     "salida": "200 en css/estilos.css",
+     "porque": "Busca `estilos.css` en la carpeta de fuera y no está. La ruta tiene que decir también la carpeta.",
+     "valida": "no",
+     "sale": "404 en estilos.css",
+     "lenguaje": "html"
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "Cuenta qué pasa desde que escribes una dirección hasta que ves la página.",
+     "modelo": "El navegador busca en el DNS el número de esa dirección y pide la página al servidor. El servidor contesta con el HTML. El navegador lo lee, pide los estilos, fotos y programas que nombra, y lo dibuja."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m4-http",
+     "frente": "¿Quién pide y quién contesta?",
+     "dorso": "El navegador pide. El servidor contesta."
+    },
+    {
+     "id": "m4-dns",
+     "frente": "¿Qué hace el DNS?",
+     "dorso": "Cambia un nombre, como `github.com`, por el número del ordenador que lo tiene."
+    },
+    {
+     "id": "m4-codigos",
+     "frente": "`200`, `404` y `500`",
+     "dorso": "Aquí está. Eso no existe. El servidor se ha roto."
+    }
+   ]
+  },
+  {
+   "id": "m4s2",
+   "titulo": "HTML y CSS",
+   "donde": "pc",
+   "min": 45,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "HTML dice qué hay",
+     "texto": "Cada cosa va entre dos etiquetas: una abre y otra cierra. `h1` es el título, `p` un párrafo, `ul` una lista y `li` cada cosa de la lista.",
+     "codigo": [
+      "<h1>Drop 00</h1>",
+      "<p>Camisetas pintadas a mano.</p>",
+      "<ul>",
+      "  <li>Talla M</li>",
+      "  <li>Talla L</li>",
+      "</ul>"
+     ],
+     "enlace": {
+      "titulo": "HTML en 100 segundos",
+      "url": "https://www.youtube.com/watch?v=ok-plXXHlWw",
+      "nota": "Fireship, en inglés",
+      "min": 3
+     },
+     "lenguaje": "html"
+    },
+    {
+     "tipo": "web",
+     "lenguaje": "html",
+     "enunciado": "La ficha de una canción: su nombre en un `h1`, quién la hace en un `p` y una lista `ul` con dos cosas que te gusten de ella.",
+     "codigo": [
+      "<h1></h1>"
+     ],
+     "solucion": [
+      "<h1>Mi canción</h1>",
+      "<p>De quien la haga</p>",
+      "<ul>",
+      "  <li>El bajo</li>",
+      "  <li>Cómo entra la voz</li>",
+      "</ul>"
+     ],
+     "pruebas": [
+      {
+       "texto": "El título tiene texto",
+       "llama": "Boolean(document.querySelector(\"h1\")?.textContent.trim())",
+       "espera": true
+      },
+      {
+       "texto": "Hay un párrafo con texto",
+       "llama": "[...document.querySelectorAll(\"p\")].some((p) => p.textContent.trim() !== \"\")",
+       "espera": true
+      },
+      {
+       "texto": "La lista tiene dos cosas",
+       "llama": "document.querySelectorAll(\"ul > li\").length",
+       "espera": 2
+      }
+     ],
+     "pistas": [
+      "Escribe el nombre entre `<h1>` y `</h1>`. Debajo, un `<p>` con su `</p>`.",
+      "La lista empieza con `<ul>`, lleva dos `<li>…</li>` y acaba con `</ul>`."
+     ]
+    },
+    {
+     "tipo": "idea",
+     "titulo": "CSS dice cómo se ve",
+     "texto": "Una regla dice a quién y qué le cambias. `h1` apunta a los títulos. `.precio`, con punto, a lo que lleve `class=\"precio\"`.",
+     "codigo": [
+      "h1 {",
+      "  color: #e2412f;",
+      "}",
+      ".precio {",
+      "  font-size: 24px;",
+      "}"
+     ],
+     "enlace": {
+      "titulo": "CSS en 100 segundos",
+      "url": "https://www.youtube.com/watch?v=OEV8gMkCHXQ",
+      "nota": "Fireship, en inglés",
+      "min": 2
+     },
+     "lenguaje": "css"
+    },
+    {
+     "tipo": "web",
+     "lenguaje": "css",
+     "enunciado": "Pon el título de color `#e2412f`. El precio, a `24px` y en negrita, con `font-weight: 700`.",
+     "fijo": {
+      "html": [
+       "<article>",
+       "  <h1>Camiseta 00</h1>",
+       "  <p class=\"precio\">35 €</p>",
+       "</article>"
+      ]
+     },
+     "codigo": [
+      "h1 {",
+      "  ",
+      "}"
+     ],
+     "solucion": [
+      "h1 {",
+      "  color: #e2412f;",
+      "}",
+      ".precio {",
+      "  font-size: 24px;",
+      "  font-weight: 700;",
+      "}"
+     ],
+     "pruebas": [
+      {
+       "texto": "El título es rojo",
+       "llama": "getComputedStyle(document.querySelector(\"h1\")).color",
+       "espera": "rgb(226, 65, 47)"
+      },
+      {
+       "texto": "El precio mide 24px",
+       "llama": "getComputedStyle(document.querySelector(\".precio\")).fontSize",
+       "espera": "24px"
+      },
+      {
+       "texto": "El precio va en negrita",
+       "llama": "getComputedStyle(document.querySelector(\".precio\")).fontWeight",
+       "espera": "700"
+      }
+     ],
+     "pistas": [
+      "Dentro de las llaves del `h1` va `color: #e2412f;`, con el punto y coma.",
+      "Para el precio, otra regla: `.precio { … }` con dos líneas dentro. No te dejes el punto."
+     ]
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Todo son cajas",
+     "texto": "Cada elemento es una caja. `padding` es el aire de dentro y `margin` el de fuera. `border-radius` redondea las esquinas. Con `display: flex`, las cajas de dentro se ponen en fila.",
+     "codigo": [
+      ".fotos {",
+      "  display: flex;",
+      "  gap: 12px;",
+      "}"
+     ],
+     "lenguaje": "css"
+    },
+    {
+     "tipo": "web",
+     "lenguaje": "css",
+     "enunciado": "Las tres fotos están una debajo de otra. Ponlas en fila, separadas `12px`, y con las esquinas a `10px`.",
+     "fijo": {
+      "html": [
+       "<div class=\"fotos\">",
+       "  <div class=\"foto\"></div>",
+       "  <div class=\"foto\"></div>",
+       "  <div class=\"foto\"></div>",
+       "</div>"
+      ]
+     },
+     "codigo": [
+      ".fotos {",
+      "}",
+      ".foto {",
+      "  width: 70px;",
+      "  height: 90px;",
+      "  background: #5f7fd6;",
+      "}"
+     ],
+     "solucion": [
+      ".fotos {",
+      "  display: flex;",
+      "  gap: 12px;",
+      "}",
+      ".foto {",
+      "  width: 70px;",
+      "  height: 90px;",
+      "  background: #5f7fd6;",
+      "  border-radius: 10px;",
+      "}"
+     ],
+     "pruebas": [
+      {
+       "texto": "Están en fila",
+       "llama": "getComputedStyle(document.querySelector(\".fotos\")).display",
+       "espera": "flex"
+      },
+      {
+       "texto": "Hay 12px entre ellas",
+       "llama": "getComputedStyle(document.querySelector(\".fotos\")).columnGap",
+       "espera": "12px"
+      },
+      {
+       "texto": "Las esquinas son de 10px",
+       "llama": "getComputedStyle(document.querySelector(\".foto\")).borderTopLeftRadius",
+       "espera": "10px"
+      }
+     ],
+     "pistas": [
+      "La fila se pide a la caja de fuera, `.fotos`. Son dos líneas.",
+      "Las esquinas son de cada foto: `border-radius` va dentro de `.foto`."
+     ]
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "El precio tiene que salir en rojo. En el HTML pone `class=\"precio\"`.",
+     "dice": "Ya está, he puesto el precio en rojo.",
+     "codigo": [
+      "h1 {",
+      "  font-size: 30px;",
+      "}",
+      "precio {",
+      "  color: #e2412f;",
+      "}"
+     ],
+     "linea": 3,
+     "arreglo": ".precio {",
+     "salida": "35 € en rojo",
+     "porque": "Sin el punto busca una etiqueta `<precio>`, que no existe. CSS no avisa: la regla no se aplica y ya está.",
+     "valida": "no",
+     "sale": "35 € en negro",
+     "lenguaje": "css"
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Una página tuya",
+     "texto": "En `mi-web`, haz la página de algo que hayas creado: título, una foto, un párrafo. Los estilos, en `estilos.css`, enlazados dentro de `<head>` con `<link rel=\"stylesheet\" href=\"estilos.css\">`. Míralo con tu servidor.",
+     "comando": [
+      "cd \"$env:USERPROFILE\\Documents\\mi-web\"",
+      "code .",
+      "python -m http.server 8000 --bind 127.0.0.1"
+     ],
+     "compruebo": "La ves en `localhost:8000` con tus colores."
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "En CSS, ¿en qué se diferencian `h1 { }` y `.titulo { }`?",
+     "modelo": "`h1` cambia todos los títulos de la página. `.titulo` solo lo que lleve `class=\"titulo\"`, sea la etiqueta que sea."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m4-html-css",
+     "frente": "¿Quién dice qué hay y quién dice cómo se ve?",
+     "dorso": "HTML, qué hay. CSS, cómo se ve."
+    },
+    {
+     "id": "m4-punto",
+     "frente": "En CSS, ¿qué quiere decir el punto de `.precio`?",
+     "dorso": "Lo que lleve `class=\"precio\"`."
+    },
+    {
+     "id": "m4-padding",
+     "frente": "`padding` o `margin`: el aire de dentro de la caja",
+     "dorso": "`padding`. `margin` es el de fuera."
+    }
+   ]
+  },
+  {
+   "id": "m4s3",
+   "titulo": "JavaScript al lado de Python",
+   "donde": "movil",
+   "min": 15,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Ya sabes programar",
+     "texto": "Cambia la ropa. Los bloques van entre llaves en vez de con espacios, y se enseña con `console.log` en vez de `print`.",
+     "codigo": [
+      "const bpm = 120;",
+      "if (bpm > 100) {",
+      "  console.log(\"rápida\");",
+      "}"
+     ],
+     "salida": "rápida",
+     "enlace": {
+      "titulo": "JavaScript en 100 segundos",
+      "url": "https://www.youtube.com/watch?v=DHjqpvDnNGE",
+      "nota": "Fireship, en inglés",
+      "min": 3
+     },
+     "lenguaje": "js"
+    },
+    {
+     "tipo": "idea",
+     "titulo": "`const` y `let`",
+     "texto": "`let` crea un nombre que vas a cambiar. `const`, uno que no. Usa `const` siempre que puedas.",
+     "codigo": [
+      "let toma = 1;",
+      "toma = toma + 1;",
+      "console.log(toma);"
+     ],
+     "salida": "2",
+     "lenguaje": "js"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué sale?",
+     "codigo": [
+      "const bpm = 90;",
+      "bpm = 100;",
+      "console.log(bpm);"
+     ],
+     "opciones": [
+      "90",
+      "100",
+      "Un error"
+     ],
+     "correcta": 2,
+     "valida": "error:TypeError",
+     "lenguaje": "js",
+     "porque": "Un `const` no se puede volver a poner. Da `TypeError` y el programa se para ahí."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Tres iguales",
+     "texto": "Para comparar se usa `===`. Con dos, JavaScript convierte los tipos por su cuenta y dice que sí a cosas distintas.",
+     "codigo": [
+      "console.log(\"7\" === 7);",
+      "console.log(\"7\" == 7);"
+     ],
+     "salida": "false\ntrue",
+     "lenguaje": "js"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué sale?",
+     "codigo": [
+      "console.log(\"7\" + 1);"
+     ],
+     "opciones": [
+      "8",
+      "71",
+      "Un error"
+     ],
+     "correcta": 1,
+     "lenguaje": "js",
+     "porque": "Python se negaría. JavaScript convierte el 1 en texto y los pega. Es la trampa más repetida con lo que escribe la gente en un formulario."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Funciones, de dos formas",
+     "texto": "La larga se parece a `def`. La de la flecha es para cosas cortas: a la izquierda lo que entra, a la derecha lo que devuelve.",
+     "codigo": [
+      "function doble(n) {",
+      "  return n * 2;",
+      "}",
+      "const triple = (n) => n * 3;",
+      "console.log(doble(5));",
+      "console.log(triple(5));"
+     ],
+     "salida": "10\n15",
+     "lenguaje": "js"
+    },
+    {
+     "tipo": "idea",
+     "titulo": "`map` y `filter`",
+     "texto": "`map` cambia cada cosa de la lista. `filter` se queda con las que cumplen. Las dos te dan una lista nueva.",
+     "codigo": [
+      "const clips = [4, 12];",
+      "console.log(clips.map((s) => s * 2));",
+      "console.log(clips.filter((s) => s > 10));"
+     ],
+     "salida": "[8,24]\n[12]",
+     "lenguaje": "js"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué sale?",
+     "codigo": [
+      "const clips = [4, 12, 7];",
+      "const largos = clips.filter((s) => s > 5);",
+      "console.log(largos.length);"
+     ],
+     "opciones": [
+      "1",
+      "2",
+      "3"
+     ],
+     "correcta": 1,
+     "lenguaje": "js",
+     "porque": "Se quedan el 12 y el 7. En JavaScript lo que mide una lista es `.length`, sin paréntesis."
+    },
+    {
+     "tipo": "ordena",
+     "pregunta": "Suma lo que duran tres clips. Sobra una línea.",
+     "lineas": [
+      "let total = 0;",
+      "for (const s of [4, 12, 7]) {",
+      "  total += s;",
+      "}",
+      "console.log(total);"
+     ],
+     "sobran": [
+      "const total = 0;"
+     ],
+     "salida": "23",
+     "porque": "`total` cambia en cada vuelta, así que tiene que ser `let`. Con `const` se pararía en la primera suma.",
+     "alternativas": [],
+     "lenguaje": "js"
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "Tiene que contar los clips de más de 10 segundos. Son 2.",
+     "dice": "Aquí tienes: se queda con los largos y los cuenta.",
+     "codigo": [
+      "const clips = [4, 12, 30];",
+      "const largos = clips.map((s) => s > 10);",
+      "console.log(largos.length);"
+     ],
+     "linea": 1,
+     "arreglo": "const largos = clips.filter((s) => s > 10);",
+     "salida": "2",
+     "porque": "`map` no quita nada: cambia los tres por `true` o `false`, y siguen siendo tres. Para quedarse con unos, `filter`.",
+     "lenguaje": "js",
+     "sale": "3"
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "Di tres cosas que cambian al pasar de Python a JavaScript.",
+     "modelo": "Los bloques van entre llaves y no con espacios. Se compara con tres iguales. Los nombres se crean con `const` o `let`, y se enseña con `console.log`."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m4-const",
+     "frente": "`const` o `let`: el que se puede cambiar",
+     "dorso": "`let`. `const` da error si lo cambias."
+    },
+    {
+     "id": "m4-tres-iguales",
+     "frente": "¿Por qué `===` y no `==`?",
+     "dorso": "Con dos iguales convierte los tipos: dice que `\"7\"` y `7` son lo mismo."
+    },
+    {
+     "id": "m4-map-filter",
+     "frente": "¿`map` o `filter`? Quedarte con algunos",
+     "dorso": "`filter`. `map` los cambia todos y no quita ninguno."
+    }
+   ]
+  },
+  {
+   "id": "m4s4",
+   "titulo": "Un botón que hace algo",
+   "donde": "pc",
+   "min": 45,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "La página es un árbol",
+     "texto": "El navegador guarda tu página como un árbol de cosas: el **DOM**. `document.querySelector` busca una, con el mismo idioma que el CSS, y `textContent` es su texto.",
+     "codigo": [
+      "const titulo = document.querySelector(\"h1\");",
+      "titulo.textContent = \"Otro título\";"
+     ],
+     "lenguaje": "js"
+    },
+    {
+     "tipo": "web",
+     "lenguaje": "js",
+     "enunciado": "Sin tocar el HTML: que el título diga `Drop 00` y la fecha, `2027`.",
+     "fijo": {
+      "html": [
+       "<h1>Sin título</h1>",
+       "<p class=\"fecha\">Sin fecha</p>"
+      ]
+     },
+     "codigo": [
+      "const titulo = document.querySelector(\"h1\");"
+     ],
+     "solucion": [
+      "const titulo = document.querySelector(\"h1\");",
+      "titulo.textContent = \"Drop 00\";",
+      "document.querySelector(\".fecha\").textContent = \"2027\";"
+     ],
+     "pruebas": [
+      {
+       "texto": "El título dice Drop 00",
+       "llama": "document.querySelector(\"h1\").textContent",
+       "espera": "Drop 00"
+      },
+      {
+       "texto": "La fecha dice 2027",
+       "llama": "document.querySelector(\".fecha\").textContent",
+       "espera": "2027"
+      }
+     ],
+     "pistas": [
+      "Ya tienes el título guardado. Cambia su `textContent` con un `=`.",
+      "La fecha se busca igual, con `\".fecha\"`: con el punto, porque es una clase."
+     ]
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Esperar un clic",
+     "texto": "`addEventListener` quiere decir: cuando pase esto, haz esto otro. Lo de dentro no se ejecuta ahora; se queda guardado para después.",
+     "codigo": [
+      "boton.addEventListener(\"click\", () => {",
+      "  titulo.textContent = \"Me has tocado\";",
+      "});"
+     ],
+     "lenguaje": "js"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Carga la página y nadie toca nada. ¿Qué sale en la consola?",
+     "codigo": [
+      "boton.addEventListener(\"click\", () => {",
+      "  console.log(\"clic\");",
+      "});",
+      "console.log(\"listo\");"
+     ],
+     "opciones": [
+      "clic\nlisto",
+      "listo",
+      "clic"
+     ],
+     "correcta": 1,
+     "prepara": [
+      "const boton = { addEventListener() {} };"
+     ],
+     "lenguaje": "js",
+     "porque": "La primera parte solo deja preparado qué hacer. `clic` saldrá cuando alguien toque el botón."
+    },
+    {
+     "tipo": "web",
+     "lenguaje": "js",
+     "enunciado": "Un contador de tomas: cada clic suma una y el número de la página cambia.",
+     "fijo": {
+      "html": [
+       "<p>Toma <b>1</b></p>",
+       "<button>Otra toma</button>"
+      ]
+     },
+     "codigo": [
+      "const numero = document.querySelector(\"b\");",
+      "const boton = document.querySelector(\"button\");",
+      "let toma = 1;",
+      "",
+      "boton.addEventListener(\"click\", () => {",
+      "  ",
+      "});"
+     ],
+     "solucion": [
+      "const numero = document.querySelector(\"b\");",
+      "const boton = document.querySelector(\"button\");",
+      "let toma = 1;",
+      "",
+      "boton.addEventListener(\"click\", () => {",
+      "  toma = toma + 1;",
+      "  numero.textContent = toma;",
+      "});"
+     ],
+     "pruebas": [
+      {
+       "texto": "Al empezar pone 1",
+       "llama": "document.querySelector(\"b\").textContent",
+       "espera": "1"
+      },
+      {
+       "texto": "Tras un clic, 2",
+       "llama": "(document.querySelector(\"button\").click(), document.querySelector(\"b\").textContent)",
+       "espera": "2"
+      },
+      {
+       "texto": "Tras dos clics más, 4",
+       "llama": "(document.querySelector(\"button\").click(), document.querySelector(\"button\").click(), document.querySelector(\"b\").textContent)",
+       "espera": "4"
+      }
+     ],
+     "pistas": [
+      "Dentro van dos pasos: primero súmale uno a `toma`.",
+      "Cambiar `toma` no cambia la página. Hay que escribirlo en `numero.textContent`."
+     ]
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Poner y quitar una clase",
+     "texto": "El aspecto se queda en el CSS. JavaScript solo pone o quita una clase, y el CSS hace el resto. `toggle` la quita si está y la pone si no.",
+     "codigo": [
+      "ficha.classList.add(\"abierta\");",
+      "ficha.classList.toggle(\"abierta\");"
+     ],
+     "lenguaje": "js"
+    },
+    {
+     "tipo": "web",
+     "lenguaje": "js",
+     "enunciado": "Al tocar el botón, el `body` gana la clase `noche`. Al tocarlo otra vez, la pierde.",
+     "fijo": {
+      "html": [
+       "<h1>Drop 00</h1>",
+       "<button>Luces</button>"
+      ],
+      "css": [
+       "body.noche {",
+       "  background: #08090e;",
+       "  color: #fff;",
+       "}"
+      ]
+     },
+     "codigo": [
+      "const boton = document.querySelector(\"button\");"
+     ],
+     "solucion": [
+      "const boton = document.querySelector(\"button\");",
+      "boton.addEventListener(\"click\", () => {",
+      "  document.body.classList.toggle(\"noche\");",
+      "});"
+     ],
+     "pruebas": [
+      {
+       "texto": "Un clic: se apagan las luces",
+       "llama": "(document.querySelector(\"button\").click(), document.body.classList.contains(\"noche\"))",
+       "espera": true
+      },
+      {
+       "texto": "Otro clic: se encienden",
+       "llama": "(document.querySelector(\"button\").click(), document.body.classList.contains(\"noche\"))",
+       "espera": false
+      }
+     ],
+     "pistas": [
+      "Primero, el `addEventListener` del botón, como en el contador.",
+      "El `body` ya lo tienes: `document.body`. Y la clase, con `classList.toggle`."
+     ]
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Fabricar elementos",
+     "texto": "`createElement` hace una etiqueta nueva y `append` la mete dentro de otra. Hasta que no la metes, no se ve.",
+     "codigo": [
+      "const li = document.createElement(\"li\");",
+      "li.textContent = \"Intro\";",
+      "lista.append(li);"
+     ],
+     "lenguaje": "js"
+    },
+    {
+     "tipo": "web",
+     "lenguaje": "js",
+     "enunciado": "Por cada canción, un `li` con su nombre dentro del `ul`.",
+     "fijo": {
+      "html": [
+       "<ul></ul>"
+      ]
+     },
+     "codigo": [
+      "const canciones = [\"Intro\", \"Noche\", \"Final\"];",
+      "const lista = document.querySelector(\"ul\");"
+     ],
+     "solucion": [
+      "const canciones = [\"Intro\", \"Noche\", \"Final\"];",
+      "const lista = document.querySelector(\"ul\");",
+      "for (const nombre of canciones) {",
+      "  const li = document.createElement(\"li\");",
+      "  li.textContent = nombre;",
+      "  lista.append(li);",
+      "}"
+     ],
+     "pruebas": [
+      {
+       "texto": "Hay tres",
+       "llama": "document.querySelectorAll(\"ul > li\").length",
+       "espera": 3
+      },
+      {
+       "texto": "La segunda es Noche",
+       "llama": "document.querySelectorAll(\"li\")[1]?.textContent ?? \"nada\"",
+       "espera": "Noche"
+      }
+     ],
+     "pistas": [
+      "Hace falta un bucle: `for (const nombre of canciones) { … }`.",
+      "En cada vuelta, tres pasos: crear el `li`, ponerle el texto y meterlo en `lista`."
+     ]
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "Solo tiene que avisar al tocar el botón. Nadie lo ha tocado todavía.",
+     "dice": "Listo: el aviso sale al hacer clic.",
+     "codigo": [
+      "const boton = document.querySelector(\"button\");",
+      "const avisar = () => console.log(\"guardado\");",
+      "boton.addEventListener(\"click\", avisar());"
+     ],
+     "linea": 2,
+     "arreglo": "boton.addEventListener(\"click\", avisar);",
+     "salida": "",
+     "porque": "Con paréntesis la ejecutas en ese momento. Sin ellos le das la función, para que la llame al hacer clic.",
+     "prepara": [
+      "const document = { querySelector: () => ({ addEventListener() {} }) };"
+     ],
+     "lenguaje": "js",
+     "sale": "guardado"
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Mírala por dentro",
+     "texto": "Abre cualquier web en Chrome y pulsa **F12**. En **Elementos**, haz doble clic en el texto de un título y cámbialo. En **Consola**, escribe `document.title`. Recarga.",
+     "enlace": {
+      "titulo": "Las herramientas de Chrome",
+      "url": "https://www.youtube.com/watch?v=6MchlSE3kSU",
+      "nota": "midudev, en español",
+      "min": 17
+     },
+     "compruebo": "Tu cambio ha desaparecido: solo estaba en tu pantalla, no en el servidor."
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "Una IA escribe `boton.addEventListener(\"click\", avisar())`. ¿Qué está mal?",
+     "modelo": "Los paréntesis ejecutan `avisar` al cargar la página, sin clic. Hay que pasar la función sin llamarla: `avisar`."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m4-dom",
+     "frente": "¿Qué hace `document.querySelector(\".precio\")`?",
+     "dorso": "Busca en la página la primera cosa con esa clase."
+    },
+    {
+     "id": "m4-evento",
+     "frente": "En `addEventListener(\"click\", avisar)`, ¿por qué va sin paréntesis?",
+     "dorso": "Porque le das la función para después. Con paréntesis la ejecutas ya."
+    },
+    {
+     "id": "m4-f12",
+     "frente": "¿Qué tecla abre la web por dentro?",
+     "dorso": "F12: Elementos, Consola y Red."
+    }
+   ]
+  },
+  {
+   "id": "m4s5",
+   "titulo": "JSON: cómo viajan los datos",
+   "donde": "movil",
+   "min": 14,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Un idioma para todos",
+     "texto": "Python y JavaScript no entienden los datos del otro. **JSON** es texto que los dos saben leer: listas con `[ ]` y fichas con `{ }`, siempre con comillas dobles.",
+     "codigo": [
+      "{",
+      "  \"titulo\": \"Drop 00\",",
+      "  \"numero\": 0,",
+      "  \"campos\": [\"code\", \"video\"]",
+      "}"
+     ],
+     "lenguaje": "json"
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Una ficha es un objeto",
+     "texto": "En JavaScript se leen sus datos con un punto. Lo que en JSON es una ficha, aquí se llama **objeto**.",
+     "codigo": [
+      "const entrada = { titulo: \"Drop 00\", numero: 0 };",
+      "console.log(entrada.titulo);"
+     ],
+     "salida": "Drop 00",
+     "lenguaje": "js"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué sale?",
+     "codigo": [
+      "const entrada = { titulo: \"Drop 00\", campos: [\"video\", \"music\"] };",
+      "console.log(entrada.campos[1]);"
+     ],
+     "opciones": [
+      "video",
+      "music",
+      "Un error"
+     ],
+     "correcta": 1,
+     "lenguaje": "js",
+     "porque": "`entrada.campos` es una lista, y las listas empiezan en 0. El 1 es la segunda."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Y si pides algo que no está?",
+     "codigo": [
+      "const entrada = { titulo: \"Drop 00\" };",
+      "console.log(entrada.fecha);"
+     ],
+     "opciones": [
+      "undefined",
+      "0",
+      "Un error"
+     ],
+     "correcta": 0,
+     "lenguaje": "js",
+     "porque": "No se queja: te da `undefined`, «sin definir». Si en tu web lees «undefined», busca un nombre mal escrito."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "De dato a texto, y vuelta",
+     "texto": "`JSON.stringify` convierte el objeto en texto, para mandarlo o guardarlo. `JSON.parse` lo devuelve. En Python son `json.dumps` y `json.loads`.",
+     "codigo": [
+      "const texto = JSON.stringify({ bpm: 90 });",
+      "console.log(texto);",
+      "console.log(JSON.parse(texto).bpm + 10);"
+     ],
+     "salida": "{\"bpm\":90}\n100",
+     "lenguaje": "js"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué sale?",
+     "codigo": [
+      "const texto = '{\"bpm\": 90}';",
+      "console.log(texto.bpm);"
+     ],
+     "opciones": [
+      "90",
+      "Un error",
+      "undefined"
+     ],
+     "correcta": 2,
+     "lenguaje": "js",
+     "porque": "Parece un objeto, pero todavía es texto. Falta pasarlo por `JSON.parse`."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Cuál es JSON bien escrito?",
+     "codigo": [],
+     "opciones": [
+      "`{bpm: 90}`",
+      "`{'bpm': 90}`",
+      "`{\"bpm\": 90}`"
+     ],
+     "correcta": 2,
+     "valida": "no",
+     "porque": "Los nombres van siempre entre comillas, y siempre dobles. JavaScript perdona las otras dos; JSON no."
+    },
+    {
+     "tipo": "ordena",
+     "pregunta": "Llega un texto con dos títulos. Enséñalos. Sobra una línea.",
+     "lineas": [
+      "const texto = '[{\"t\": \"Uno\"}, {\"t\": \"Dos\"}]';",
+      "const lista = JSON.parse(texto);",
+      "for (const x of lista) {",
+      "  console.log(x.t);",
+      "}"
+     ],
+     "sobran": [
+      "const lista = JSON.stringify(texto);"
+     ],
+     "salida": "Uno\nDos",
+     "porque": "Lo que llega es texto: `parse` lo convierte en lista. `stringify` va en el otro sentido.",
+     "alternativas": [],
+     "lenguaje": "js"
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "El programa no puede abrir este archivo.",
+     "dice": "He añadido el número. El JSON está perfecto.",
+     "codigo": [
+      "{",
+      "  \"titulo\": \"Drop 01\",",
+      "  \"numero\": 1,",
+      "}"
+     ],
+     "linea": 2,
+     "arreglo": "  \"numero\": 1",
+     "salida": "Se abre",
+     "porque": "Detrás del último dato no va coma. Es el fallo más común al tocar un `.json` a mano.",
+     "valida": "no",
+     "sale": "SyntaxError",
+     "lenguaje": "json"
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "¿Para qué pasar los datos a JSON si ya los tienes en tu programa?",
+     "modelo": "Para que salgan de él: mandarlos por internet, guardarlos en un archivo o dárselos a un programa en otro lenguaje. Entre programas solo viaja texto."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m4-json",
+     "frente": "¿Qué comillas usa JSON?",
+     "dorso": "Siempre dobles, también en los nombres. Y sin coma detrás del último."
+    },
+    {
+     "id": "m4-parse",
+     "frente": "¿`parse` o `stringify`? De texto a objeto",
+     "dorso": "`JSON.parse`."
+    },
+    {
+     "id": "m4-undefined",
+     "frente": "En la web pone «undefined». ¿Qué buscas?",
+     "dorso": "Un dato que no existe o un nombre mal escrito."
+    }
+   ]
+  },
+  {
+   "id": "m4s6",
+   "titulo": "Un servidor que entrega datos",
+   "donde": "pc",
+   "min": 45,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Un servidor es una función que contesta",
+     "texto": "Le llega una **ruta**, como `/entradas`, y devuelve algo. Hasta ahora servías archivos. Ahora vas a contestar con datos que salen de tu programa."
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "`responder(ruta)` devuelve `\"inicio\"` si la ruta es `/`, `\"lista\"` si es `/entradas` y `\"404\"` con cualquier otra.",
+     "codigo": [
+      "def responder(ruta):",
+      "    return \"inicio\""
+     ],
+     "solucion": [
+      "def responder(ruta):",
+      "    if ruta == \"/\":",
+      "        return \"inicio\"",
+      "    if ruta == \"/entradas\":",
+      "        return \"lista\"",
+      "    return \"404\""
+     ],
+     "pruebas": [
+      {
+       "texto": "`/` es el inicio",
+       "llama": "responder(\"/\")",
+       "espera": "inicio"
+      },
+      {
+       "texto": "`/entradas` da la lista",
+       "llama": "responder(\"/entradas\")",
+       "espera": "lista"
+      },
+      {
+       "texto": "`/loquesea` no existe",
+       "llama": "responder(\"/loquesea\")",
+       "espera": "404"
+      }
+     ],
+     "pistas": [
+      "Un `if` por cada ruta que conoces. Compara con el texto entero, con su barra.",
+      "El `return \"404\"` va al final, fuera de los `if`: es lo que queda."
+     ]
+    },
+    {
+     "tipo": "idea",
+     "titulo": "De lista a texto",
+     "texto": "Por la red viaja texto. `json.dumps` convierte tu lista de Python en JSON, y al otro lado JavaScript la entiende.",
+     "codigo": [
+      "import json",
+      "entradas = [{\"numero\": 0, \"titulo\": \"Drop 00\"}]",
+      "print(json.dumps(entradas))"
+     ],
+     "salida": "[{\"numero\": 0, \"titulo\": \"Drop 00\"}]"
+    },
+    {
+     "tipo": "escribe",
+     "enunciado": "Ahora con código y datos. Con `/entradas`, `contestar` devuelve `[200, la lista en JSON]`. Con otra ruta, `[404, \"\"]`.",
+     "codigo": [
+      "import json",
+      "",
+      "ENTRADAS = [{\"numero\": 0, \"titulo\": \"Drop 00\"}, {\"numero\": 1, \"titulo\": \"Drop 01\"}]",
+      "",
+      "def contestar(ruta):",
+      "    return [404, \"\"]"
+     ],
+     "solucion": [
+      "import json",
+      "",
+      "ENTRADAS = [{\"numero\": 0, \"titulo\": \"Drop 00\"}, {\"numero\": 1, \"titulo\": \"Drop 01\"}]",
+      "",
+      "def contestar(ruta):",
+      "    if ruta == \"/entradas\":",
+      "        return [200, json.dumps(ENTRADAS)]",
+      "    return [404, \"\"]"
+     ],
+     "pruebas": [
+      {
+       "texto": "`/entradas` contesta 200",
+       "llama": "contestar(\"/entradas\")[0]",
+       "espera": 200
+      },
+      {
+       "texto": "Lo que manda es texto",
+       "llama": "type(contestar(\"/entradas\")[1]).__name__",
+       "espera": "str"
+      },
+      {
+       "texto": "Dentro van las dos entradas",
+       "llama": "len(json.loads(contestar(\"/entradas\")[1] or \"[]\"))",
+       "espera": 2
+      },
+      {
+       "texto": "Otra ruta contesta 404",
+       "llama": "contestar(\"/nada\")[0]",
+       "espera": 404
+      }
+     ],
+     "pistas": [
+      "Un `if` para `/entradas`, y dentro un `return` con dos cosas entre corchetes.",
+      "La segunda es `json.dumps(ENTRADAS)`. Sin `dumps` mandarías una lista, no texto."
+     ]
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Enciéndelo de verdad",
+     "texto": "Copia el servidor y ábrelo en VS Code: lo de dentro es lo que acabas de escribir, con lo que hace falta para escuchar en una puerta. Si tenías otro servidor en la 8000, páralo antes.",
+     "enlace": {
+      "titulo": "localhost:8000/entradas",
+      "url": "http://localhost:8000/entradas"
+     },
+     "comando": [
+      "cd \"$env:USERPROFILE\\Documents\\mi-web\"",
+      "copy \"$env:USERPROFILE\\Documents\\canx-codigo\\app\\ejemplos\\servidor.py\" .",
+      "copy \"$env:USERPROFILE\\Documents\\canx-codigo\\app\\ejemplos\\entradas.html\" .",
+      "python servidor.py"
+     ],
+     "compruebo": "En el navegador sale tu lista en JSON."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Cambias `servidor.py`, guardas y recargas la web. Sale lo de antes. ¿Por qué?",
+     "codigo": [],
+     "opciones": [
+      "Falta hacer `git push`",
+      "El programa encendido sigue siendo el viejo",
+      "El navegador no entiende Python"
+     ],
+     "correcta": 1,
+     "valida": "no",
+     "porque": "Python leyó el archivo al arrancar. Páralo con Ctrl+C y enciéndelo otra vez. Con el HTML no hace falta: se lee en cada petición."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Que la página los pida",
+     "texto": "Abre `entradas.html` en tu servidor: pide `/entradas` con `fetch` y pinta los títulos. Añade una entrada tuya en la lista de `servidor.py`, párala, enciéndela y recarga.",
+     "enlace": {
+      "titulo": "localhost:8000/entradas.html",
+      "url": "http://localhost:8000/entradas.html"
+     },
+     "comando": [
+      "python servidor.py"
+     ],
+     "compruebo": "Tu entrada sale en la página y no has tocado el HTML."
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "La ruta `/entradas` tiene que dar `lista`.",
+     "dice": "Corregido, ya reconoce la ruta.",
+     "codigo": [
+      "def responder(ruta):",
+      "    if ruta == \"entradas\":",
+      "        return \"lista\"",
+      "    return \"404\"",
+      "print(responder(\"/entradas\"))"
+     ],
+     "linea": 1,
+     "arreglo": "    if ruta == \"/entradas\":",
+     "salida": "lista",
+     "porque": "La ruta llega siempre con su barra delante. Para el ordenador, `entradas` y `/entradas` son textos distintos.",
+     "sale": "404"
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "¿Qué hace tu servidor que un archivo HTML no puede hacer solo?",
+     "modelo": "Contestar cosas distintas según lo que le piden y con datos que cambian. El HTML es un archivo fijo: enseña siempre lo mismo a todo el mundo."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m4-ruta",
+     "frente": "En `localhost:8000/entradas`, ¿qué es `/entradas`?",
+     "dorso": "La ruta: lo que le pides al servidor."
+    },
+    {
+     "id": "m4-reiniciar",
+     "frente": "Has cambiado el servidor y no se nota. ¿Qué falta?",
+     "dorso": "Pararlo y encenderlo: sigue funcionando el de antes."
+    },
+    {
+     "id": "m4-dumps",
+     "frente": "¿Qué hace `json.dumps(lista)`?",
+     "dorso": "Convierte la lista de Python en texto JSON, para mandarla."
+    }
+   ]
+  },
+  {
+   "id": "m4s7",
+   "titulo": "Esperar sin que se pare todo",
+   "donde": "movil",
+   "min": 15,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Unas cosas tardan",
+     "texto": "Pedir algo por internet tarda. Si el navegador se quedara mirando, la página se congelaría. Por eso apunta «avísame cuando llegue» y sigue.",
+     "codigo": [
+      "console.log(\"pido\");",
+      "setTimeout(() => console.log(\"llega\"), 1000);",
+      "console.log(\"sigo\");"
+     ],
+     "salida": "pido\nsigo\nllega",
+     "enlace": {
+      "titulo": "Cómo se organiza JavaScript por dentro",
+      "url": "https://www.youtube.com/watch?v=eiC58R16hb8",
+      "nota": "Lydia Hallie, en inglés",
+      "min": 13
+     },
+     "lenguaje": "js"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Qué sale?",
+     "codigo": [
+      "setTimeout(() => console.log(\"A\"), 0);",
+      "console.log(\"B\");"
+     ],
+     "opciones": [
+      "A\nB",
+      "B\nA",
+      "Un error"
+     ],
+     "correcta": 1,
+     "lenguaje": "js",
+     "porque": "Aunque sean 0 milisegundos, espera su turno: primero termina lo que ya se está ejecutando."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Una promesa y `await`",
+     "texto": "`fetch` no te da los datos: te da una **promesa**, un tique de que llegarán. `await` espera a que se cumpla y te da lo de dentro.",
+     "codigo": [
+      "const respuesta = await fetch(\"entradas.json\");",
+      "const entradas = await respuesta.json();",
+      "console.log(entradas.length);"
+     ],
+     "salida": "2",
+     "prepara": [
+      "const fetch = async () => ({ ok: true, json: async () => [{ titulo: 'Drop 00' }, { titulo: 'Drop 01' }] });"
+     ],
+     "enlace": {
+      "titulo": "Pedir datos con fetch",
+      "url": "https://www.youtube.com/watch?v=FJ-w0tf3d_w",
+      "nota": "midudev, en español",
+      "min": 8
+     },
+     "lenguaje": "js"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Falta un `await`. ¿Qué sale?",
+     "codigo": [
+      "const pedir = async () => 5;",
+      "const n = pedir();",
+      "console.log(n + 1);"
+     ],
+     "opciones": [
+      "6",
+      "[object Promise]1",
+      "Un error"
+     ],
+     "correcta": 1,
+     "lenguaje": "js",
+     "porque": "`n` es el tique, no el 5. Cuando veas `[object Promise]`, busca el `await` que falta."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "`async` marca a las que esperan",
+     "texto": "Dentro de una función, `await` solo vale si la has marcado con `async`. Y quien la llame también tiene que esperarla.",
+     "codigo": [
+      "async function contar() {",
+      "  const r = await fetch(\"entradas.json\");",
+      "  const lista = await r.json();",
+      "  return lista.length;",
+      "}",
+      "console.log(await contar());"
+     ],
+     "salida": "2",
+     "prepara": [
+      "const fetch = async () => ({ ok: true, json: async () => [{ titulo: 'Drop 00' }, { titulo: 'Drop 01' }] });"
+     ],
+     "lenguaje": "js"
+    },
+    {
+     "tipo": "ordena",
+     "pregunta": "Pide las entradas y devuelve el primer título. Sobra una línea.",
+     "lineas": [
+      "async function primero() {",
+      "  const r = await fetch(\"entradas.json\");",
+      "  const lista = await r.json();",
+      "  return lista[0].titulo;",
+      "}",
+      "console.log(await primero());"
+     ],
+     "sobran": [
+      "  const lista = r.json();"
+     ],
+     "salida": "Drop 00",
+     "porque": "Son dos esperas: una a que conteste el servidor y otra a que llegue el contenido entero.",
+     "alternativas": [
+      [
+       "async function primero() {",
+       "  const lista = await r.json();",
+       "  return lista[0].titulo;",
+       "}",
+       "  const r = await fetch(\"entradas.json\");",
+       "console.log(await primero());"
+      ],
+      [
+       "async function primero() {",
+       "  return lista[0].titulo;",
+       "}",
+       "  const r = await fetch(\"entradas.json\");",
+       "  const lista = await r.json();",
+       "console.log(await primero());"
+      ],
+      [
+       "  const r = await fetch(\"entradas.json\");",
+       "async function primero() {",
+       "  const lista = await r.json();",
+       "  return lista[0].titulo;",
+       "}",
+       "console.log(await primero());"
+      ],
+      [
+       "  const r = await fetch(\"entradas.json\");",
+       "async function primero() {",
+       "  return lista[0].titulo;",
+       "}",
+       "  const lista = await r.json();",
+       "console.log(await primero());"
+      ],
+      [
+       "  const r = await fetch(\"entradas.json\");",
+       "  const lista = await r.json();",
+       "async function primero() {",
+       "  return lista[0].titulo;",
+       "}",
+       "console.log(await primero());"
+      ],
+      [
+       "  const r = await fetch(\"entradas.json\");",
+       "  const lista = await r.json();",
+       "console.log(await primero());",
+       "async function primero() {",
+       "  return lista[0].titulo;",
+       "}"
+      ],
+      [
+       "  const r = await fetch(\"entradas.json\");",
+       "console.log(await primero());",
+       "async function primero() {",
+       "  const lista = await r.json();",
+       "  return lista[0].titulo;",
+       "}"
+      ],
+      [
+       "console.log(await primero());",
+       "async function primero() {",
+       "  const r = await fetch(\"entradas.json\");",
+       "  const lista = await r.json();",
+       "  return lista[0].titulo;",
+       "}"
+      ]
+     ],
+     "prepara": [
+      "const fetch = async () => ({ ok: true, json: async () => [{ titulo: 'Drop 00' }, { titulo: 'Drop 01' }] });"
+     ],
+     "lenguaje": "js"
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Y si falla",
+     "texto": "Internet falla. Con `try` y `catch` decides qué enseñar en vez de dejar la página en blanco.",
+     "codigo": [
+      "try {",
+      "  await fetch(\"entradas.json\");",
+      "  console.log(\"aquí están\");",
+      "} catch {",
+      "  console.log(\"sin conexión\");",
+      "}"
+     ],
+     "salida": "sin conexión",
+     "prepara": [
+      "const fetch = async () => { throw new TypeError('Failed to fetch'); };"
+     ],
+     "lenguaje": "js"
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Hay conexión, pero el archivo no existe y el servidor contesta `404`. ¿Salta el `catch`?",
+     "codigo": [],
+     "opciones": [
+      "Sí, cualquier fallo salta",
+      "No: ha habido respuesta",
+      "Solo en el móvil"
+     ],
+     "correcta": 1,
+     "valida": "no",
+     "porque": "Para `fetch`, un 404 es una respuesta como otra. Hay que mirar `respuesta.ok`, que vale `false` si algo ha ido mal."
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "Tiene que decir cuántas entradas hay: 2.",
+     "dice": "La función pide las entradas y las cuenta.",
+     "codigo": [
+      "async function contar() {",
+      "  const r = await fetch(\"entradas.json\");",
+      "  const lista = r.json();",
+      "  return lista.length;",
+      "}",
+      "console.log(await contar());"
+     ],
+     "linea": 2,
+     "arreglo": "  const lista = await r.json();",
+     "salida": "2",
+     "porque": "`r.json()` también es una promesa. Sin `await`, `lista` es el tique, y un tique no tiene `length`.",
+     "prepara": [
+      "const fetch = async () => ({ ok: true, json: async () => [{ titulo: 'Drop 00' }, { titulo: 'Drop 01' }] });"
+     ],
+     "lenguaje": "js",
+     "sale": "undefined"
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "¿Qué hace `await` y por qué no congela la página?",
+     "modelo": "Para esa función hasta que llegue lo que ha pedido, pero solo esa. Mientras, el navegador sigue atendiendo clics y dibujando, y la retoma cuando llega la respuesta."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m4-await",
+     "frente": "¿Qué hace `await`?",
+     "dorso": "Espera a que se cumpla una promesa y te da lo de dentro."
+    },
+    {
+     "id": "m4-promesa",
+     "frente": "Sale `[object Promise]`. ¿Qué falta?",
+     "dorso": "Un `await`."
+    },
+    {
+     "id": "m4-fetch-404",
+     "frente": "¿Un `404` hace saltar el `catch` de un `fetch`?",
+     "dorso": "No. Hay que mirar `respuesta.ok`."
+    }
+   ]
+  },
+  {
+   "id": "m4s8",
+   "titulo": "canx.archive, archivo por archivo",
+   "donde": "pc",
+   "min": 50,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Seis archivos",
+     "texto": "`index.html`: qué hay. `css/estilos.css`: cómo se ve. `js/archivo.js`: tus entradas. `js/cosmos.js`: el fondo. `js/main.js`: coloca las entradas y abre la ficha. `servidor.js`: la enciende en tu ordenador."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Quieres añadir la entrada 01. ¿Qué archivo tocas?",
+     "codigo": [],
+     "opciones": [
+      "`index.html`",
+      "`js/main.js`",
+      "`js/archivo.js`"
+     ],
+     "correcta": 2,
+     "valida": "no",
+     "porque": "Los datos están aparte del programa que los pinta. Por eso añadir una entrada no puede romper el cosmos."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Un color, un solo sitio",
+     "texto": "Los colores de tu web son **variables** de CSS: se crean una vez arriba, en `:root`, y se usan con `var`. Cambias una línea y cambia en toda la web.",
+     "codigo": [
+      ":root {",
+      "  --rojo: #e2412f;",
+      "}",
+      "a {",
+      "  color: var(--rojo);",
+      "}"
+     ],
+     "lenguaje": "css"
+    },
+    {
+     "tipo": "web",
+     "lenguaje": "css",
+     "enunciado": "Crea la variable `--acento` con `#e2412f`. Úsala en el color del `h1` y en el fondo del `button`.",
+     "fijo": {
+      "html": [
+       "<h1>Drop 00</h1>",
+       "<button>Entrar</button>"
+      ]
+     },
+     "codigo": [
+      ":root {",
+      "  ",
+      "}"
+     ],
+     "solucion": [
+      ":root {",
+      "  --acento: #e2412f;",
+      "}",
+      "h1 {",
+      "  color: var(--acento);",
+      "}",
+      "button {",
+      "  background: var(--acento);",
+      "}"
+     ],
+     "pruebas": [
+      {
+       "texto": "Existe `--acento`",
+       "llama": "getComputedStyle(document.documentElement).getPropertyValue(\"--acento\").trim()",
+       "espera": "#e2412f"
+      },
+      {
+       "texto": "El título la usa",
+       "llama": "getComputedStyle(document.querySelector(\"h1\")).color",
+       "espera": "rgb(226, 65, 47)"
+      },
+      {
+       "texto": "El botón la usa",
+       "llama": "getComputedStyle(document.querySelector(\"button\")).backgroundColor",
+       "espera": "rgb(226, 65, 47)"
+      }
+     ],
+     "pistas": [
+      "Dentro de `:root`: `--acento: #e2412f;`, con los dos guiones.",
+      "Luego dos reglas más, una para `h1` con `color` y otra para `button` con `background`. En las dos, `var(--acento)`."
+     ]
+    },
+    {
+     "tipo": "web",
+     "lenguaje": "js",
+     "enunciado": "Esta función está en tu `main.js`. Escríbela tú: `cifras(0)` da `\"00\"`, `cifras(7)` da `\"07\"` y `cifras(12)`, `\"12\"`.",
+     "codigo": [
+      "function cifras(n) {",
+      "  return n;",
+      "}"
+     ],
+     "solucion": [
+      "function cifras(n) {",
+      "  return String(n).padStart(2, \"0\");",
+      "}"
+     ],
+     "pruebas": [
+      {
+       "texto": "El 0 es 00",
+       "llama": "cifras(0)",
+       "espera": "00"
+      },
+      {
+       "texto": "El 7 es 07",
+       "llama": "cifras(7)",
+       "espera": "07"
+      },
+      {
+       "texto": "El 12 se queda igual",
+       "llama": "cifras(12)",
+       "espera": "12"
+      }
+     ],
+     "pistas": [
+      "Primero conviértelo en texto con `String(n)`.",
+      "Los textos saben rellenarse por delante: `.padStart(2, \"0\")` pone ceros hasta llegar a dos letras."
+     ]
+    },
+    {
+     "tipo": "web",
+     "lenguaje": "js",
+     "enunciado": "Pinta el archivo: por cada entrada, un `li` con su número de dos cifras y su título, como `00 canx.archive`.",
+     "fijo": {
+      "html": [
+       "<ol></ol>"
+      ],
+      "css": [
+       "ol { list-style: none; padding: 0; }"
+      ]
+     },
+     "codigo": [
+      "const ARCHIVO = [",
+      "  { numero: 0, titulo: \"canx.archive\" },",
+      "  { numero: 1, titulo: \"Drop\" },",
+      "];",
+      "const cifras = (n) => String(n).padStart(2, \"0\");",
+      "const campo = document.querySelector(\"ol\");"
+     ],
+     "solucion": [
+      "const ARCHIVO = [",
+      "  { numero: 0, titulo: \"canx.archive\" },",
+      "  { numero: 1, titulo: \"Drop\" },",
+      "];",
+      "const cifras = (n) => String(n).padStart(2, \"0\");",
+      "const campo = document.querySelector(\"ol\");",
+      "for (const entrada of ARCHIVO) {",
+      "  const li = document.createElement(\"li\");",
+      "  li.textContent = `${cifras(entrada.numero)} ${entrada.titulo}`;",
+      "  campo.append(li);",
+      "}"
+     ],
+     "pruebas": [
+      {
+       "texto": "Hay una por entrada",
+       "llama": "document.querySelectorAll(\"ol > li\").length",
+       "espera": 2
+      },
+      {
+       "texto": "La primera",
+       "llama": "document.querySelectorAll(\"li\")[0]?.textContent ?? \"nada\"",
+       "espera": "00 canx.archive"
+      },
+      {
+       "texto": "La segunda",
+       "llama": "document.querySelectorAll(\"li\")[1]?.textContent ?? \"nada\"",
+       "espera": "01 Drop"
+      }
+     ],
+     "pistas": [
+      "Un `for (const entrada of ARCHIVO)` y dentro los tres pasos: crear, poner texto y meter en `campo`.",
+      "Para juntar textos: `cifras(entrada.numero) + \" \" + entrada.titulo`."
+     ]
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Dibuja el mapa",
+     "texto": "Abre tu web y su carpeta, una al lado de la otra. En un folio: qué hace cada archivo y quién llama a quién. Empieza por las etiquetas `<link>` y `<script>` de `index.html`.",
+     "enlace": {
+      "titulo": "localhost:5174",
+      "url": "http://localhost:5174"
+     },
+     "comando": [
+      "cd \"$env:USERPROFILE\\Documents\\canx.archive\"",
+      "code .",
+      "node servidor.js"
+     ],
+     "compruebo": "Sabes decir qué dejaría de funcionar si faltara cada archivo."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Mira cómo viaja",
+     "texto": "Con la web abierta, **F12 → Red** y recarga. Cada fila es una petición: su nombre, su número de respuesta y lo que pesa. Ordénalas por tamaño.",
+     "compruebo": "Sabes cuántas hace y cuál pesa más."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Un cambio tuyo, a mano",
+     "texto": "Primero guarda partida: así puedes romperla tranquilamente. Luego elige una cosa pequeña, como un color de `:root` o el texto de la entrada 00. Búscala, cámbiala sin IA y recarga.",
+     "comando": [
+      "git init -b main",
+      "git add .",
+      "git commit -m \"Antes de tocar nada\"",
+      "git diff"
+     ],
+     "compruebo": "Has cambiado tu web y sabes explicar la línea que has tocado."
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "Todas las entradas tienen que salir. Hay dos.",
+     "dice": "Pinta el archivo entero.",
+     "codigo": [
+      "const ARCHIVO = [\"canx.archive\", \"Drop\"];",
+      "for (let i = 1; i < ARCHIVO.length; i++) {",
+      "  console.log(ARCHIVO[i]);",
+      "}"
+     ],
+     "linea": 1,
+     "arreglo": "for (let i = 0; i < ARCHIVO.length; i++) {",
+     "salida": "canx.archive\nDrop",
+     "porque": "Las listas empiezan en 0. Contando desde 1 se salta la primera, que aquí es la 00.",
+     "lenguaje": "js",
+     "sale": "Drop"
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "Explícale tu web a alguien que no programa, en cuatro frases.",
+     "modelo": "Es una carpeta con archivos. Uno dice qué hay, otro cómo se ve y otro guarda la lista de lo que he hecho. Un programa lee esa lista y coloca cada cosa en el cosmos. Para añadir algo nuevo solo toco la lista."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m4-variable-css",
+     "frente": "¿Cómo se usa la variable `--rojo` en CSS?",
+     "dorso": "`color: var(--rojo);`. Se crea una vez en `:root`."
+    },
+    {
+     "id": "m4-red",
+     "frente": "¿Dónde ves cada archivo que pide una web?",
+     "dorso": "F12, pestaña Red."
+    },
+    {
+     "id": "m4-datos-aparte",
+     "frente": "¿Por qué tus entradas están en un archivo aparte?",
+     "dorso": "Para cambiar los datos sin tocar el programa que los pinta."
+    }
+   ]
+  }
+ ]
 }

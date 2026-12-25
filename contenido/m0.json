@@ -2,10 +2,24 @@
  "id": "m0",
  "n": 0,
  "titulo": "El taller listo",
- "resumen": "Preparar el ordenador, poner esta app en tu móvil y saber por qué una IA se inventa cosas.",
+ "resumen": "Git, la app en tu móvil, qué es un puerto y por qué una IA se inventa cosas.",
  "cuando": "Antes del 11 de enero",
  "proyecto": "movil",
  "recursos": [
+  {
+   "tipo": "video",
+   "titulo": "Qué es Git y cómo funciona",
+   "url": "https://www.youtube.com/watch?v=jGehuhFhtnE",
+   "nota": "EDteam, en español",
+   "min": 21
+  },
+  {
+   "tipo": "video",
+   "titulo": "Qué es un puerto y un socket",
+   "url": "https://www.youtube.com/watch?v=-7DiO35rbN8",
+   "nota": "NASeros, en español",
+   "min": 13
+  },
   {
    "tipo": "video",
    "titulo": "CS50x: Inteligencia Artificial",
@@ -95,57 +109,92 @@
   },
   {
    "id": "m0s2",
-   "titulo": "Git y tu cuenta de GitHub",
+   "titulo": "Guardar partida con Git",
    "donde": "pc",
-   "min": 32,
+   "min": 25,
    "pasos": [
     {
      "tipo": "idea",
      "titulo": "final, final2, final_BUENO",
-     "texto": "Seguro que tienes una carpeta así, con copias de un mismo vídeo. No sabes qué cambia de una a otra ni a cuál volver si rompes algo. Los programadores tenían el mismo problema con carpetas enteras. **Git** es el programa que lo arregla: la carpeta queda limpia y él recuerda cada versión."
-    },
-    {
-     "tipo": "idea",
-     "titulo": "Guardar partida",
-     "texto": "Cuando algo funciona, guardas una versión con una nota. Eso es un **commit**, como guardar partida en un juego: si luego la lías, vuelves ahí. Todo pasa en tu ordenador. **GitHub** es otra cosa: una web donde subes una copia, para no perderla y para enseñarla. Subirla se llama **push**."
+     "texto": "Seguro que tienes una carpeta así, con copias de un mismo vídeo. No sabes qué cambia de una a otra ni a cuál volver si rompes algo. **Git** es el programa que lo arregla: la carpeta queda limpia y él recuerda cada versión.",
+     "enlace": {
+      "titulo": "Qué es Git y cómo funciona",
+      "url": "https://www.youtube.com/watch?v=jGehuhFhtnE",
+      "nota": "EDteam, en español",
+      "min": 21
+     }
     },
     {
      "tipo": "tarea",
-     "titulo": "Instala Git",
-     "texto": "Baja el instalador para Windows y acepta lo que viene marcado. Luego cierra la terminal, ábrela de nuevo y comprueba que está.",
+     "titulo": "¿Está instalado?",
+     "texto": "Abre la terminal: tecla de Windows, escribe `powershell` y pulsa Intro. Toca cada comando para copiarlo y pégalo con el botón derecho. Si no sale un número, instálalo desde el enlace.",
      "enlace": {
       "titulo": "Git para Windows",
       "url": "https://git-scm.com/install/windows"
      },
      "comando": [
-      "git --version"
+      "git --version",
+      "git config --global user.name"
      ],
-     "compruebo": "Sale un número de versión."
+     "compruebo": "Salen un número de versión y tu nombre de usuario."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Un `commit` es una partida guardada",
+     "texto": "Son dos gestos. `git add` elige qué entra en la partida. `git commit` la guarda con una nota. Todo pasa en tu ordenador, sin internet."
     },
     {
      "tipo": "tarea",
-     "titulo": "Crea tu cuenta",
-     "texto": "El nombre de usuario saldrá en la dirección de tus webs, así que elige uno que te guste enseñar. Activa la verificación en dos pasos cuando te lo ofrezca.",
-     "enlace": {
-      "titulo": "Crear cuenta en GitHub",
-      "url": "https://github.com/signup"
-     },
-     "compruebo": "Entras en github.com con tu cuenta."
-    },
-    {
-     "tipo": "tarea",
-     "titulo": "Firma tus partidas sin enseñar tu correo",
-     "texto": "Cada partida lleva un nombre y un correo, y en un proyecto público los ve cualquiera. En **Settings → Emails** marca que tu correo sea privado y copia el que acaba en `noreply.github.com`. Usa ese.",
-     "enlace": {
-      "titulo": "Ajustes de correo",
-      "url": "https://github.com/settings/emails"
-     },
+     "titulo": "Una carpeta para trastear",
+     "texto": "Aquí puedes romper lo que quieras. `git init` le dice a Git que vigile la carpeta y `code .` la abre en VS Code.",
      "comando": [
-      "git config --global user.name \"TU-NOMBRE\"",
-      "git config --global user.email \"TU-CORREO-NOREPLY\"",
-      "git config --global --list"
+      "mkdir \"$env:USERPROFILE\\Documents\\prueba\"",
+      "cd \"$env:USERPROFILE\\Documents\\prueba\"",
+      "git init -b main",
+      "code ."
      ],
-     "compruebo": "En la lista salen tu nombre y el correo privado."
+     "compruebo": "VS Code se abre con la carpeta `prueba`, vacía."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Tu primera partida",
+     "texto": "En VS Code crea `nota.txt`, escribe tres cosas que quieras programar, una por línea, y guarda con Ctrl+S. Luego menú **Terminal → Nuevo terminal** y estos comandos. `git status` te dice en qué punto estás: míralo antes y después.",
+     "comando": [
+      "git status",
+      "git add nota.txt",
+      "git status",
+      "git commit -m \"Mis tres primeras ideas\"",
+      "git log --oneline"
+     ],
+     "compruebo": "En `git log` sale tu nota."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Has hecho `git add` y se va la luz antes del `git commit`. ¿Hay partida guardada?",
+     "codigo": [],
+     "opciones": [
+      "Sí, con `add` basta",
+      "No: estaba elegida, sin guardar",
+      "Sí, pero solo en GitHub"
+     ],
+     "correcta": 1,
+     "valida": "no",
+     "porque": "`add` prepara y `commit` guarda. Sin el segundo no hay punto al que volver."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Rómpelo y vuelve",
+     "texto": "Borra una línea de `nota.txt` y guarda. `git diff` enseña qué ha cambiado: en rojo con `-`, lo que has quitado. `git restore` devuelve el archivo a la última partida.",
+     "comando": [
+      "git diff",
+      "git restore nota.txt"
+     ],
+     "compruebo": "La línea que borraste ha vuelto."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "GitHub es otra cosa",
+     "texto": "Una web donde subes una copia de tus partidas, para no perderlas y para enseñarlas. Subirlas se llama **push**. Esta app vive ahí."
     },
     {
      "tipo": "predice",
@@ -153,10 +202,10 @@
      "codigo": [],
      "opciones": [
       "Está a salvo en GitHub",
-      "Se pierde",
-      "GitHub guarda la última versión sola"
+      "GitHub guarda la última versión sola",
+      "Se pierde"
      ],
-     "correcta": 1,
+     "correcta": 2,
      "valida": "no",
      "porque": "`commit` guarda en tu ordenador. Solo `push` lo manda a GitHub."
     },
@@ -173,6 +222,11 @@
      "dorso": "Git. GitHub es la web donde subes la copia."
     },
     {
+     "id": "m0-add",
+     "frente": "¿Qué hace `git add` y qué hace `git commit`?",
+     "dorso": "`add` elige lo que entra. `commit` lo guarda con una nota."
+    },
+    {
      "id": "m0-push",
      "frente": "¿Qué hace `git push`?",
      "dorso": "Manda a GitHub las partidas que ya habías guardado con `commit`."
@@ -181,50 +235,71 @@
   },
   {
    "id": "m0s3",
-   "titulo": "Esta app, en tu móvil",
+   "titulo": "Móvil y ordenador, a la vez",
    "donde": "pc",
-   "min": 25,
+   "min": 20,
    "pasos": [
     {
      "tipo": "idea",
      "titulo": "Publicar es subir una carpeta",
-     "texto": "Esta app son archivos sueltos: HTML, CSS y JavaScript. Si GitHub los sirve en una dirección con `https`, el móvil la puede instalar como cualquier otra. En la cuenta gratis el código queda público. Tu progreso no se sube: vive en cada dispositivo."
+     "texto": "Esta app son archivos sueltos: HTML, CSS y JavaScript. GitHub los sirve en una dirección con `https`, y por eso el móvil la puede instalar como cualquier otra. Cuando subes un cambio, le llega al abrirla con conexión."
     },
     {
      "tipo": "tarea",
-     "titulo": "Crea el sitio",
-     "texto": "Repositorio nuevo, de nombre `codigo`, público y vacío: sin README ni nada marcado.",
+     "titulo": "Instálala en el móvil",
+     "texto": "Abre esta dirección en el móvil. En Android, con Chrome: menú de los tres puntos, **Añadir a pantalla de inicio**. En iPhone, con Safari: **Compartir**, **Añadir a pantalla de inicio**. Después pon el modo avión y ábrela desde el icono.",
      "enlace": {
-      "titulo": "Repositorio nuevo",
-      "url": "https://github.com/new"
+      "titulo": "canxcoding.github.io/codigo",
+      "url": "https://canxcoding.github.io/codigo/"
      },
-     "compruebo": "GitHub te enseña una página con instrucciones para subir tu código."
+     "compruebo": "Está en tu pantalla de inicio y abre sin conexión."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Tu progreso se guarda solo",
+     "texto": "Sin cuenta y sin tocar nada, en el dispositivo donde estás. Pero el móvil no ve lo del ordenador. Para juntarlos hace falta un sitio en medio: un **gist**, una nota guardada en tu GitHub."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Haces una lección en el móvil sin haber conectado nada. ¿Dónde está guardada?",
+     "codigo": [],
+     "opciones": [
+      "En GitHub",
+      "En el móvil y en el ordenador",
+      "Solo en el móvil"
+     ],
+     "correcta": 2,
+     "valida": "no",
+     "porque": "Cada dispositivo guarda lo suyo. Hasta que los conectes, el otro no se entera."
     },
     {
      "tipo": "tarea",
-     "titulo": "Sube la app",
-     "texto": "Uno a uno, en la terminal. Cambia `TU-USUARIO` por el tuyo. En el último se abrirá el navegador para que entres en tu cuenta.",
+     "titulo": "Júntalos",
+     "texto": "Hazlo aquí y repítelo en el móvil, desde la app instalada. GitHub te da una clave que solo sirve para los gists; la pegas en la app y ya está.",
+     "enlace": {
+      "titulo": "Conectar este dispositivo",
+      "url": "#/enlazar"
+     },
+     "compruebo": "En **Tu progreso** pone «Conectado» en los dos."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "Una clave es una contraseña",
+     "texto": "Quien la tenga puede leer y cambiar tus gists. No se manda por chat, no se escribe en el código y no se sube a GitHub. Si se te escapa, la borras en sus ajustes y haces otra."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Manda un cambio tuyo al móvil",
+     "texto": "En VS Code abre `contenido/curso.json` y cambia el número de `meta_semanal` por las sesiones que quieras hacer cada semana. Guarda, mira el cambio con `git diff` y súbelo.",
      "comando": [
       "cd \"$env:USERPROFILE\\Documents\\canx-codigo\\app\"",
-      "git init -b main",
-      "git add .",
-      "git commit -m \"Primera versión\"",
-      "git remote add origin https://github.com/TU-USUARIO/codigo.git",
-      "git push -u origin main"
+      "code .",
+      "git diff",
+      "git add contenido/curso.json",
+      "git commit -m \"Cambia mi meta semanal\"",
+      "git push"
      ],
-     "compruebo": "Recargas GitHub y ves los archivos."
-    },
-    {
-     "tipo": "tarea",
-     "titulo": "Enciende la web",
-     "texto": "En tu repositorio: **Settings → Pages**. En «Branch» elige `main` y la carpeta `/ (root)`, y guarda. Tarda un par de minutos en salir la dirección.",
-     "compruebo": "Abres `TU-USUARIO.github.io/codigo` y ves la app."
-    },
-    {
-     "tipo": "tarea",
-     "titulo": "Instálala",
-     "texto": "Abre esa dirección en el Chrome del móvil. En el menú de los tres puntos, **Instalar aplicación** o **Añadir a pantalla de inicio**. Pon el modo avión y ábrela: las lecciones del móvil tienen que funcionar igual.",
-     "compruebo": "Está en tu pantalla de inicio y abre sin conexión."
+     "compruebo": "En un par de minutos, **Esta semana** enseña tu número en el móvil."
     },
     {
      "tipo": "explica",
@@ -237,6 +312,260 @@
      "id": "m0-orden",
      "frente": "Los tres comandos para que un cambio llegue a GitHub, en orden",
      "dorso": "`git add`, `git commit`, `git push`."
+    },
+    {
+     "id": "m0-clave",
+     "frente": "Se te ha escapado una clave en un chat. ¿Qué haces?",
+     "dorso": "Borrarla donde la creaste y hacer otra. Borrar el mensaje no basta."
+    }
+   ]
+  },
+  {
+   "id": "m0s4",
+   "titulo": "Qué es un puerto",
+   "donde": "movil",
+   "min": 10,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Detrás de una web hay un programa",
+     "texto": "Al abrir una web, tu navegador le pide los archivos a un programa encendido en otro ordenador. Ese programa es un **servidor**. Si se apaga, la web no carga aunque los archivos sigan ahí."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Una web dice «no se puede acceder a este sitio». Tu internet va bien. ¿Qué es lo más probable?",
+     "codigo": [],
+     "opciones": [
+      "Su HTML está mal escrito",
+      "El programa que la sirve no contesta",
+      "Tu navegador está roto"
+     ],
+     "correcta": 1,
+     "valida": "no",
+     "porque": "Con el HTML mal escrito verías algo, aunque feo. Si no llega nada, es que nadie ha contestado."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "`localhost` es tu propio ordenador",
+     "texto": "Mientras haces una web no hace falta subirla: enciendes un servidor en tu ordenador y te la sirves a ti. `localhost` quiere decir «esta misma máquina»."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "En el ordenador tienes tu web en `localhost:8000`. Escribes lo mismo en el móvil. ¿Qué pasa?",
+     "codigo": [],
+     "opciones": [
+      "Se ve igual",
+      "Se ve, pero más lenta",
+      "No carga"
+     ],
+     "correcta": 2,
+     "valida": "no",
+     "porque": "Para el móvil, `localhost` es el móvil. Se lo pide a sí mismo y ahí no hay ningún servidor."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "El puerto es el número de la puerta",
+     "texto": "En tu ordenador hay muchos programas esperando a la vez. Cada uno escucha en una puerta con número: su **puerto**. `localhost:8000` quiere decir: en mi ordenador, la puerta 8000.",
+     "enlace": {
+      "titulo": "Qué es un puerto",
+      "url": "https://www.youtube.com/watch?v=-7DiO35rbN8",
+      "nota": "NASeros, en español",
+      "min": 13
+     }
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "¿Cuál es el puerto?",
+     "codigo": [
+      "http://localhost:5176/index.html"
+     ],
+     "opciones": [
+      "localhost",
+      "5176",
+      "index.html"
+     ],
+     "correcta": 1,
+     "lenguaje": "texto",
+     "valida": "no",
+     "porque": "Va detrás de los dos puntos. `localhost` es la máquina e `index.html`, el archivo que pides."
+    },
+    {
+     "tipo": "idea",
+     "titulo": "El número lo eliges tú",
+     "texto": "Da igual 5176 que 8000: lo que importa es que haya un programa detrás. Las webs con `https` usan siempre la puerta 443, y por eso no se escribe."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Reinicias el ordenador y `localhost:5176` ya no abre. ¿Por qué?",
+     "codigo": [],
+     "opciones": [
+      "El programa que escuchaba en esa puerta se ha apagado",
+      "El reinicio ha borrado la web",
+      "El puerto ha caducado"
+     ],
+     "correcta": 0,
+     "valida": "no",
+     "porque": "Los archivos siguen en su carpeta. Hay que volver a encender el programa, nada más."
+    },
+    {
+     "tipo": "caza",
+     "enunciado": "El servidor está encendido, pero la web no abre.",
+     "dice": "Ya está en marcha. Ábrela en el navegador.",
+     "codigo": [
+      "> node servidor.js",
+      "La web está en http://localhost:5174",
+      "Abre http://localhost:3000"
+     ],
+     "linea": 2,
+     "arreglo": "Abre http://localhost:5174",
+     "salida": "La web",
+     "porque": "El servidor dice en qué puerta está: la 5174. En la 3000 no hay nadie. Fíate de lo que dice la terminal, no del número que suele usarse.",
+     "lenguaje": "texto",
+     "valida": "no",
+     "sale": "No se puede acceder"
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "Te dicen: «localhost:5178 no carga». ¿Qué miras primero y por qué?",
+     "modelo": "Si el programa que escucha en esa puerta sigue encendido. Si se cerró la terminal o se reinició el ordenador, no hay nadie detrás: lo arranco otra vez. Si está encendido, miro que el número sea el mismo."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m0-puerto",
+     "frente": "¿Qué es un puerto?",
+     "dorso": "El número de la puerta en la que escucha un programa. En `localhost:8000`, el 8000."
+    },
+    {
+     "id": "m0-localhost",
+     "frente": "¿Qué ordenador es `localhost`?",
+     "dorso": "El mismo en el que lo escribes. En el móvil, el móvil."
+    },
+    {
+     "id": "m0-no-carga",
+     "frente": "Tu web local no carga después de reiniciar. ¿Qué falta?",
+     "dorso": "Volver a encender el servidor. Los archivos siguen en su sitio."
+    }
+   ]
+  },
+  {
+   "id": "m0s5",
+   "titulo": "Enciende tu primer servidor",
+   "donde": "pc",
+   "min": 25,
+   "pasos": [
+    {
+     "tipo": "idea",
+     "titulo": "Python trae uno dentro",
+     "texto": "Le dices en qué puerta tiene que escuchar y entrega los archivos de la carpeta donde estás. Con `--bind 127.0.0.1` solo le contesta a este ordenador: `127.0.0.1` es el número de `localhost`.",
+     "codigo": [
+      "python -m http.server 8000 --bind 127.0.0.1"
+     ],
+     "lenguaje": "texto"
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Una página de una línea",
+     "texto": "En VS Code, crea `index.html`, escribe dentro `<h1>Mi primera web</h1>` y guarda.",
+     "comando": [
+      "mkdir \"$env:USERPROFILE\\Documents\\mi-web\"",
+      "cd \"$env:USERPROFILE\\Documents\\mi-web\"",
+      "code ."
+     ],
+     "compruebo": "En la carpeta `mi-web` está tu `index.html`."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Enciéndela",
+     "texto": "En la terminal de VS Code. No vuelve a salir el cursor: el programa se queda ahí, esperando peticiones. Abre la dirección y mira qué escribe la terminal.",
+     "enlace": {
+      "titulo": "localhost:8000",
+      "url": "http://localhost:8000"
+     },
+     "comando": [
+      "python -m http.server 8000 --bind 127.0.0.1"
+     ],
+     "compruebo": "Ves tu título, y en la terminal una línea con `GET /` y un `200`."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Sale esto en la terminal. ¿Qué ha pasado?",
+     "codigo": [
+      "\"GET /foto.png HTTP/1.1\" 404 -"
+     ],
+     "opciones": [
+      "El servidor está apagado",
+      "La foto pesa demasiado",
+      "El servidor contesta, pero ese archivo no está"
+     ],
+     "correcta": 2,
+     "lenguaje": "texto",
+     "valida": "no",
+     "porque": "`404` es una respuesta: «eso no lo tengo». Mira si el nombre está escrito igual que el archivo."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Apágala y recarga",
+     "texto": "En la terminal pulsa **Ctrl+C**. Recarga el navegador: ya no hay nadie en esa puerta. Pulsa la flecha de arriba y sale el último comando; Intro, y vuelve.",
+     "compruebo": "La has visto caer y volver."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Dos puertas a la vez",
+     "texto": "Deja la primera encendida. Abre otra terminal con el botón **+** y enciende la misma carpeta en la 8001. Cambia el texto del `h1`, guarda y recarga las dos.",
+     "enlace": {
+      "titulo": "localhost:8001",
+      "url": "http://localhost:8001"
+     },
+     "comando": [
+      "python -m http.server 8001 --bind 127.0.0.1"
+     ],
+     "compruebo": "Las dos enseñan el texto nuevo: son dos programas leyendo la misma carpeta."
+    },
+    {
+     "tipo": "predice",
+     "pregunta": "Arrancas otra web y sale esto. ¿Qué significa?",
+     "codigo": [
+      "> node servidor.js",
+      "Error: listen EADDRINUSE: address already in use :::5174"
+     ],
+     "opciones": [
+      "Ya hay un programa en esa puerta",
+      "El archivo tiene un error de escritura",
+      "No tienes internet"
+     ],
+     "correcta": 0,
+     "lenguaje": "texto",
+     "valida": "no",
+     "porque": "`address already in use`: esa dirección ya está en uso. O usas el que ya está abierto, o lo cierras, o eliges otro número."
+    },
+    {
+     "tipo": "tarea",
+     "titulo": "Esta app, desde tu carpeta",
+     "texto": "En `Documentos\\canx-codigo`, doble clic en `ABRIR.cmd`. La ventana negra es el servidor. Ojo: para el navegador, `localhost` y la web de verdad son dos sitios distintos, así que ahí tu progreso sale vacío. Estudia siempre en la de verdad.",
+     "compruebo": "Has visto la app en `localhost:5176` y sabes qué hace la ventana negra."
+    },
+    {
+     "tipo": "explica",
+     "pregunta": "¿Por qué tiene que seguir abierta la ventana negra mientras miras la web?",
+     "modelo": "Porque dentro está funcionando el servidor, el programa que entrega los archivos. Si la cierro, se apaga y en esa puerta no contesta nadie."
+    }
+   ],
+   "tarjetas": [
+    {
+     "id": "m0-404",
+     "frente": "¿Qué quiere decir un `404`?",
+     "dorso": "El servidor contesta, pero no tiene lo que le has pedido."
+    },
+    {
+     "id": "m0-ctrlc",
+     "frente": "¿Cómo se apaga un servidor en la terminal?",
+     "dorso": "Con Ctrl+C, o cerrando la ventana."
+    },
+    {
+     "id": "m0-en-uso",
+     "frente": "`EADDRINUSE: address already in use`",
+     "dorso": "Ya hay otro programa escuchando en ese puerto."
     }
    ]
   }

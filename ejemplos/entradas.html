@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entradas</title>
+</head>
+<body>
+  <h1>Entradas</h1>
+  <ul></ul>
+
+  <script>
+    // Pide los datos al servidor y pinta un <li> por cada entrada.
+    async function pintar() {
+      const lista = document.querySelector("ul");
+      try {
+        const respuesta = await fetch("/entradas");
+        if (!respuesta.ok) throw new Error(respuesta.status);
+        for (const entrada of await respuesta.json()) {
+          const li = document.createElement("li");
+          li.textContent = `${String(entrada.numero).padStart(2, "0")} ${entrada.titulo}`;
+          lista.append(li);
+        }
+      } catch {
+        lista.textContent = "El servidor no contesta. ¿Lo has abierto con servidor.py?";
+      }
+    }
+    pintar();
+  </script>
+</body>
+</html>

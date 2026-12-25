@@ -1,7 +1,8 @@
 // El reproductor: una lección a pantalla completa, un paso cada vez.
 // También sirve para el repaso de tarjetas.
 
-import { crear, formato, icono, anillo, tramosDe, duracion, plural, limpiar } from "./piezas.js";
+import { crear, formato, icono, talla, duracion, plural, limpiar } from "./piezas.js";
+import { pegatina } from "./pegatinas.js";
 import { PASOS } from "./pasos.js";
 import * as P from "./progreso.js";
 import { siguiente, tarjeta } from "./curso.js";
@@ -14,14 +15,16 @@ function marco(volver) {
     <main class="leccion">
       <header>
         <a class="redondo" href="${volver}" aria-label="Cerrar">${icono("cerrar")}</a>
-        <div class="avance" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+        <div class="avance" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="100"></div>
         <span class="quedan"></span>
       </header>
-      <section class="paso"></section>
-      <footer>
-        <div class="veredicto" aria-live="assertive"></div>
-        <button type="button" class="principal"></button>
-      </footer>
+      <div class="hoja">
+        <section class="paso"></section>
+        <footer>
+          <div class="veredicto" aria-live="assertive"></div>
+          <button type="button" class="principal"></button>
+        </footer>
+      </div>
     </main>`);
   const hueco = caja.querySelector(".paso"), principal = caja.querySelector(".principal"), veredicto = caja.querySelector(".veredicto");
   return {
@@ -29,7 +32,8 @@ function marco(volver) {
     boton(texto, activo = true) { principal.textContent = texto; principal.disabled = !activo; },
     avance(hechos, total) {
       const barra = caja.querySelector(".avance");
-      barra.firstElementChild.style.transform = `scaleX(${hechos / total})`;
+      while (barra.children.length < total) barra.append(document.createElement("i")); // un tramo por paso; si fallas uno, se añade otro
+      [...barra.children].forEach((tramo, i) => { tramo.className = i < hechos || hechos === total ? "hecho" : i === hechos ? "ahora" : ""; });
       barra.setAttribute("aria-valuenow", Math.round((hechos / total) * 100));
       caja.querySelector(".quedan").textContent = `${Math.min(hechos + 1, total)}/${total}`;
     },
@@ -125,15 +129,17 @@ export function leccion(sesion, soloPendientes = false) {
     m.avance(1, 1);
     m.caja.classList.add("final");
     m.poner(crear(`<div>
-      ${anillo(tramosDe(sesion.modulo, P.hecha), { radio: 96, grosor: 13, recien: yaEstaba ? -1 : s.indexOf(sesion), centro: `<b>${hechas}</b><span>de ${s.length}</span>` })}
-      <h1>${limpiar(sesion.titulo)}</h1>
+      ${pegatina(sesion.id, yaEstaba ? "grande" : "grande recien")}
+      <h1 class="${talla(sesion.titulo)}">${limpiar(sesion.titulo)}</h1>
       <dl class="datos">
+        <div><dt>${limpiar(sesion.modulo.titulo)}</dt><dd>${hechas} de ${s.length}</dd></div>
         ${e.corregidos ? `<div><dt>A la primera</dt><dd>${e.primera} de ${e.corregidos}</dd></div>` : ""}
         ${nuevas ? `<div><dt>Para repasar</dt><dd>${plural(nuevas, "tarjeta", "tarjetas")}</dd></div>` : ""}
         <div><dt>Hoy llevas</dt><dd>${duracion(P.datos.dias[P.dia()] ?? 0)}</dd></div>
       </dl>
       ${e.pendientes.length ? `<p class="texto centro">Te queda ${plural(e.pendientes.length, "tarea", "tareas")} por hacer en el ordenador. ${e.pendientes.length === 1 ? "La tienes" : "Las tienes"} en el módulo.</p>` : ""}
-      ${sigue ? `<a class="fila" href="#/leccion/${sigue.id}"><span class="cuadro">${icono(sigue.donde)}</span><span><b>${limpiar(sigue.titulo)}</b><small>Siguiente, ${duracion(sigue.min)}</small></span>${icono("sigue")}</a>` : ""}
+      ${hechas === s.length ? `<a class="fila" href="#/test"><span class="cuadro">${icono("proyectos")}</span><span><b>Haz algo tuyo con esto</b><small>Cuatro preguntas y te propone proyectos</small></span>${icono("sigue")}</a>` : ""}
+      ${sigue ? `<a class="fila" href="#/leccion/${sigue.id}"><span class="mini actual"><b>${sigue.modulo.sesiones.indexOf(sigue) + 1}</b></span><span><b>${limpiar(sigue.titulo)}</b><small>Siguiente, ${duracion(sigue.min)}</small></span>${icono("sigue")}</a>` : ""}
     </div>`));
     m.boton("Listo");
     siguienteTras = () => { location.hash = "#/hoy"; };
